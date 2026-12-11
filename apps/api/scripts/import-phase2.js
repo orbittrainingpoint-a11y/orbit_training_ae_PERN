@@ -159,8 +159,13 @@ async function importNews(news) {
     } catch (err) {
       console.warn(`    ! page fetch ${url}: ${err.message}`);
     }
+    // Fallbacks, in order: the ACF body field, then the classic post_content (older news posts
+    // were written in the block editor; its <!-- wp:... --> comments are dropped).
     if (textLen(body) < 200 && textLen(n.bodyFallback) >= 200) {
       body = n.bodyFallback;
+      fellBack.push(url);
+    } else if (textLen(body) < 200 && textLen(n.postContent) >= 200) {
+      body = n.postContent.replace(/<!--\s*\/?wp:[\s\S]*?-->/g, '').replace(/\n{3,}/g, '\n\n').trim();
       fellBack.push(url);
     }
     if (textLen(body) < 200) {
@@ -191,7 +196,7 @@ async function importNews(news) {
     }
     added += 1;
   }
-  if (fellBack.length) console.log(`News using the ACF body (rendered body not found): ${fellBack.join(' ')}`);
+  if (fellBack.length) console.log(`News using a stored body (rendered body not found): ${fellBack.join(' ')}`);
   if (failed.length) console.log(`News skipped: ${failed.join(' ')}`);
   return added;
 }
