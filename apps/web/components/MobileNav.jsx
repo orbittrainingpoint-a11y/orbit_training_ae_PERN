@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import TrackedLink from './TrackedLink';
+import { categoryHref } from '../lib/courseDisplay';
 
 function MenuIcon() {
   return (
@@ -91,7 +92,7 @@ export default function MobileNav({ categories = [], whatsappUrl = 'https://wa.m
                   {categories.slice(0, 9).map((cat) => (
                     <Link
                       key={cat.id}
-                      href={`/courses?category=${cat.slug}`}
+                      href={categoryHref(cat.slug)}
                       onClick={() => setOpen(false)}
                       className="text-sm text-neutral hover:text-accent transition-colors"
                     >

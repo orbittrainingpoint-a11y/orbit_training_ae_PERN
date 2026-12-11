@@ -76,6 +76,7 @@ function analyse(html, opts = {}) {
   const robotsMeta = ($('meta[name="robots"]').attr('content') || '').toLowerCase();
   const lang = $('html').attr('lang') || '';
   const dir = $('html').attr('dir') || $('main').attr('dir') || '';
+  const mainLang = ($('main').attr('lang') || '').toLowerCase();
   const hreflangs = $('link[rel="alternate"]').filter((_, el) => $(el).attr('hreflang') || $(el).attr('hrefLang')).map((_, el) => ({ lang: $(el).attr('hreflang') || $(el).attr('hrefLang'), href: $(el).attr('href') })).get();
   const ogTitle = $('meta[property="og:title"]').attr('content') || '';
   const ogImage = $('meta[property="og:image"]').attr('content') || '';
@@ -207,7 +208,7 @@ function analyse(html, opts = {}) {
   const kw = keywordInfo(opts.keyword, { title, h1: h1s[0] || '', meta, firstPara, h2s, text, slug });
 
   const page = {
-    url, title, titleLen: title.length, meta, metaLen: meta.length, canonical, robotsMeta, lang, dir, hreflangs,
+    url, title, titleLen: title.length, meta, metaLen: meta.length, canonical, robotsMeta, lang, mainLang, dir, hreflangs,
     ogTitle: !!ogTitle, ogImage: !!ogImage, ogLocale, twitterCard: !!twitterCard,
     schemaTypes: [...schemaTypes], faqSchemaCount, hasRating, schemaErrors,
     outline, placeholderHeadings, h1s, h2Count: h2s.length, h3Count: h3s.length, h2s, h3s, skips, dupHeadingsInPage, questionHeadings, emptyOrGeneric,
@@ -249,8 +250,14 @@ function scorePage(p, opts) {
   // --- Content
   const isCourse = /\/courses\//.test(p.url);
   const thin = isCourse ? 900 : 600;
-  const utilityPage = /\/(trainers|career|contact-us|thank-you|search)(\/|$)/.test(p.url);
-  if (utilityPage) {
+  const utilityPage = /\/(trainers|career|contact-us|thank-you|search|privacy-policy)(\/|$)/.test(p.url);
+  // Listing hubs (course index, category hubs, post-section indexes) are mostly cards/links; judging
+  // them against the 600-word article bar overstates the problem, so they get a 400-word bar.
+  const listingHub = /^https?:\/\/[^/]+\/(courses|ar\/courses|engineering-courses|computer-and-it-training|blog|news|software|technology|computer_and_ai)\/?$/.test(p.url);
+  if (listingHub) {
+    if (p.wordCount < 250) add('High', 'Content', `Very thin hub/landing page (${p.wordCount} words)`, 'Add an intro (150–300 words) explaining the category, who it is for, and links to every course in it.');
+    else if (p.wordCount < 400) add('Medium', 'Content', `Short hub page (${p.wordCount} words)`, 'Add a "how to choose" section and short answers to common questions (300–500 words of prose).');
+  } else if (utilityPage) {
     if (p.wordCount < 200) add('Medium', 'Content', `Short page (${p.wordCount} words)`, 'Add helpful detail (trainer: experience, certifications, courses taught; career: responsibilities, requirements, salary; contact: directions, hours, map, FAQs).');
   } else if (p.wordCount < 300 && !isCourse && !/\/(blog|news|software|technology|computer_and_ai)\//.test(p.url)) add('High', 'Content', `Very thin hub/landing page (${p.wordCount} words)`, 'Add an intro (150–300 words) explaining the category, who it is for, and links to every course in it.');
   else if (p.wordCount < 300) add('Critical', 'Content', `Very thin content (${p.wordCount} words)`, `Expand to ${isCourse ? '1,500+' : '1,000+'} words of unique, useful content.`);
@@ -295,7 +302,7 @@ function scorePage(p, opts) {
   if (isArPage) {
     if (p.arRatio < 0.6) add('Critical', 'Arabic', `Only ${Math.round(p.arRatio * 100)}% of text is Arabic`, 'Translate the remaining English content (incl. curriculum/FAQ).');
     if (p.titleAr < 0.25) add('High', 'Arabic', 'Title is not in Arabic', 'Write an Arabic title with the Arabic search phrase (e.g. "دورة اوتوكاد في دبي").');
-    if (!/^ar/i.test(p.lang)) add('Medium', 'Arabic', `<html lang> is "${p.lang}" (not ar)`,'Set <html lang="ar" dir="rtl"> on Arabic pages so Google treats the whole document as Arabic.');
+    if (!/^ar/i.test(p.lang)) add(p.mainLang === 'ar' ? 'Low' : 'Medium', 'Arabic', `<html lang> is "${p.lang}" (not ar)${p.mainLang === 'ar' ? ' — content is marked lang="ar"' : ''}`,'Set <html lang="ar" dir="rtl"> on Arabic pages so Google treats the whole document as Arabic.');
     if (!p.hreflangs.length) add('High', 'Arabic', 'No hreflang alternates', 'Add hreflang en/ar/x-default pairs.');
   }
 

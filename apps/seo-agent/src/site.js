@@ -12,14 +12,16 @@ function pageType(pathname) {
   return 'Page';
 }
 
+// Non-priority courses: the product name is the first 1–2 meaningful slug words
+// ("python-django-web-development" → "python django"); longer slug tails are descriptors,
+// not what people search, so they are not required in the title.
 function keywordFromSlug(slug) {
-  const core = slug
+  const words = slug
     .replace(/-\d+$/, '')
-    .replace(/-(training|course|courses|program|programme|certification|in|dubai|uae|classes|institute|center|centre)(?=-|$)/g, '')
-    .replace(/^(training|course)-/, '')
-    .replace(/-/g, ' ')
-    .trim();
-  return core ? `${core} course in dubai` : null;
+    .split('-')
+    .filter((w) => !/^(training|course|courses|program|programme|certification|certified|in|dubai|uae|classes|institute|center|centre|advance|advanced|professional|preparation|exam|development|developer|diploma|and|for|the|with)$/.test(w))
+    .slice(0, 2);
+  return words.length ? `${words.join(' ')} course in dubai` : null;
 }
 
 function targetKeyword(pathname) {
@@ -31,12 +33,17 @@ function targetKeyword(pathname) {
   return { keyword: null, priority: false };
 }
 
+// SEO_SITE_ORIGIN=http://localhost:3010 audits a local build: sitemaps are read from that
+// origin and every <loc> is rewritten to it, so the report reflects unpushed changes.
+const ORIGIN = (process.env.SEO_SITE_ORIGIN || config.site.origin).replace(/\/$/, '');
+const toOrigin = (u) => u.replace(/^https?:\/\/[^/]+/, ORIGIN);
+
 async function crawlSite(log = console.log) {
-  const urls = new Set([`${config.site.origin}/`]);
+  const urls = new Set([`${ORIGIN}/`]);
   for (const sm of config.site.sitemaps) {
-    const list = await readSitemap(sm);
+    const list = await readSitemap(toOrigin(sm));
     log(`  sitemap ${sm.split('/').pop()}: ${list.length} URLs`);
-    list.forEach((u) => urls.add(u));
+    list.forEach((u) => urls.add(toOrigin(u)));
   }
   const all = [...urls];
   log(`  crawling ${all.length} pages…`);

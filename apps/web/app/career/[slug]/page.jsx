@@ -20,9 +20,14 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const job = await getJob(slug);
   if (!job) return {};
+  // jobDescription is HTML; the meta description must be plain text.
+  const plain = (job.jobDescription || '')
+    .replace(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
   return {
-    title: job.jobTitle,
-    description: job.jobDescription?.slice(0, 160),
+    title: `${job.jobTitle} Job in ${job.jobLocation || 'Dubai'}`,
+    description: plain ? `${plain.slice(0, 155).replace(/\s+\S*$/, '')}…` : undefined,
     alternates: { canonical: `/career/${job.slug}` },
     openGraph: pageOpenGraph({ url: `/career/${job.slug}` }),
   };

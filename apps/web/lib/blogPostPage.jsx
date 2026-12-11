@@ -26,6 +26,26 @@ function readTime(html) {
   return Math.max(1, Math.round(words / 200));
 }
 
+// Meta description: the stored one when it is a usable length; otherwise the excerpt or the
+// first paragraph of the body, trimmed to ~155 characters at a word boundary.
+function metaDescription(post) {
+  const stored = (post.metaDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (stored.length >= 110) return stored;
+  const source = [stored, post.excerpt, (post.bodyHtml || '').match(/<p[^>]*>([\s\S]*?)<\/p>/i)?.[1]]
+    .map((s) => (s || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim())
+    .find((s) => s.length >= 110) || stored || post.excerpt || '';
+  if (source.length <= 158) return source || undefined;
+  return `${source.slice(0, 155).replace(/\s+\S*$/, '')}…`;
+}
+
+// Very short stored titles get the brand appended so the SERP title is descriptive.
+function metaTitle(post) {
+  const t = post.metaTitle || post.title;
+  if (t.length < 40 && !/orbit/i.test(t)) return `${t} | Orbit Training Center`;
+  if (!post.metaTitle) return `${post.title} | Orbit Training Center`;
+  return t;
+}
+
 function formatDate(value) {
   if (!value) return null;
   return new Date(value).toLocaleDateString('en-AE', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -49,10 +69,9 @@ export function makeBlogPostPage(section = null) {
     if (!post || (post.section || null) !== section) return {};
     const path = postPath(post);
     // See the course page's generateMetadata for why this bypasses the title template.
-    const title = post.metaTitle || `${post.title} | Orbit Training Center`;
     return {
-      title: { absolute: title },
-      description: post.metaDescription || post.excerpt || undefined,
+      title: { absolute: metaTitle(post) },
+      description: metaDescription(post),
       keywords: post.metaKeywords || undefined,
       alternates: { canonical: path },
       openGraph: pageOpenGraph({
@@ -86,7 +105,7 @@ export function makeBlogPostPage(section = null) {
       breadcrumbSchema([
         { name: 'Home', path: '/' },
         { name: 'Blog', path: '/blog' },
-        ...(sectionLabel ? [{ name: sectionLabel, path }] : []),
+        ...(sectionLabel ? [{ name: sectionLabel, path: `/${section}` }] : []),
         { name: post.title, path },
       ]),
       articleSchema(post, path),
@@ -117,7 +136,7 @@ export function makeBlogPostPage(section = null) {
               {sectionLabel && (
                 <>
                   <span className="text-secondary">/</span>
-                  <span>{sectionLabel}</span>
+                  <Link href={`/${section}`} className="hover:text-accent transition-colors">{sectionLabel}</Link>
                 </>
               )}
             </nav>
@@ -157,7 +176,8 @@ export function makeBlogPostPage(section = null) {
             <div className="prose prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: post.bodyHtml || '' }} />
 
             <div className="surface-card p-8 text-center mt-14">
-              <h2 className="font-semibold text-lg">Ready to build this skill?</h2>
+              {/* A call-to-action box, not an article section — not part of the heading outline. */}
+              <p className="font-semibold text-lg">Ready to build this skill?</p>
               <p className="text-sm text-neutral mt-2">Browse 110+ instructor-led courses and book a free demo session.</p>
               <Link href="/courses" className="btn-solid inline-block mt-5">Explore Courses</Link>
             </div>

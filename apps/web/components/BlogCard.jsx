@@ -6,7 +6,9 @@ function formatDate(value) {
   return new Date(value).toLocaleDateString('en-AE', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
-export default function BlogCard({ post }) {
+export default function BlogCard({ post, href }) {
+  // News-section posts live at /<section>/<slug>; linking /blog/<slug> would be a redirect hop.
+  const url = href || (post.section ? `/${post.section}/${post.slug}` : `/blog/${post.slug}`);
   const date = formatDate(post.publishedAt);
   const preview = post.excerpt || post.metaDescription;
   // Every migrated post is missing a named author — defaulting the byline to the
@@ -16,7 +18,7 @@ export default function BlogCard({ post }) {
 
   return (
     <Link
-      href={`/blog/${post.slug}`}
+      href={url}
       className="surface-card surface-card-hover block overflow-hidden group"
     >
       {/* Unlike course thumbnails (one fixed 528x196 convention), blog featured images are wildly

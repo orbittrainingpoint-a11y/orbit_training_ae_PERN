@@ -57,6 +57,20 @@ export async function generateMetadata({ params }) {
   };
 }
 
+// Arabic answer-first summary built from the translation's own facts (see the English page).
+function arabicSummary(t) {
+  const hours = (t.hours || '').match(/[\d٠-٩]+/)?.[0];
+  const modules = (t.modules || '').match(/[\d٠-٩]+/)?.[0];
+  const cert = t.certificateType ? t.certificateType.replace(/[.。]$/, '') : 'شهادة معتمدة من هيئة المعرفة والتنمية البشرية (KHDA)';
+  return [
+    `${t.name} من مركز أوربت للتدريب هي برنامج تدريبي عملي بإشراف مدرب محترف`,
+    hours ? ` مدته ${hours} ساعة` : '',
+    modules ? ` ويضم ${modules} وحدة تدريبية` : '',
+    '. تُقدَّم الدروس حضورياً في مركزنا في دبي أو أونلاين بشكل مباشر، في أيام الأسبوع أو عطلة نهاية الأسبوع',
+    `، ويحصل المتدرب بعد إتمام الدورة على ${cert}.`,
+  ].join('');
+}
+
 function CheckIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" className="w-5 h-5 text-accent shrink-0 mt-0.5">
@@ -93,7 +107,7 @@ export default async function ArabicCoursePage({ params }) {
   const jsonLd = buildJsonLd([
     breadcrumbSchema([
       { name: 'الرئيسية', path: '/' },
-      { name: 'الدورات', path: '/courses' },
+      { name: 'الدورات', path: '/ar/courses' },
       { name: t.name, path },
     ]),
     courseSchema(
@@ -130,14 +144,15 @@ export default async function ArabicCoursePage({ params }) {
             <nav className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-neutral mb-6">
               <Link href="/" className="hover:text-accent transition-colors">الرئيسية</Link>
               <span className="text-secondary">/</span>
-              <Link href="/courses" className="hover:text-accent transition-colors">الدورات</Link>
+              <Link href="/ar/courses" className="hover:text-accent transition-colors">الدورات</Link>
               <span className="text-secondary">/</span>
               <Link href={`/courses/${slug}`} hrefLang="en" lang="en" className="hover:text-accent transition-colors">English</Link>
             </nav>
             <span className="eyebrow">انضم إلى ورش العمل المجانية</span>
             <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.3] max-w-2xl mx-auto lg:mx-0">{t.name}</h1>
+            <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0 leading-loose">{arabicSummary(t)}</p>
             {t.heroDescription && (
-              <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">{t.heroDescription}</p>
+              <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0 leading-loose">{t.heroDescription}</p>
             )}
             <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-8 mb-2 text-sm text-neutral">
               {t.hours && <Chip>{t.hours}</Chip>}
@@ -168,7 +183,7 @@ export default async function ArabicCoursePage({ params }) {
           </div>
 
           <div id="book-demo" className="surface-card shadow-card p-6 h-fit lg:sticky lg:top-24 scroll-mt-24">
-            <h2 className="font-semibold text-lg mb-1">احجز <span className="text-accent">العرض التجريبي المجاني</span></h2>
+            <p className="font-semibold text-lg mb-1">احجز <span className="text-accent">العرض التجريبي المجاني</span></p>
             <p className="text-neutral text-sm mb-4">بدون تكلفة. بدون التزام. إجابات حقيقية فقط.</p>
             <LeadForm courseId={course.id} courseName={course.name} showDemoDate />
           </div>
@@ -180,7 +195,7 @@ export default async function ArabicCoursePage({ params }) {
         <section className="container-boxed py-16 lg:py-20">
           <span className="eyebrow">نظرة عامة</span>
           <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug max-w-3xl">
-            احصل على شهادة معتمدة في <span className="text-accent">{t.name}</span>
+            لماذا تختار <span className="text-accent">{t.name}</span>؟
           </h2>
           <div className="mt-5 max-w-3xl">
             {webParagraphs.map((para, i) => (
@@ -194,9 +209,9 @@ export default async function ArabicCoursePage({ params }) {
       {/* Curriculum */}
       {curriculum.length > 0 && (
         <section className="container-boxed pb-16 lg:pb-20">
-          <div className="bg-accent text-background font-semibold rounded-button px-6 py-3.5 mb-6">
-            ماذا ستتعلم في هذه الدورة؟
-          </div>
+          <h2 className="bg-accent text-background font-semibold text-base rounded-button px-6 py-3.5 mb-6">
+            ماذا ستتعلم في {t.name}؟
+          </h2>
           <ul className="grid sm:grid-cols-2 gap-3">
             {curriculum.map((item, i) => (
               // eslint-disable-next-line react/no-array-index-key
@@ -215,7 +230,7 @@ export default async function ArabicCoursePage({ params }) {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="eyebrow">تعرّف على مدربك</span>
             <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
-              المدرب <span className="text-accent">المحترف</span>
+              تعرّف على مدرب <span className="text-accent">{t.name}</span>
             </h2>
           </div>
           <div className="surface-card p-6 lg:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 max-w-3xl mx-auto">
@@ -243,7 +258,7 @@ export default async function ArabicCoursePage({ params }) {
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="eyebrow">الأسئلة الشائعة</span>
               <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
-                <span className="text-accent">إجابات عن الأسئلة الشائعة</span> حول الدورة
+                الأسئلة الشائعة حول <span className="text-accent">{t.name}</span>
               </h2>
             </div>
             <div className="max-w-3xl mx-auto">
@@ -254,7 +269,7 @@ export default async function ArabicCoursePage({ params }) {
 
         {related.length > 0 && (
           <section>
-            <h2 className="text-2xl lg:text-3xl font-semibold mb-8">دورات <span className="text-accent">ذات صلة</span></h2>
+            <h2 className="text-2xl lg:text-3xl font-semibold mb-8">دورات ذات صلة بـ<span className="text-accent">{t.name}</span></h2>
             <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {related.map((r) => (
                 <li key={r.id}>

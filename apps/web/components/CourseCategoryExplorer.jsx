@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import CourseCard from './CourseCard';
 import Link from 'next/link';
+import { categoryHref } from '../lib/courseDisplay';
 
 export default function CourseCategoryExplorer({ categories, courses }) {
   const populated = useMemo(
@@ -54,7 +55,7 @@ export default function CourseCategoryExplorer({ categories, courses }) {
       </div>
 
       <div className="text-center mt-10">
-        <Link href={`/courses?category=${active}`} className="btn-accent">
+        <Link href={categoryHref(active)} className="btn-accent">
           View All in This Category
         </Link>
       </div>

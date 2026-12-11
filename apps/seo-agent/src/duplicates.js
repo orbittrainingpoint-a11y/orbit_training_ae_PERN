@@ -120,7 +120,9 @@ function analyseDuplicates(pages) {
       if (p.path !== `/courses/${c.slug}` && c.avoid.some((a) => new RegExp(`\\b${a.replace(/-/g, '[- ]')}`).test(t) || slug.split('-').includes(a))) return false;
       if (p.type === 'Course' || p.path === `/courses/${c.slug}`) return true;
       if (/\bvs\.?\b|versus|compar|what'?s new|introducing|\d{4}:/.test(t)) return false;
-      return /\b(course|courses|training|classes|institute|certification)\b/.test(`${t} ${h1}`) && /dubai|uae/.test(`${t} ${h1}`);
+      // The brand suffix ("| Orbit Training Center Dubai") is not a topic signal.
+      const topic = `${t} ${h1}`.replace(/orbit training (center|centre|institute)( dubai)?/g, ' ');
+      return /\b(course|courses|training|classes|institute|certification)\b/.test(topic) && /dubai|uae/.test(topic);
     });
     if (hits.length > 1) {
       const target = `/courses/${c.slug}`;

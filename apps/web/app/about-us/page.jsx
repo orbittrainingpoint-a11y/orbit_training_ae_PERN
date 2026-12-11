@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import PageHero from '../../components/PageHero';
 import TrustBar from '../../components/TrustBar';
 import JsonLd from '../../components/JsonLd';
@@ -79,6 +80,43 @@ export default async function AboutUsPage() {
             <p className="text-neutral text-sm">{s.vision.body}</p>
           </div>
         </div>
+      </section>
+
+      <section className="container-boxed pb-16 max-w-3xl mx-auto text-neutral space-y-4">
+        <h2 className="text-xl lg:text-2xl font-semibold text-foreground">What does Orbit Training Center teach?</h2>
+        <p>
+          Orbit Training Center is a KHDA-approved training institute in Dubai. Our courses fall into two main groups:{' '}
+          <Link href="/engineering-courses" className="text-accent hover:underline">engineering and BIM courses</Link> such as AutoCAD,
+          Revit, ETABS, Navisworks and Primavera P6, and{' '}
+          <Link href="/computer-and-it-training" className="text-accent hover:underline">computer and IT courses</Link> covering data
+          analytics, programming, networking, design and digital marketing. Many courses are also available with a full{' '}
+          <Link href="/ar/courses" hrefLang="ar" className="text-accent hover:underline">Arabic course page</Link>.
+        </p>
+        <h2 className="text-xl lg:text-2xl font-semibold text-foreground pt-4">How does training at Orbit work?</h2>
+        <ul className="list-disc ps-5 space-y-2">
+          <li>Book a free demo session to meet the trainer and see the course outline before you enrol.</li>
+          <li>Choose in-person classes at our Dubai centre or live online sessions, on weekdays, evenings or weekends.</li>
+          <li>Learn through hands-on projects that reflect real UAE workplace tasks, not slides alone.</li>
+          <li>Receive a certificate on completion, plus guidance on next courses and career paths.</li>
+        </ul>
+        <p>
+          Meet the people who teach the courses on our <Link href="/trainers" className="text-accent hover:underline">trainers page</Link>,
+          or read career guides and software comparisons on the <Link href="/blog" className="text-accent hover:underline">Orbit blog</Link>.
+        </p>
+        <h2 className="text-xl lg:text-2xl font-semibold text-foreground pt-4">Who trains at Orbit?</h2>
+        <p>
+          Our learners include fresh graduates preparing for their first engineering or IT job in the UAE, working professionals
+          adding a specific software skill their employer needs, and companies training whole teams on a new tool or workflow.
+          Courses are taught in small groups so trainers can follow each learner&apos;s progress, and corporate groups can book
+          private batches scheduled around their working hours, at our centre or at their own office.
+        </p>
+        <h2 className="text-xl lg:text-2xl font-semibold text-foreground pt-4">Why choose Orbit Training Center?</h2>
+        <p>
+          Every trainer has worked on real projects in the field they teach, every course is built around practical exercises
+          taken from UAE workplaces, and every learner can take a free demo class before paying. After the course, our team stays
+          available for questions, helps with the next step in your learning path, and shares relevant job openings when
+          employers contact us for trained candidates.
+        </p>
       </section>
 
       <section className="container-boxed pb-20 text-center">

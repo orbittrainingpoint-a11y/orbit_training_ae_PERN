@@ -87,8 +87,12 @@ export default async function Footer() {
             <li><Link href="/courses" className="hover:text-accent">Our Courses</Link></li>
             <li><Link href="/blog" className="hover:text-accent">Our Blogs</Link></li>
             <li><Link href="/#faq" className="hover:text-accent">Orbit FAQ</Link></li>
-            <li><Link href="/courses?category=engineering-courses" className="hover:text-accent">Engineering Courses</Link></li>
-            <li><Link href="/courses?category=computer-and-it" className="hover:text-accent">Computer and IT Programs</Link></li>
+            {/* The real category hubs — the old ?category= query links left both hub pages orphaned. */}
+            <li><Link href="/engineering-courses" className="hover:text-accent">Engineering Courses</Link></li>
+            <li><Link href="/computer-and-it-training" className="hover:text-accent">Computer and IT Programs</Link></li>
+            <li><Link href="/news" className="hover:text-accent">Industry News</Link></li>
+            <li><Link href="/software" className="hover:text-accent">Software Updates</Link></li>
+            <li><Link href="/ar/courses" hrefLang="ar" lang="ar" className="hover:text-accent">الدورات باللغة العربية</Link></li>
           </ul>
         </div>
 

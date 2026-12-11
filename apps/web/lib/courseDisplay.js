@@ -9,6 +9,16 @@ export function courseDisplayName(name) {
   return `${trimmed} Course in Dubai`;
 }
 
+// Categories that have a real, indexable hub page at their old WordPress URL. Links point
+// there (a crawlable, static URL) instead of the /courses?category= filter view.
+export const CATEGORY_HUBS = {
+  'engineering-courses': '/engineering-courses',
+  'computer-and-it': '/computer-and-it-training',
+};
+export function categoryHref(slug) {
+  return CATEGORY_HUBS[slug] || `/courses?category=${slug}`;
+}
+
 // Same idea without the "in Dubai" suffix, for headings like "X Course Outlines"
 // or "X Course Detailed Description" where only the word "Course" is needed.
 export function courseWithWord(name) {

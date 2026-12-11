@@ -7,13 +7,13 @@ const ROWS = [
   { day: 'Sunday', timing: '10:00 AM – 09:00 PM', type: 'One to one', hours: '2 Hours Session' },
 ];
 
-export default function ClassSchedule() {
+export default function ClassSchedule({ title }) {
   return (
     <section className="text-center">
       <div className="lbl text-left">FIG.04 — CLASS SCHEDULE</div>
       <span className="eyebrow">Timings</span>
       <h2 className="mt-5 text-2xl lg:text-3xl font-semibold mb-8">
-        Our Classes <span className="text-accent">Schedules</span>
+        {title || <>Our Class <span className="text-accent">Schedule</span></>}
       </h2>
       <div className="surface-card overflow-x-auto">
         <table className="w-full text-sm border-collapse">

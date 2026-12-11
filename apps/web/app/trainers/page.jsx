@@ -7,7 +7,7 @@ import TrainerCard from '../../components/TrainerCard';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Our Trainers',
+  title: 'Our Trainers | Certified Instructors in Dubai',
   description: 'Meet the certified instructors behind Orbit Training Center’s courses in Dubai — real industry experience across engineering, IT, design and professional development.',
   alternates: { canonical: '/trainers' },
   openGraph: pageOpenGraph({ url: '/trainers' }),
@@ -34,6 +34,7 @@ export default async function TrainersPage() {
 
       <div className="container-boxed py-16 lg:py-20">
         <div className="lbl">FIG.01 — INSTRUCTORS</div>
+        <h2 className="text-xl lg:text-2xl font-semibold mb-8">Meet the trainers who teach at Orbit Training Center Dubai</h2>
 
         {trainers.length === 0 ? (
           <p className="text-neutral text-center">Trainer profiles are being added — check back soon.</p>

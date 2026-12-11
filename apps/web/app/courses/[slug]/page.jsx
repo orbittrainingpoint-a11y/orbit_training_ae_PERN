@@ -66,6 +66,22 @@ export async function generateMetadata({ params }) {
   };
 }
 
+// A direct, factual first paragraph ("X is a N-hour … course in Dubai …") — the passage
+// Google AI Overviews / Gemini / ChatGPT quote first. Built only from the course's own
+// fields, so every page states its own facts rather than shared marketing copy.
+function courseSummary(course) {
+  const hours = (course.hours || '').match(/\d+/)?.[0];
+  const modules = (course.modules || '').match(/\d+/)?.[0];
+  const cert = course.certificateType ? course.certificateType.replace(/\.$/, '') : 'a KHDA-approved certificate';
+  const parts = [
+    `The ${courseDisplayName(course.name)} at Orbit Training Center is ${hours ? `a ${hours}-hour` : 'an'} instructor-led programme`,
+    modules ? ` covering ${modules} hands-on modules` : '',
+    '. Classes run in person at our Dubai centre or live online, on weekdays or weekends',
+    `, and learners who complete the course receive ${/^(a|an|the)\b/i.test(cert) ? cert : `a ${cert}`}.`,
+  ];
+  return parts.join('');
+}
+
 function CheckIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" className="w-5 h-5 text-accent shrink-0 mt-0.5">
@@ -134,9 +150,7 @@ export default async function CoursePage({ params }) {
               </a>
             )}
             <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] max-w-2xl mx-auto lg:mx-0">{courseDisplayName(course.name)}</h1>
-            <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">
-              Our {courseWithWord(course.name)} combines hands-on projects with expert instruction, helping you build real, job-ready skills in Dubai.
-            </p>
+            <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">{courseSummary(course)}</p>
             {course.heroDescription && (
               <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0">{course.heroDescription}</p>
             )}
@@ -181,7 +195,8 @@ export default async function CoursePage({ params }) {
           </div>
 
           <div id="book-demo" className="surface-card shadow-card p-6 h-fit lg:sticky lg:top-24 scroll-mt-24">
-            <h2 className="font-semibold text-lg mb-1">Book Your <span className="text-accent">Free Demo</span></h2>
+            {/* A form title, not a content section — kept out of the heading outline. */}
+            <p className="font-semibold text-lg mb-1">Book Your <span className="text-accent">Free Demo</span></p>
             <p className="text-neutral text-sm mb-4">No cost. No obligation. Just real answers.</p>
             <LeadForm courseId={course.id} courseName={course.name} showDemoDate />
           </div>
@@ -195,8 +210,7 @@ export default async function CoursePage({ params }) {
           <div className="lbl">FIG.01 — OVERVIEW</div>
           <span className="eyebrow">Overview</span>
           <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug">
-            Become a Certified in <span className="text-accent">{course.name}</span> with{' '}
-            <span className="text-accent">{courseWithWord(course.name)}</span> in Dubai
+            Why Take the <span className="text-accent">{courseWithWord(course.name)}</span> in Dubai?
           </h2>
           <div className="mt-5">
             {webParagraphs.map((para, i) => (
@@ -222,9 +236,9 @@ export default async function CoursePage({ params }) {
         <div className="container-boxed grid lg:grid-cols-[1fr_430px] gap-10 items-start mt-4 lg:mt-0 mb-16 lg:mb-20">
           <section>
             <div className="lbl">FIG.02 — CURRICULUM</div>
-            <div className="bg-accent text-background font-semibold rounded-button px-6 py-3.5 mb-6">
-              {courseWithWord(course.name)} Outlines
-            </div>
+            <h2 className="bg-accent text-background font-semibold text-base rounded-button px-6 py-3.5 mb-6">
+              What Does the {courseWithWord(course.name)} Cover?
+            </h2>
             <ul className="grid sm:grid-cols-2 gap-3">
               {course.curriculumItems.map((item) => (
                 <li key={item.id} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
@@ -234,7 +248,7 @@ export default async function CoursePage({ params }) {
               ))}
             </ul>
           </section>
-          <CertificateCard courseId={course.id} courseName={course.name} />
+          <CertificateCard courseId={course.id} courseName={course.name} title={`${courseWithWord(course.name)} Certificate`} />
         </div>
       )}
 
@@ -244,7 +258,7 @@ export default async function CoursePage({ params }) {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="eyebrow">Meet your mentor</span>
             <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
-              Our Professional <span className="text-accent">Trainer</span>
+              Meet Your <span className="text-accent">{courseWithWord(course.name)}</span> Trainer
             </h2>
           </div>
           <div className="space-y-8">
@@ -256,7 +270,7 @@ export default async function CoursePage({ params }) {
       )}
 
       <div className="container-boxed py-16 lg:py-20 border-t border-secondary/20 space-y-16 lg:space-y-20">
-        <ClassSchedule />
+        <ClassSchedule title={`${courseWithWord(course.name)} Class Schedule in Dubai`} />
         <ReadMoreSection label={courseWithWord(course.name)} html={[course.fullDescription1, course.fullDescription2].filter(Boolean).join('\n')} />
 
         {course.faqs?.length > 0 && (
@@ -265,7 +279,7 @@ export default async function CoursePage({ params }) {
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="eyebrow">FAQ</span>
               <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
-                <span className="text-accent">Common Question Answers</span> Here and about Course.
+                Frequently Asked Questions About the <span className="text-accent">{courseWithWord(course.name)}</span>
               </h2>
             </div>
             <div className="max-w-3xl mx-auto">
@@ -274,7 +288,7 @@ export default async function CoursePage({ params }) {
           </section>
         )}
 
-        <RelatedCourses courses={course.relatedCourses} />
+        <RelatedCourses courses={course.relatedCourses} title={`Courses Related to ${courseWithWord(course.name)}`} />
       </div>
 
       <CourseTrustStatement />
