@@ -9,6 +9,14 @@ body {
 
 /* Infinite auto-scrolling logo strip — track holds the logo list twice so the
    loop point at -50% lines back up with the start, giving a seamless scroll. */
+/* Mobile course-search bottom sheet slides up from the sticky bar. */
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.sheet-up { animation: sheet-up 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .sheet-up { animation: none; } }
+
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }

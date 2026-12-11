@@ -154,7 +154,7 @@ export default async function HomePage() {
               style={{ background: 'radial-gradient(circle, rgba(84,202,132,0.22) 0%, rgba(84,202,132,0) 65%)' }}
             />
             <div className="corner relative aspect-[886/796] max-w-md mx-auto w-full">
-              <Image src="/home/hero.webp" alt="Professional training at Orbit" fill className="object-contain" priority sizes="(max-width: 448px) 100vw, 448px" />
+              <Image src="/home/hero.webp" alt="Professional training at Orbit" fill className="object-contain" preload fetchPriority="high" sizes="(max-width: 448px) 100vw, 448px" />
             </div>
             <div className="hidden lg:block absolute -top-6 right-2 font-mono text-[11px] text-accent tracking-widest">
               FIG.01 — LIVE SESSION

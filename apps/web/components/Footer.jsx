@@ -41,7 +41,7 @@ export default async function Footer() {
   const popularRightNow = POPULAR_RIGHT_NOW_SLUGS.map((slug) => bySlug[slug]).filter(Boolean);
 
   return (
-    <footer className="border-t border-secondary/40 mt-20 pb-[74px] lg:pb-0">
+    <footer className="border-t border-secondary/40 mt-20 pb-[calc(74px+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="container-boxed py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Image src="/logo.png" alt="Orbit Training Center" width={161} height={58} className="mb-3" />
@@ -118,7 +118,7 @@ export default async function Footer() {
       </div>
 
       {/* Mobile sticky bottom bar: bigger tap targets, icon + label per item, plus a course search with live suggestions */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 bg-card border-t border-secondary/40 grid grid-cols-3 lg:hidden shadow-[0_-4px_16px_rgba(0,0,0,0.35)]">
+      <div className="fixed bottom-0 left-0 right-0 z-40 pb-[env(safe-area-inset-bottom)] bg-card border-t border-secondary/40 grid grid-cols-3 lg:hidden shadow-[0_-4px_16px_rgba(0,0,0,0.35)]">
         <CourseSearch triggerClassName="flex flex-col items-center justify-center gap-1 py-2.5 text-neutral text-[11px] font-medium border-r border-secondary/40 active:bg-white/5" />
         <TrackedLink
           type="whatsapp"

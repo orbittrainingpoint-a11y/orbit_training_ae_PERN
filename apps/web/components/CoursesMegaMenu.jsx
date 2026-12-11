@@ -130,6 +130,10 @@ export default async function CoursesMegaMenu({ courses = [] }) {
                     <Link
                       key={c.id}
                       href={`/courses/${c.slug}`}
+                      // The dropdown is in the DOM (CSS-hidden) on every page, so viewport
+                      // prefetch fired ~50 RSC requests at load, starving the LCP hero image
+                      // over HTTP/1.1. Pages are static + cached, so navigation stays fast.
+                      prefetch={false}
                       className="rounded-button -mx-2 px-2 py-1.5 text-sm text-neutral hover:bg-accent/10 hover:text-accent transition-colors leading-snug"
                     >
                       {c.name}

@@ -58,7 +58,27 @@ export default function CourseSearch({ triggerClassName }) {
   const [mounted, setMounted] = useState(false);
   const inputRef = useRef(null);
 
+  const [keyboardInset, setKeyboardInset] = useState(0);
+
   useEffect(() => setMounted(true), []);
+
+  // Track how much of the layout viewport the on-screen keyboard covers, so the
+  // bottom sheet (and its input) stays visible above it.
+  useEffect(() => {
+    const vv = typeof window !== 'undefined' ? window.visualViewport : null;
+    if (!open || !vv) return undefined;
+    const update = () => {
+      setKeyboardInset(Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop)));
+    };
+    update();
+    vv.addEventListener('resize', update);
+    vv.addEventListener('scroll', update);
+    return () => {
+      vv.removeEventListener('resize', update);
+      vv.removeEventListener('scroll', update);
+      setKeyboardInset(0);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -92,12 +112,21 @@ export default function CourseSearch({ triggerClassName }) {
 
       {mounted && open && createPortal(
         // Portaled onto <body>: the trigger lives inside the fixed bottom bar (z-40), whose
-        // stacking context capped this overlay below the sticky header (z-50), so the
-        // panel slid underneath it. Top-half sheet so the mobile keyboard never covers
-        // the input; tapping the dimmed lower half closes it.
+        // stacking context capped this overlay below the sticky header (z-50).
+        // Bottom sheet rising from the sticky bar over the lower half of the screen;
+        // `keyboardInset` lifts it above the on-screen keyboard (which overlays fixed
+        // elements on iOS / recent Chrome). Tapping the dimmed upper half closes it.
         <div role="dialog" aria-modal="true" aria-label="Search courses" className="fixed inset-0 z-[110] lg:hidden">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={close} aria-hidden="true" />
-          <div className="absolute inset-x-0 top-0 h-[50dvh] min-h-[320px] flex flex-col bg-card border-b border-secondary/40 rounded-b-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden">
+          <div
+            style={keyboardInset > 0
+              ? { bottom: keyboardInset, maxHeight: `calc(100% - ${keyboardInset}px - 16px)` }
+              : { bottom: 0 }}
+            className="sheet-up absolute inset-x-0 h-[50dvh] min-h-[300px] max-h-[85dvh] flex flex-col bg-card border-t border-secondary/40 rounded-t-2xl shadow-[0_-8px_32px_rgba(0,0,0,0.5)] overflow-hidden pb-[env(safe-area-inset-bottom)]"
+          >
+          <div className="flex justify-center pt-2 shrink-0" aria-hidden="true">
+            <span className="w-10 h-1 rounded-full bg-secondary" />
+          </div>
           <div className="bg-card border-b border-secondary/40 p-4 flex items-center gap-3 shrink-0">
             <SearchIcon className="w-5 h-5 text-neutral shrink-0" />
             <input

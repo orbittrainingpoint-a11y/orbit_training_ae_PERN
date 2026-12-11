@@ -26,6 +26,14 @@ const jetbrainsMono = JetBrains_Mono({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3010';
 
+// viewport-fit=cover exposes env(safe-area-inset-*) so the mobile sticky bar can pad
+// itself clear of the phone's gesture bar / home indicator instead of sitting under it.
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -108,9 +116,8 @@ export default async function RootLayout({ children }) {
         {children}
         <Footer />
 
-        {/* Google Tag Manager — runs alongside the direct GA4 tag below, mirroring the
-            live WordPress site's setup (GTM carries other tags, e.g. Ads remarketing;
-            GA4 itself is not duplicated inside this GTM container). */}
+        {/* Google Tag Manager — runs alongside the direct GA4 tag below (GTM carries other
+            marketing tags; GA4 itself is not inside this container). */}
         {gtmId && (
           // lazyOnload: GTM/GA4 were ~600 ms of main-thread work during load, delaying the LCP
           // hero render. They now load after the page's own content (still on every page view).
@@ -123,7 +130,8 @@ export default async function RootLayout({ children }) {
           </Script>
         )}
 
-        {/* Single GA4 load — the old site's duplicate gtag.js tags were a documented LCP cause. */}
+        {/* Single GA4 load — the old site's duplicate gtag.js tags were a documented LCP cause.
+            (The GTM container does not include this GA4 ID; verified 2026-12-11.) */}
         {ga4Id && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} strategy="lazyOnload" />
