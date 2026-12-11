@@ -1,0 +1,33 @@
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Next.js
+apps/web/.next/
+apps/web/out/
+
+# Vite
+apps/admin/dist/
+
+# Prisma
+packages/db/generated/
+
+# Uploaded media (local dev storage)
+apps/api/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local scratch / tooling
+New Text Document*.txt
+*.tsbuildinfo
+.claude/settings.local.json
+uploads/
+apps/api/scripts/_tmp-*

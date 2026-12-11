@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #0a0d10;
+  color: #F3F5F6;
+}
+
+/* Infinite auto-scrolling logo strip — track holds the logo list twice so the
+   loop point at -50% lines back up with the start, giving a seamless scroll. */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+@layer components {
+  /* Matches the live site's real layout (measured directly against orbittraining.ae, not the
+     1140px figure assumed earlier from the Elementor kit's breakpoint tokens): content runs
+     near-edge-to-edge on desktop — about 95% of the viewport, capped so very wide monitors don't
+     get an unreadably long line length — and a fixed gutter on mobile/tablet. */
+  .container-boxed {
+    width: 100%;
+    max-width: 1800px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  @media (min-width: 1024px) {
+    .container-boxed {
+      padding-left: 2.5%;
+      padding-right: 2.5%;
+    }
+  }
+
+  /* --- CAD-blueprint design system: shared across every page --- */
+
+  /* Drafting-sheet corner registration marks, on any bordered panel. */
+  .corner {
+    position: relative;
+  }
+  .corner::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid rgba(84, 202, 132, 0.65);
+    border-left: 2px solid rgba(84, 202, 132, 0.65);
+  }
+  .corner::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: 10px;
+    height: 10px;
+    border-bottom: 2px solid rgba(84, 202, 132, 0.65);
+    border-right: 2px solid rgba(84, 202, 132, 0.65);
+  }
+
+  /* Faint blueprint grid, used behind hero/section backgrounds. */
+  .bg-grid-fade {
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 48px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 48px);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 90%);
+  }
+
+  /* Small uppercase pill badge — "Join Our Free Workshop Programs" etc. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #54ca84;
+    color: #54ca84;
+    background: rgba(84, 202, 132, 0.08);
+    padding: 7px 16px;
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* Small uppercase technical section caption with a trailing rule — "FIG.01 — DISCIPLINES". */
+  .lbl {
+    font-family: var(--font-mono), monospace;
+    font-size: 12px;
+    color: #4dd0e1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .lbl::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(77, 208, 225, 0.3);
+  }
+
+  .surface-card {
+    background: #11161b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .surface-card-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgba(84, 202, 132, 0.4);
+  }
+
+  .btn-accent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #54ca84;
+    color: #54ca84;
+    border-radius: 4px;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: box-shadow 0.2s ease;
+  }
+  .btn-accent:hover {
+    box-shadow: inset -2px 0px 30px -6px rgba(84, 202, 132, 0.5);
+  }
+
+  .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #54ca84;
+    color: #04140c;
+    border: 1px solid #54ca84;
+    border-radius: 4px;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-solid:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 34px -10px rgba(84, 202, 132, 0.55);
+  }
+
+  /* Amber dimension-line bullet mark, used in front of spec/checklist items. */
+  .dimtick {
+    color: #ffb04d;
+  }
+
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 8px;
+    background: rgba(84, 202, 132, 0.12);
+    color: #54ca84;
+    flex-shrink: 0;
+  }
+
+  /* Header "Courses" hover mega-menu — CSS-only, no JS. */
+  .navdrop {
+    position: relative;
+  }
+  .navdrop .dropdown {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px) translateX(-50%);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+    pointer-events: none;
+  }
+  .navdrop:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) translateX(-50%);
+    pointer-events: auto;
+  }
+
+  /* Header nav links — bigger text + an animated accent underline on hover. */
+  .nav-link {
+    position: relative;
+    font-size: 15px;
+    font-weight: 500;
+    padding-bottom: 4px;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background: #54ca84;
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Form fields — demo/contact/corporate inquiry inputs. */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field input,
+  .field textarea {
+    background: #0a0d10;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: #f3f5f6;
+    font-size: 13px;
+  }
+  .field label {
+    font-family: var(--font-mono), monospace;
+    font-size: 10px;
+    color: #4dd0e1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

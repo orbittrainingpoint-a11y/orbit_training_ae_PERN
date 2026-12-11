@@ -1,0 +1,294 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  EDITOR
+}
+
+enum CourseMode {
+  IN_PERSON
+  ONLINE
+  BOTH
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         UserRole @default(EDITOR)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  altText   String?
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+
+  coursesOg      Course[]     @relation("CourseOgImage")
+  blogFeatured   BlogPost[]   @relation("BlogFeaturedImage")
+  blogOg         BlogPost[]   @relation("BlogOgImage")
+  trainerPhotos  Trainer[]    @relation("TrainerPhoto")
+
+  @@map("media")
+}
+
+model Category {
+  id      String   @id @default(cuid())
+  name    String
+  slug    String   @unique
+  courses Course[]
+
+  @@map("categories")
+}
+
+model Trainer {
+  id            String   @id @default(cuid())
+  slug          String?  @unique
+  name          String
+  title         String?
+  badge         String?
+  bio           String?
+  credentials   String?
+  certifications String?
+  // Rich-profile sections (like the real "Karthikayan Profile" page) — each is an
+  // optional JSON array, so a trainer's page renders only the sections there is
+  // real, sourced content for, rather than every trainer needing every field.
+  stats              Json?
+  careerJourney      Json?
+  skillGroups        Json?
+  publications       Json?
+  certificationCards Json?
+  photoId       String?
+  photo         Media?   @relation("TrainerPhoto", fields: [photoId], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  courseTrainers CourseTrainer[]
+
+  @@map("trainers")
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+
+  heroDescription    String?
+  mobileDescription  String?
+  webDescription     String?
+  fullDescription1   String?
+  fullDescription2   String?
+
+  hours   String?
+  modules String?
+
+  coursePrice          String?
+  schemaType           String?
+  courseDurationHours  Int?
+  courseMode           CourseMode @default(BOTH)
+  certificateType      String?
+
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  ogImageId       String?
+  ogImage         Media?   @relation("CourseOgImage", fields: [ogImageId], references: [id])
+
+  searchKeywords String[] @default([])
+
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  curriculumItems CourseCurriculumItem[]
+  faqs            CourseFaq[]
+  courseTrainers  CourseTrainer[]
+
+  relatedFrom RelatedCourse[] @relation("RelatedFromCourse")
+  relatedTo   RelatedCourse[] @relation("RelatedToCourse")
+
+  leads       Lead[]
+  clickEvents ClickEvent[]
+
+  @@map("courses")
+}
+
+model CourseCurriculumItem {
+  id       String @id @default(cuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  position Int
+  text     String
+
+  @@index([courseId])
+  @@map("course_curriculum_items")
+}
+
+model CourseFaq {
+  id       String @id @default(cuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  position Int
+  question String
+  answer   String
+
+  @@index([courseId])
+  @@map("course_faqs")
+}
+
+model CourseTrainer {
+  courseId  String
+  trainerId String
+  course    Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  trainer   Trainer @relation(fields: [trainerId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, trainerId])
+  @@map("course_trainers")
+}
+
+model RelatedCourse {
+  courseId        String
+  relatedCourseId String
+  position        Int
+
+  course        Course @relation("RelatedFromCourse", fields: [courseId], references: [id], onDelete: Cascade)
+  relatedCourse Course @relation("RelatedToCourse", fields: [relatedCourseId], references: [id], onDelete: Cascade)
+
+  @@id([courseId, relatedCourseId])
+  @@map("related_courses")
+}
+
+model BlogPost {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  excerpt   String?
+  bodyHtml  String?
+
+  featuredImageId String?
+  featuredImage   Media? @relation("BlogFeaturedImage", fields: [featuredImageId], references: [id])
+
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+  ogImageId       String?
+  ogImage         Media?  @relation("BlogOgImage", fields: [ogImageId], references: [id])
+
+  author      String?
+  isPublished Boolean   @default(true)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("blog_posts")
+}
+
+model Job {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  jobTitle       String
+  jobDescription String?
+  jobType        String?
+  salaryRange    String?
+  jobLocation    String?
+  isPublished    Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("jobs")
+}
+
+model Page {
+  id       String @id @default(cuid())
+  slug     String @unique
+  title    String
+  sections Json
+
+  metaTitle       String?
+  metaDescription String?
+
+  updatedAt DateTime @updatedAt
+
+  @@map("pages")
+}
+
+model Redirect {
+  id         String @id @default(cuid())
+  fromPath   String @unique
+  toPath     String
+  statusCode Int    @default(301)
+  createdAt  DateTime @default(now())
+
+  @@map("redirects")
+}
+
+model Lead {
+  id           String   @id @default(cuid())
+  name         String
+  email        String?
+  phone        String?
+  courseId     String?
+  course       Course?  @relation(fields: [courseId], references: [id])
+  preferredDate DateTime?
+  message      String?
+  source       String?
+  utmSource    String?
+  utmMedium    String?
+  utmCampaign  String?
+  referrerType String?
+  /// NEW | CONTACTED | DEMO_BOOKED | ENROLLED | LOST
+  status       String   @default("NEW")
+  notes        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+
+  @@index([status])
+  @@map("leads")
+}
+
+/// Generic key/value config store — currently just the CRM webhook URL + signing
+/// secret, editable from the admin Settings screen without a code deploy.
+model Setting {
+  key   String @id
+  value String
+
+  @@map("settings")
+}
+
+/// Click/engagement tracking: WhatsApp, call, and enroll/demo-intent clicks across
+/// the public site. Separate from Lead (which is only created on a completed form
+/// submission) — this captures intent even when the visitor never finishes a form.
+model ClickEvent {
+  id          String   @id @default(cuid())
+  type        String
+  label       String?
+  path        String?
+  courseId    String?
+  course      Course?  @relation(fields: [courseId], references: [id])
+  utmSource   String?
+  utmMedium   String?
+  utmCampaign String?
+  referrer    String?
+  createdAt   DateTime @default(now())
+
+  @@index([type])
+  @@index([createdAt])
+  @@map("click_events")
+}

@@ -1,0 +1,39 @@
+const API_URL = process.env.API_URL || 'http://localhost:4010';
+
+/**
+ * Tagged fetch wrapper so `revalidateTag`/`revalidatePath` (called from the
+ * admin API on publish) can invalidate exactly the content that changed.
+ */
+async function apiFetch(path, { tags = [], revalidate = 3600 } = {}) {
+  const res = await fetch(`${API_URL}${path}`, { next: { tags, revalidate } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`API error ${res.status} for ${path}`);
+  return res.json();
+}
+
+export const getCourses = () => apiFetch('/api/courses', { tags: ['courses'] });
+export const getCourse = (slug) => apiFetch(`/api/courses/${slug}`, { tags: ['courses', `course:${slug}`] });
+export const getBlogPosts = () => apiFetch('/api/blog-posts', { tags: ['blog-posts'] });
+export const getBlogPost = (slug) => apiFetch(`/api/blog-posts/${slug}`, { tags: ['blog-posts', `blog-post:${slug}`] });
+export const getJobs = () => apiFetch('/api/jobs', { tags: ['jobs'] });
+export const getCategories = () => apiFetch('/api/categories', { tags: ['categories'] });
+export const getPage = (slug) => apiFetch(`/api/pages/slug/${slug}`, { tags: ['pages', `page:${slug}`] });
+export const getMegaMenu = () => apiFetch('/api/menu/mega-menu', { tags: ['mega-menu'] });
+export const getTrainers = () => apiFetch('/api/trainers', { tags: ['trainers'] });
+export const getTrainer = (slug) => apiFetch(`/api/trainers/slug/${slug}`, { tags: ['trainers', `trainer:${slug}`] });
+
+// Called from client components, so it needs an env var Next.js actually inlines into the
+// browser bundle — plain `API_URL` (no NEXT_PUBLIC_ prefix) is server-only and would silently
+// fall back to its hardcoded localhost default in production, sending every lead to the user's
+// own machine instead of the real API.
+export async function submitLead(payload) {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || API_URL}/api/leads`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error('Failed to submit lead');
+  return res.json();
+}
+
+export { API_URL };

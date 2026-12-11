@@ -1,0 +1,41 @@
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    // AVIF first: typically 30-50% smaller than WebP at equivalent visual quality, which
+    // directly reduces LCP for image-led pages (course/blog cards, hero images) — Next
+    // tries each format in order and falls back per the browser's own Accept header.
+    formats: ['image/avif', 'image/webp'],
+    // Next.js 16 added SSRF protection that blocks optimizing any image whose host resolves to
+    // a private IP (localhost -> 127.0.0.1 counts) regardless of remotePatterns — this was the
+    // actual cause of every uploaded image silently failing as a 0x0 broken image. Safe here
+    // since the "remote" host is our own API on the same private network, per Next's own
+    // guidance for this flag.
+    dangerouslyAllowLocalIP: true,
+    remotePatterns: [
+      // Without `port`, this pattern only matches a default-port URL — every uploaded image
+      // actually lives at http://localhost:4010/uploads/..., so every one of them was being
+      // rejected by the image optimizer ("url parameter is not allowed") and silently rendering
+      // as a 0x0 broken image indistinguishable from a dark photo against the dark theme.
+      { protocol: 'http', hostname: 'localhost', port: '4010', pathname: '/uploads/**' },
+      { protocol: 'https', hostname: '**' },
+    ],
+  },
+  async redirects() {
+    try {
+      const res = await fetch(`${process.env.API_URL}/api/redirects`);
+      if (!res.ok) return [];
+      const redirects = await res.json();
+      return redirects.map((r) => ({
+        source: r.fromPath,
+        destination: r.toPath,
+        permanent: r.statusCode === 301,
+      }));
+    } catch {
+      // The API isn't reachable at build time in some environments — fail open with no redirects
+      // rather than failing the whole build.
+      return [];
+    }
+  },
+};
+
+module.exports = nextConfig;
