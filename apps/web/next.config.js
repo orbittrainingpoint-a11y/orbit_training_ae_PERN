@@ -20,6 +20,16 @@ const nextConfig = {
       { protocol: 'https', hostname: '**' },
     ],
   },
+  // Advertise the ARD manifest in an HTTP Link header too (checked by Lighthouse alongside
+  // <link rel="ard"> and the robots.txt Agentmap line).
+  async headers() {
+    return [
+      {
+        source: '/',
+        headers: [{ key: 'Link', value: '</.well-known/ard.json>; rel="ard"; type="application/json"' }],
+      },
+    ];
+  },
   async redirects() {
     try {
       const res = await fetch(`${process.env.API_URL}/api/redirects`);

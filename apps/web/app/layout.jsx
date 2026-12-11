@@ -94,6 +94,8 @@ export default async function RootLayout({ children }) {
       {apiOrigin && <link rel="preconnect" href={apiOrigin} />}
       {gtmId && <link rel="preconnect" href="https://www.googletagmanager.com" />}
       {ga4Id && <link rel="preconnect" href="https://www.google-analytics.com" />}
+      {/* Agentic Resource Discovery manifest for AI agents (see lib/ardManifest.js). */}
+      <link rel="ard" type="application/json" href="/.well-known/ard.json" />
       <body className="font-sans">
         {/* Google Tag Manager noscript fallback — must be the first thing in <body>. */}
         {gtmId && (

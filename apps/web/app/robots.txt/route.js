@@ -35,6 +35,9 @@ Sitemap: ${SITE_URL}/sitemap.xml
 Sitemap: ${SITE_URL}/sitemap-courses.xml
 Sitemap: ${SITE_URL}/sitemap-pages.xml
 Sitemap: ${SITE_URL}/sitemap-posts.xml
+
+# Agentic Resource Discovery manifest (ARD) for AI agents
+Agentmap: ${SITE_URL}/.well-known/ard.json
 `;
 
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
