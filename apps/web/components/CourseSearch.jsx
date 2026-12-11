@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4010';
@@ -54,7 +55,10 @@ export default function CourseSearch({ triggerClassName }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [courses, setCourses] = useState(cachedCourses);
+  const [mounted, setMounted] = useState(false);
   const inputRef = useRef(null);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -86,8 +90,14 @@ export default function CourseSearch({ triggerClassName }) {
         <span>Search</span>
       </button>
 
-      {open && (
-        <div role="dialog" aria-modal="true" aria-label="Search courses" className="fixed inset-0 z-[110] flex flex-col bg-black/80 lg:hidden">
+      {mounted && open && createPortal(
+        // Portaled onto <body>: the trigger lives inside the fixed bottom bar (z-40), whose
+        // stacking context capped this overlay below the sticky header (z-50), so the
+        // panel slid underneath it. Top-half sheet so the mobile keyboard never covers
+        // the input; tapping the dimmed lower half closes it.
+        <div role="dialog" aria-modal="true" aria-label="Search courses" className="fixed inset-0 z-[110] lg:hidden">
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={close} aria-hidden="true" />
+          <div className="absolute inset-x-0 top-0 h-[50dvh] min-h-[320px] flex flex-col bg-card border-b border-secondary/40 rounded-b-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] overflow-hidden">
           <div className="bg-card border-b border-secondary/40 p-4 flex items-center gap-3 shrink-0">
             <SearchIcon className="w-5 h-5 text-neutral shrink-0" />
             <input
@@ -129,7 +139,9 @@ export default function CourseSearch({ triggerClassName }) {
               </Link>
             ))}
           </div>
-        </div>
+          </div>
+        </div>,
+        document.body,
       )}
     </>
   );
