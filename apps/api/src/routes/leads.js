@@ -3,6 +3,7 @@ const { prisma } = require('@orbit/db');
 const { requireAuth } = require('../middleware/auth');
 const { sendFacebookLeadEvent } = require('../lib/facebookCapi');
 const { sendLeadWebhook } = require('../lib/webhook');
+const { sendLeadEmail } = require('../lib/leadEmail');
 
 const router = express.Router();
 
@@ -31,6 +32,7 @@ router.post('/', async (req, res) => {
 
   sendFacebookLeadEvent(lead).catch((err) => console.error('FB CAPI send failed:', err.message));
   sendLeadWebhook(lead).catch((err) => console.error('CRM webhook send failed:', err.message));
+  sendLeadEmail(lead).catch((err) => console.error('Lead email send failed:', err.message));
 
   res.status(201).json({ ok: true, id: lead.id });
 });
