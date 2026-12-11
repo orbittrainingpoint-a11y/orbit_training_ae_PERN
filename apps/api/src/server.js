@@ -53,6 +53,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => {
-  console.log(`Orbit API listening on http://localhost:${PORT}`);
+// HOST=127.0.0.1 in production keeps the API reachable only through the web server's reverse proxy.
+const HOST = process.env.HOST || '0.0.0.0';
+app.listen(PORT, HOST, () => {
+  console.log(`Orbit API listening on http://${HOST}:${PORT}`);
 });
