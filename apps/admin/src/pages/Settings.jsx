@@ -35,12 +35,14 @@ export default function Settings() {
     }
   }
 
-  async function testWebhook() {
-    setTesting(true);
+  // Saves first so the test always uses what's on screen, then sends one test lead of that form type.
+  async function testWebhook(type = 'demo') {
+    setTesting(type);
     setMessage(null);
     try {
-      await api.post('/api/settings/test-webhook', {});
-      setMessage({ type: 'ok', text: 'Test lead sent to the webhook URL — check your CRM/receiver.' });
+      await api.put('/api/settings', values);
+      const r = await api.post('/api/settings/test-webhook', { type });
+      setMessage({ type: 'ok', text: `Saved, and a "${r.label}" test lead was sent — check your CRM.` });
     } catch (err) {
       setMessage({ type: 'error', text: err.message });
     } finally {
@@ -117,11 +119,39 @@ export default function Settings() {
           Zoho, Pipedrive, or any endpoint that accepts a JSON POST — and leads will start flowing
           through automatically. Leave it blank to disable.
         </p>
+        <p className="hint" style={{ marginBottom: 12 }}>
+          <b>Orbit CRM:</b> each form type below can go to its own CRM lead source, so the CRM shows
+          exactly which form a lead came from. In the CRM open <i>Settings → Lead Sources → Website</i>,
+          copy that source's webhook URL (https://crm.orbittraining.online/webhooks/website/…/) and paste it
+          next to the matching form. Any form left blank uses the default URL; if that's blank too, that
+          form's leads aren't sent to the CRM (they're still saved here and emailed).
+        </p>
+        {(values.form_types || []).map((f) => (
+          <div key={f.key} style={{ display: 'flex', gap: 8, alignItems: 'flex-end' }}>
+            <div style={{ flex: 1 }}>
+              <TextField
+                label={`${f.label} → webhook URL`}
+                value={values[`crm_webhook_url_${f.key}`]}
+                onChange={(v) => setField(`crm_webhook_url_${f.key}`, v)}
+                hint={f.hint}
+              />
+            </div>
+            <button
+              type="button"
+              className="btn"
+              style={{ marginBottom: 22 }}
+              onClick={() => testWebhook(f.key)}
+              disabled={!!testing || !(values[`crm_webhook_url_${f.key}`] || values.crm_webhook_url)}
+            >
+              {testing === f.key ? 'Sending…' : 'Test'}
+            </button>
+          </div>
+        ))}
         <TextField
-          label="Webhook URL"
+          label="Default webhook URL (used for any form type left blank above)"
           value={values.crm_webhook_url}
           onChange={(v) => setField('crm_webhook_url', v)}
-          hint="Orbit CRM: CRM → Settings → Lead sources → add a Website source, then paste its URL here (https://crm.orbittraining.online/webhooks/website/<token>/)"
+          hint="Optional. Also works with Zapier / Make / any endpoint that accepts a JSON POST."
         />
         <div className="field">
           <label>Signing secret (optional)</label>
@@ -150,9 +180,6 @@ export default function Settings() {
         <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
           <button className="btn" type="button" onClick={save} disabled={saving}>
             {saving ? 'Saving…' : 'Save'}
-          </button>
-          <button className="btn" type="button" onClick={testWebhook} disabled={testing || !values.crm_webhook_url}>
-            {testing ? 'Sending…' : 'Send test webhook'}
           </button>
         </div>
       </div>

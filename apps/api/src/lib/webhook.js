@@ -14,6 +14,36 @@ async function setSetting(key, value) {
   });
 }
 
+/**
+ * Form types, so each can go to its own CRM lead-source webhook ("Book Demo", "Download
+ * Brochure", ...) and the CRM shows exactly which form a lead came from. Each type's URL is
+ * the setting `crm_webhook_url_<key>`; a blank one falls back to the default `crm_webhook_url`.
+ */
+const FORM_TYPES = [
+  { key: 'demo', label: 'Book Demo', hint: 'Free-demo buttons & the course-page demo form' },
+  { key: 'brochure', label: 'Download Brochure', hint: 'Brochure download buttons' },
+  { key: 'enroll', label: 'Enroll Now', hint: 'Enroll / certificate buttons' },
+  { key: 'contact', label: 'Contact / General enquiry', hint: 'Contact page form & generic popups' },
+  { key: 'corporate', label: 'Corporate Training', hint: 'For-corporate quote form' },
+  { key: 'job', label: 'Job Application', hint: 'Career page "Apply Now" forms' },
+];
+
+// Map a lead's `source` string (set by each form on the site) to a form type.
+function formTypeFor(source = '') {
+  const s = String(source).toLowerCase();
+  if (s.startsWith('brochure')) return 'brochure';
+  if (s.startsWith('enroll')) return 'enroll';
+  if (s.startsWith('course:job:')) return 'job';
+  if (s.startsWith('course:corporate')) return 'corporate';
+  if (s.startsWith('demo') || s.startsWith('trainer:') || s.includes('book_demo') || s.startsWith('course:')) return 'demo';
+  return 'contact'; // contact-query, contact-page, popup, anything new
+}
+
+async function webhookUrlFor(lead) {
+  const type = formTypeFor(lead.source);
+  return { type, url: (await getSetting(`crm_webhook_url_${type}`)) || (await getSetting('crm_webhook_url')) };
+}
+
 const dubaiDate = (d) => new Date(d).toLocaleDateString('en-GB', {
   timeZone: 'Asia/Dubai', weekday: 'short', day: 'numeric', month: 'short', year: 'numeric',
 });
@@ -28,6 +58,7 @@ const dubaiDate = (d) => new Date(d).toLocaleDateString('en-GB', {
  *   meta                           -> full structured lead for any other receiver (CRM skips "meta")
  */
 async function buildLeadPayload(lead) {
+  const formType = FORM_TYPES.find((f) => f.key === formTypeFor(lead.source));
   const course = lead.courseName
     ? { name: lead.courseName }
     : lead.courseId
@@ -39,7 +70,7 @@ async function buildLeadPayload(lead) {
     lead.preferredDate && `Preferred demo date: ${dubaiDate(lead.preferredDate)}`,
     course?.name && `Course: ${course.name}`,
     lead.pageUrl && `Submitted from: ${lead.pageUrl}`,
-    lead.source && `Form: ${lead.source}`,
+    `Form: ${formType.label}${lead.source ? ` (${lead.source})` : ''} - orbittraining.ae`,
     traffic && `Traffic source: ${traffic}`,
   ].filter(Boolean).join('\n');
   const message = [lead.message && String(lead.message).trim(), details].filter(Boolean).join('\n\n');
@@ -50,12 +81,13 @@ async function buildLeadPayload(lead) {
     email: lead.email || '',
     course: course?.name || '',
     message,
-    form_name: 'orbittraining.ae',
+    form_name: formType.label,
     page_url: lead.pageUrl || '',
     submitted_on: new Date(lead.createdAt || Date.now()).toISOString(),
     meta: {
       event: 'lead.created',
       site: 'orbittraining.ae',
+      formType: formType.key,
       lead: { ...lead, courseName: course?.name || null },
       timestamp: Date.now(),
     },
@@ -69,7 +101,7 @@ async function buildLeadPayload(lead) {
  * so a slow/unreachable CRM never blocks or fails the actual lead submission.
  */
 async function sendLeadWebhook(lead) {
-  const url = await getSetting('crm_webhook_url');
+  const { url } = await webhookUrlFor(lead);
   if (!url) return;
 
   const secret = await getSetting('crm_webhook_secret');
@@ -86,4 +118,6 @@ async function sendLeadWebhook(lead) {
   }
 }
 
-module.exports = { getSetting, setSetting, sendLeadWebhook, buildLeadPayload };
+module.exports = {
+  getSetting, setSetting, sendLeadWebhook, buildLeadPayload, FORM_TYPES, formTypeFor, webhookUrlFor,
+};

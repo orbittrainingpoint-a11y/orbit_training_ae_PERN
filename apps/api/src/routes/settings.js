@@ -1,11 +1,27 @@
 const express = require('express');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
-const { getSetting, setSetting, sendLeadWebhook } = require('../lib/webhook');
+const {
+  getSetting, setSetting, sendLeadWebhook, FORM_TYPES, webhookUrlFor,
+} = require('../lib/webhook');
 const { revalidateTag } = require('../lib/revalidate');
 
 const router = express.Router();
 
-const PRIVATE_KEYS = ['crm_webhook_url', 'crm_webhook_secret'];
+const PRIVATE_KEYS = [
+  'crm_webhook_url',
+  'crm_webhook_secret',
+  ...FORM_TYPES.map((f) => `crm_webhook_url_${f.key}`),
+];
+
+// A representative `source` per form type, so a test lead is routed exactly like a real one.
+const TEST_SOURCE = {
+  demo: 'demo:admin-test',
+  brochure: 'brochure:admin-test',
+  enroll: 'enroll:admin-test',
+  contact: 'contact-query',
+  corporate: 'course:Corporate Training Inquiry',
+  job: 'course:Job: Test Position',
+};
 
 // Business/contact details that feed the header, footer, CTAs and the
 // Organization/LocalBusiness JSON-LD. Defaults match the values that used to be
@@ -52,6 +68,7 @@ router.get('/public', async (_req, res) => {
 router.get('/', requireAuth, requireAdmin, async (_req, res) => {
   const out = await readPublic();
   for (const key of PRIVATE_KEYS) out[key] = (await getSetting(key)) || '';
+  out.form_types = FORM_TYPES;
   res.json(out);
 });
 
@@ -66,23 +83,27 @@ router.put('/', requireAuth, requireAdmin, async (req, res) => {
 
 // Sends a fake lead through the configured webhook so the URL/secret can be
 // verified from the admin UI without waiting for a real form submission.
-router.post('/test-webhook', requireAuth, requireAdmin, async (_req, res) => {
-  const url = await getSetting('crm_webhook_url');
-  if (!url) return res.status(400).json({ error: 'No webhook URL configured yet.' });
-  try {
-    await sendLeadWebhook({
-      id: 'test-' + Date.now(),
-      name: 'TEST - Website webhook',
-      email: 'test@example.com',
-      phone: '+971500000000',
-      courseName: 'AutoCAD',
-      preferredDate: new Date().toISOString(),
-      source: 'admin-test',
+// Body: { type?: 'demo' | 'brochure' | ... } — defaults to 'demo'.
+router.post('/test-webhook', requireAuth, requireAdmin, async (req, res) => {
+  const type = TEST_SOURCE[req.body?.type] ? req.body.type : 'demo';
+  const label = FORM_TYPES.find((f) => f.key === type).label;
+  const lead = {
+    id: 'test-' + Date.now(),
+    name: `TEST - ${label} webhook`,
+    email: 'test@example.com',
+    phone: '+971500000000',
+    courseName: 'AutoCAD',
+    preferredDate: new Date().toISOString(),
+    source: TEST_SOURCE[type],
       pageUrl: 'https://orbittraining.ae/courses/autocad-course',
-      message: 'This is a test webhook delivery from the orbittraining.ae admin. Safe to delete.',
-      createdAt: new Date().toISOString(),
-    });
-    res.json({ ok: true });
+    message: 'This is a test webhook delivery from the orbittraining.ae admin. Safe to delete.',
+    createdAt: new Date().toISOString(),
+  };
+  const { url } = await webhookUrlFor(lead);
+  if (!url) return res.status(400).json({ error: `No webhook URL set for "${label}" (and no default URL).` });
+  try {
+    await sendLeadWebhook(lead);
+    res.json({ ok: true, type, label });
   } catch (err) {
     res.status(502).json({ error: err.message });
   }
