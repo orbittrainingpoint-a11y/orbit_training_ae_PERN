@@ -368,7 +368,7 @@ async function buildReport({ pages, dups, comp, ranks, startedAt }) {
   textSheet(wb.addWorksheet('Gemini Ranking Guide'), GEMINI_GUIDE);
   textSheet(wb.addWorksheet('Weekly Automation'), [['How the weekly SEO agent works', ''], ...AUTOMATION]);
 
-  const stamp = new Date().toISOString().slice(0, 10);
+  const stamp = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dubai' }); // YYYY-MM-DD, Dubai date
   const file = path.join(config.report.outDir, `orbit-seo-report-${stamp}.xlsx`);
   await wb.xlsx.writeFile(file);
 
