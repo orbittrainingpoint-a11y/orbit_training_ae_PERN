@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Before/after change report.
- *   node src/compare.js --before=<report.xlsx> --after=<report.xlsx> --changes=<changes.json> [--code=<code-changes.json>] --out=<file.xlsx>
+ *   node src/compare.js --before=<report.xlsx> --after=<report.xlsx> --changes=<changes.json> [--code=<code-changes.json>] --out=<file.xlsx> [--before-label=..] [--after-label=..]
  * Reads two SEO agent workbooks (All Pages + Summary sheets) and the content-fix log, and writes
  * one workbook: KPI deltas, per-page score changes, every content change, every code change.
  */
@@ -52,7 +52,7 @@ const fill = (cell, d) => { if (typeof d === 'number' && d) cell.fill = { type: 
 
   // Summary
   const s = wb.addWorksheet('Before vs After', { properties: { tabColor: { argb: 'FF54CA84' } } });
-  s.columns = [{ header: 'Metric', width: 46 }, { header: 'Before (live, 11 Dec)', width: 20 }, { header: 'After (local build)', width: 20 }, { header: 'Change', width: 12 }];
+  s.columns = [{ header: 'Metric', width: 46 }, { header: arg('before-label') || 'Before', width: 20 }, { header: arg('after-label') || 'After', width: 20 }, { header: 'Change', width: 12 }];
   const avg = (m, k, t) => { const xs = [...m.values()].filter((p) => (!t || p.type === t) && typeof p[k] === 'number').map((p) => p[k]); return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0; };
   const rows = [
     ['Average SEO score (all pages)', before.kpi['Average SEO score (0–100)'], after.kpi['Average SEO score (0–100)']],
