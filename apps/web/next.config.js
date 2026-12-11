@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Inline the (small, ~9 KB) CSS into the HTML instead of a render-blocking <link> request —
+  // removes the HTML -> CSS critical chain that delayed FCP/LCP on mobile.
+  experimental: { inlineCss: true },
   images: {
     // AVIF first: typically 30-50% smaller than WebP at equivalent visual quality, which
     // directly reduces LCP for image-led pages (course/blog cards, hero images) — Next

@@ -69,21 +69,12 @@ export const metadata = {
   },
 };
 
-function originOf(url) {
-  try {
-    return new URL(url).origin;
-  } catch {
-    return null;
-  }
-}
-
 export default async function RootLayout({ children }) {
   const biz = await getBusinessInfo();
   const fbPixelId = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
   const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
   const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
-  const apiOrigin = originOf(process.env.NEXT_PUBLIC_API_URL);
 
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
@@ -91,9 +82,9 @@ export default async function RootLayout({ children }) {
           cuts the DNS+TLS handshake off the critical path for the first course/blog card
           image (served from the API's own origin) and for the analytics scripts below,
           which otherwise only start connecting once their <script> tag itself loads. */}
-      {apiOrigin && <link rel="preconnect" href={apiOrigin} />}
+      {/* api.* and google-analytics.com preconnects removed: Lighthouse reported both unused
+          (images go through same-origin /_next/image; GA beacons go to analytics.google.com). */}
       {gtmId && <link rel="preconnect" href="https://www.googletagmanager.com" />}
-      {ga4Id && <link rel="preconnect" href="https://www.google-analytics.com" />}
       {/* Agentic Resource Discovery manifest for AI agents (see lib/ardManifest.js). */}
       <link rel="ard" type="application/json" href="/.well-known/ard.json" />
       <body className="font-sans">
@@ -121,7 +112,9 @@ export default async function RootLayout({ children }) {
             live WordPress site's setup (GTM carries other tags, e.g. Ads remarketing;
             GA4 itself is not duplicated inside this GTM container). */}
         {gtmId && (
-          <Script id="gtm" strategy="afterInteractive">
+          // lazyOnload: GTM/GA4 were ~600 ms of main-thread work during load, delaying the LCP
+          // hero render. They now load after the page's own content (still on every page view).
+          <Script id="gtm" strategy="lazyOnload">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
               var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
               j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
@@ -133,8 +126,8 @@ export default async function RootLayout({ children }) {
         {/* Single GA4 load — the old site's duplicate gtag.js tags were a documented LCP cause. */}
         {ga4Id && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} strategy="afterInteractive" />
-            <Script id="ga4-init" strategy="afterInteractive">
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} strategy="lazyOnload" />
+            <Script id="ga4-init" strategy="lazyOnload">
               {`window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
