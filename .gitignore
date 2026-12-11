@@ -31,3 +31,6 @@ New Text Document*.txt
 .claude/settings.local.json
 uploads/
 apps/api/scripts/_tmp-*
+
+# SEO agent output
+apps/seo-agent/reports/

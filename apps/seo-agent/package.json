@@ -1,0 +1,17 @@
+{
+  "name": "@orbit/seo-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Weekly SEO / AEO / competitor audit agent for orbittraining.ae — crawls every page, compares with competitors, builds one Excel report and emails it.",
+  "main": "src/index.js",
+  "scripts": {
+    "audit": "node src/index.js",
+    "audit:no-email": "node src/index.js --no-email"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "exceljs": "^4.4.0",
+    "nodemailer": "^7.0.13",
+    "robots-parser": "^3.1.2"
+  }
+}
