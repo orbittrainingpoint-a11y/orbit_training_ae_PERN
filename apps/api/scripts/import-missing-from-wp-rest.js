@@ -204,8 +204,15 @@ function courseMode(modes) {
 async function importCourses() {
   const wpCourses = await getAll('courses?status=publish');
   const existing = new Set((await prisma.course.findMany({ select: { slug: true } })).map((c) => c.slug));
-  const missing = wpCourses.filter((c) => !existing.has(c.slug));
-  console.log(`Courses: ${wpCourses.length} on WordPress, ${missing.length} missing here`);
+  // Never resurrect courses that were deliberately retired/merged: anything whose old URL
+  // already has a redirect (e.g. invetor-course, fortinet-firewall-course, igcse/ged).
+  const redirected = new Set((await prisma.redirect.findMany({ select: { fromPath: true } }))
+    .map((r) => r.fromPath.replace(/\/+$/, '')));
+  const isRetired = (slug) => redirected.has(`/courses/${slug}`) || redirected.has(`/${slug}`);
+  // `-ar-src` posts are empty source stubs for the Arabic subsite (out of scope, Phase 2).
+  const missing = wpCourses.filter((c) => !existing.has(c.slug) && !c.slug.endsWith('-ar-src') && !isRetired(c.slug));
+  const skipped = wpCourses.filter((c) => !existing.has(c.slug) && !missing.includes(c));
+  console.log(`Courses: ${wpCourses.length} on WordPress, ${missing.length} missing here (skipped ${skipped.length}: Arabic stubs / retired)`);
 
   const wpCats = new Map();
   const created = [];
@@ -294,7 +301,7 @@ async function importCourses() {
 async function importPosts() {
   const wpPosts = await getAll('posts?status=publish');
   const existing = new Set((await prisma.blogPost.findMany({ select: { slug: true } })).map((p) => p.slug));
-  const missing = wpPosts.filter((p) => !existing.has(p.slug));
+  const missing = wpPosts.filter((p) => !existing.has(p.slug) && !p.slug.endsWith('-ar-src'));
   console.log(`Blog posts: ${wpPosts.length} on WordPress, ${missing.length} missing here`);
 
   let n = 0;

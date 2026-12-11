@@ -54,7 +54,10 @@ let redirectsCache = { data: [], expiresAt: 0 };
 async function getRedirects() {
   if (Date.now() < redirectsCache.expiresAt) return redirectsCache.data;
   try {
-    const res = await fetch(`${API_URL}/api/redirects`);
+    // no-store: our own 5-minute TTL above is the only cache. Without it Next's fetch
+    // cache kept serving the list from process start, so redirects added later (e.g. by
+    // the WP import) never took effect until the app was restarted.
+    const res = await fetch(`${API_URL}/api/redirects`, { cache: 'no-store' });
     if (res.ok) {
       redirectsCache = { data: await res.json(), expiresAt: Date.now() + 5 * 60 * 1000 };
     }
