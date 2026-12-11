@@ -121,7 +121,7 @@ export default function Settings() {
           label="Webhook URL"
           value={values.crm_webhook_url}
           onChange={(v) => setField('crm_webhook_url', v)}
-          hint="e.g. https://hooks.zapier.com/hooks/catch/xxxxx/xxxxx/"
+          hint="Orbit CRM: CRM → Settings → Lead sources → add a Website source, then paste its URL here (https://crm.orbittraining.online/webhooks/website/<token>/)"
         />
         <div className="field">
           <label>Signing secret (optional)</label>
@@ -161,23 +161,21 @@ export default function Settings() {
         <h4 style={{ marginTop: 0 }}>Payload shape</h4>
         <pre style={{ fontSize: 12, overflow: 'auto', background: 'var(--bg-subtle, #f5f6f8)', padding: 12, borderRadius: 6 }}>
 {`{
-  "event": "lead.created",
-  "timestamp": 1733000000000,
-  "data": {
-    "id": "...",
-    "name": "...",
-    "email": "...",
-    "phone": "...",
-    "courseId": "...",
-    "preferredDate": "2026-12-30T00:00:00.000Z | null",
-    "status": "NEW",
-    "source": "demo:cta-banner",
-    "utmSource": "...",
-    "utmMedium": "...",
-    "utmCampaign": "...",
-    "referrerType": "chatgpt | perplexity | gemini | copilot | null",
-    "pageUrl": "https://orbittraining.ae/courses/... (page the form was submitted from)",
-    "createdAt": "..."
+  "name": "...",
+  "phone": "...",
+  "email": "...",
+  "course": "AutoCAD (course name)",
+  "message": "<visitor's message>\\n\\nPreferred demo date: Tue, 30 Dec 2026\\nCourse: ...\\nSubmitted from: https://orbittraining.ae/courses/...\\nForm: ...\\nTraffic source: ...",
+  "form_name": "orbittraining.ae",
+  "page_url": "https://orbittraining.ae/courses/...",
+  "submitted_on": "2026-12-11T10:00:00.000Z",
+  "meta": {
+    "event": "lead.created",
+    "site": "orbittraining.ae",
+    "lead": { "id", "name", "email", "phone", "courseId", "courseName", "preferredDate",
+              "status", "source", "utmSource", "utmMedium", "utmCampaign",
+              "referrerType", "pageUrl", "createdAt" },
+    "timestamp": 1733000000000
   }
 }`}
         </pre>

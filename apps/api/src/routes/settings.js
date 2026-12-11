@@ -72,12 +72,14 @@ router.post('/test-webhook', requireAuth, requireAdmin, async (_req, res) => {
   try {
     await sendLeadWebhook({
       id: 'test-' + Date.now(),
-      name: 'Test Lead',
+      name: 'TEST - Website webhook',
       email: 'test@example.com',
       phone: '+971500000000',
+      courseName: 'AutoCAD',
       preferredDate: new Date().toISOString(),
       source: 'admin-test',
-      message: 'This is a test webhook delivery from the Orbit admin.',
+      pageUrl: 'https://orbittraining.ae/courses/autocad-course',
+      message: 'This is a test webhook delivery from the orbittraining.ae admin. Safe to delete.',
       createdAt: new Date().toISOString(),
     });
     res.json({ ok: true });
