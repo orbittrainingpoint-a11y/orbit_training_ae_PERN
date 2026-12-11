@@ -2,7 +2,10 @@
 
 import { useState } from 'react';
 
-export default function ReadMoreSection({ label, html }) {
+// `text` overrides the English UI strings (used by the Arabic course pages).
+const EN_TEXT = { eyebrow: 'In depth', suffix: ' Detailed Description', more: 'Read More', less: 'Read Less' };
+
+export default function ReadMoreSection({ label, html, text = EN_TEXT }) {
   // Folded by default for the visible UI — but this is purely a visual CSS clamp
   // (line-clamp + overflow-hidden), never display:none or conditional rendering, so the
   // full text below is always present in the server-rendered HTML a crawler reads,
@@ -14,9 +17,9 @@ export default function ReadMoreSection({ label, html }) {
     <section className="grid lg:grid-cols-[380px_1fr] gap-8">
       <div>
         <div className="lbl">FIG.05 — IN DEPTH</div>
-        <span className="eyebrow">In depth</span>
+        <span className="eyebrow">{text.eyebrow}</span>
         <h2 className="mt-5 text-xl lg:text-2xl font-semibold leading-snug">
-          <span className="text-accent">{label}</span> Detailed Description
+          <span className="text-accent">{label}</span>{text.suffix}
         </h2>
       </div>
       <div className="surface-card p-6 lg:p-8">
@@ -30,7 +33,7 @@ export default function ReadMoreSection({ label, html }) {
           aria-expanded={open}
           className="text-accent text-sm font-medium mt-5 hover:underline"
         >
-          {open ? 'Read Less' : 'Read More'}
+          {open ? text.less : text.more}
         </button>
       </div>
     </section>

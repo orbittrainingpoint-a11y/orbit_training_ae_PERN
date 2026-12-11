@@ -13,7 +13,10 @@ async function apiFetch(path, { tags = [], revalidate = 3600 } = {}) {
 
 export const getCourses = () => apiFetch('/api/courses', { tags: ['courses'] });
 export const getCourse = (slug) => apiFetch(`/api/courses/${slug}`, { tags: ['courses', `course:${slug}`] });
-export const getBlogPosts = () => apiFetch('/api/blog-posts', { tags: ['blog-posts'] });
+// No section = the main blog only; pass a news section name, or 'all' (sitemaps).
+export const getBlogPosts = (section) => apiFetch(`/api/blog-posts${section ? `?section=${section}` : ''}`, { tags: ['blog-posts'] });
+export const getCourseTranslation = (slug, locale) => apiFetch(`/api/courses/${slug}/translations/${locale}`, { tags: ['courses', `course:${slug}`] });
+export const getCourseTranslations = (locale) => apiFetch(`/api/courses/translations/${locale}`, { tags: ['courses'] });
 export const getBlogPost = (slug) => apiFetch(`/api/blog-posts/${slug}`, { tags: ['blog-posts', `blog-post:${slug}`] });
 export const getJobs = () => apiFetch('/api/jobs', { tags: ['jobs'] });
 export const getCategories = () => apiFetch('/api/categories', { tags: ['categories'] });

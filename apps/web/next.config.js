@@ -34,19 +34,24 @@ const nextConfig = {
     ];
   },
   async redirects() {
+    // WordPress served the "computerandai" post type at /computer_and_ai/<slug> and 301'd the
+    // post-type slug there; keep doing so.
+    const staticRules = [
+      { source: '/computerandai/:slug', destination: '/computer_and_ai/:slug', permanent: true },
+    ];
     try {
       const res = await fetch(`${process.env.API_URL}/api/redirects`);
-      if (!res.ok) return [];
+      if (!res.ok) return staticRules;
       const redirects = await res.json();
-      return redirects.map((r) => ({
+      return [...staticRules, ...redirects.map((r) => ({
         source: r.fromPath,
         destination: r.toPath,
         permanent: r.statusCode === 301,
-      }));
+      }))];
     } catch {
       // The API isn't reachable at build time in some environments — fail open with no redirects
       // rather than failing the whole build.
-      return [];
+      return staticRules;
     }
   },
 };

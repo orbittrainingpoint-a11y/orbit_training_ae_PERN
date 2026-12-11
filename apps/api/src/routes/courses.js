@@ -69,15 +69,40 @@ router.get('/id/:id', requireAuth, async (req, res) => {
   res.json(serializeCourse(course));
 });
 
+// GET /api/courses/translations/:locale — published translations (e.g. the Arabic mirror),
+// for sitemaps and static params. Declared before /:slug so 'translations' isn't read as a slug.
+router.get('/translations/:locale', async (req, res) => {
+  const rows = await prisma.courseTranslation.findMany({
+    where: { locale: req.params.locale, isPublished: true, course: { isPublished: true } },
+    select: { name: true, updatedAt: true, course: { select: { slug: true } } },
+    orderBy: { course: { slug: 'asc' } },
+  });
+  res.json(rows.map((r) => ({ slug: r.course.slug, name: r.name, updatedAt: r.updatedAt })));
+});
+
+// GET /api/courses/:slug/translations/:locale — the localised page: translated text plus the
+// English course's shared data (images, category, trainers, related courses, mode, price).
+router.get('/:slug/translations/:locale', optionalAuth, async (req, res) => {
+  const course = await prisma.course.findUnique({ where: { slug: req.params.slug }, include: detailInclude });
+  if (!course || (!course.isPublished && !req.user)) return res.status(404).json({ error: 'Course not found' });
+  const translation = await prisma.courseTranslation.findUnique({
+    where: { courseId_locale: { courseId: course.id, locale: req.params.locale } },
+  });
+  if (!translation || (!translation.isPublished && !req.user)) return res.status(404).json({ error: 'Translation not found' });
+  res.json({ course: serializeCourse(course), translation });
+});
+
 // GET /api/courses/:slug — public detail
 router.get('/:slug', optionalAuth, async (req, res) => {
   const course = await prisma.course.findUnique({
     where: { slug: req.params.slug },
-    include: detailInclude,
+    include: { ...detailInclude, translations: { where: { isPublished: true }, select: { locale: true } } },
   });
   if (!course) return res.status(404).json({ error: 'Course not found' });
   if (!course.isPublished && !req.user) return res.status(404).json({ error: 'Course not found' });
-  res.json(serializeCourse(course));
+  // `locales` lets the English page emit hreflang alternates for its translations.
+  const { translations, ...rest } = course;
+  res.json({ ...serializeCourse(rest), locales: translations.map((t) => t.locale) });
 });
 
 function extractNested(body) {
@@ -87,6 +112,7 @@ function extractNested(body) {
     trainerIds = [],
     relatedCourseIds = [],
     category, // ignore any nested category object if sent by mistake
+    locales, translations, // read-only, from the public detail route
     ...rest
   } = body;
   return { rest, curriculumItems, faqs, trainerIds, relatedCourseIds };

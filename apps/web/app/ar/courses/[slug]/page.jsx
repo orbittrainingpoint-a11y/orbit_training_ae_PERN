@@ -1,0 +1,276 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { getCourseTranslation, getCourseTranslations } from '../../../../lib/api';
+import {
+  buildJsonLd, breadcrumbSchema, courseSchema, faqSchema, pageOpenGraph,
+} from '../../../../lib/seo';
+import JsonLd from '../../../../components/JsonLd';
+import FaqAccordion from '../../../../components/FaqAccordion';
+import LeadForm from '../../../../components/LeadForm';
+import LeadCaptureModal from '../../../../components/LeadCaptureModal';
+import ReadMoreSection from '../../../../components/ReadMoreSection';
+
+/**
+ * Arabic mirror of a course page (Phase 2, migrated from the WordPress "-ar-src" posts).
+ * Translated text comes from CourseTranslation; images, trainers, related courses, mode and
+ * price are shared with the English course. The root layout is English, so this page marks
+ * its own content lang="ar" dir="rtl".
+ */
+
+const arabicFont = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+});
+
+export const revalidate = 3600;
+
+export async function generateStaticParams() {
+  const rows = await getCourseTranslations('ar').catch(() => []);
+  return (rows || []).map((r) => ({ slug: r.slug }));
+}
+
+const languageAlternates = (slug) => ({
+  en: `/courses/${slug}`,
+  ar: `/ar/courses/${slug}`,
+  'x-default': `/courses/${slug}`,
+});
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const data = await getCourseTranslation(slug, 'ar');
+  if (!data) return {};
+  const { course, translation: t } = data;
+  return {
+    title: { absolute: t.metaTitle || `${t.name} – Orbit Training` },
+    description: t.metaDescription || t.webDescription || undefined,
+    keywords: t.metaKeywords || undefined,
+    alternates: { canonical: `/ar/courses/${slug}`, languages: languageAlternates(slug) },
+    openGraph: pageOpenGraph({
+      url: `/ar/courses/${slug}`,
+      locale: 'ar_AE',
+      images: course.ogImage
+        ? [{ url: course.ogImage.url, width: course.ogImage.width || undefined, height: course.ogImage.height || undefined, alt: t.name }]
+        : undefined,
+    }),
+  };
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 20 20" fill="none" className="w-5 h-5 text-accent shrink-0 mt-0.5">
+      <circle cx="10" cy="10" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M6 10.5l2.5 2.5L14 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Chip({ children }) {
+  return (
+    <span className="flex items-center gap-2 border border-secondary/35 rounded-button px-4 py-2">
+      <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
+      {children}
+    </span>
+  );
+}
+
+export default async function ArabicCoursePage({ params }) {
+  const { slug } = await params;
+  const data = await getCourseTranslation(slug, 'ar');
+  if (!data) notFound();
+  const { course, translation: t } = data;
+  const path = `/ar/courses/${slug}`;
+
+  const curriculum = Array.isArray(t.curriculum) ? t.curriculum : [];
+  const faqs = Array.isArray(t.faqs) ? t.faqs : [];
+
+  // Related courses link to their Arabic page when one exists, else the English page.
+  const arRows = await getCourseTranslations('ar').catch(() => []);
+  const arNames = Object.fromEntries((arRows || []).map((r) => [r.slug, r.name]));
+  const related = (course.relatedCourses || []).slice(0, 6);
+
+  const jsonLd = buildJsonLd([
+    breadcrumbSchema([
+      { name: 'الرئيسية', path: '/' },
+      { name: 'الدورات', path: '/courses' },
+      { name: t.name, path },
+    ]),
+    courseSchema(
+      {
+        ...course,
+        name: t.name,
+        webDescription: t.webDescription,
+        heroDescription: t.heroDescription,
+        trainers: t.instructorName
+          ? [{ name: t.instructorName, credentials: t.instructorCredentials }]
+          : course.trainers,
+      },
+      { path, inLanguage: 'ar' },
+    ),
+    faqSchema(faqs),
+  ]);
+
+  const webParagraphs = (t.webDescription || '').split(/\n+/).filter(Boolean);
+  const trainerPhoto = course.trainers?.[0]?.photo?.url;
+
+  return (
+    <main lang="ar" dir="rtl" className={`pb-16 ${arabicFont.className}`}>
+      <JsonLd data={jsonLd} />
+
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-secondary/25">
+        <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'radial-gradient(circle at top center, rgba(84,202,132,0.2) 0%, rgba(84,202,132,0) 55%)' }}
+        />
+        <div className="container-boxed relative py-10 lg:py-20 grid lg:grid-cols-[1fr_380px] gap-10">
+          <div className="text-center lg:text-start">
+            <nav className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-neutral mb-6">
+              <Link href="/" className="hover:text-accent transition-colors">الرئيسية</Link>
+              <span className="text-secondary">/</span>
+              <Link href="/courses" className="hover:text-accent transition-colors">الدورات</Link>
+              <span className="text-secondary">/</span>
+              <Link href={`/courses/${slug}`} hrefLang="en" lang="en" className="hover:text-accent transition-colors">English</Link>
+            </nav>
+            <span className="eyebrow">انضم إلى ورش العمل المجانية</span>
+            <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.3] max-w-2xl mx-auto lg:mx-0">{t.name}</h1>
+            {t.heroDescription && (
+              <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">{t.heroDescription}</p>
+            )}
+            <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-8 mb-2 text-sm text-neutral">
+              {t.hours && <Chip>{t.hours}</Chip>}
+              {t.modules && <Chip>{t.modules}</Chip>}
+              {t.certificateType && <Chip>{t.certificateType}</Chip>}
+            </div>
+            <div className="flex flex-wrap justify-center lg:justify-start gap-4 mt-5">
+              <LeadCaptureModal
+                trigger="حمّل الكتيب التعريفي"
+                triggerClassName="btn-solid"
+                heading="حمّل الكتيب التعريفي"
+                courseId={course.id}
+                courseName={course.name}
+                source={`brochure:${course.name} (ar)`}
+                submitLabel="Download Now"
+              />
+              <LeadCaptureModal
+                trigger="احجز عرضاً تجريبياً مجانياً"
+                triggerClassName="btn-accent"
+                heading="احجز عرضاً تجريبياً مجانياً"
+                courseId={course.id}
+                courseName={course.name}
+                source={`demo:${course.name} (ar)`}
+                submitLabel="احجز الآن"
+                showDemoDate
+              />
+            </div>
+          </div>
+
+          <div id="book-demo" className="surface-card shadow-card p-6 h-fit lg:sticky lg:top-24 scroll-mt-24">
+            <h2 className="font-semibold text-lg mb-1">احجز <span className="text-accent">العرض التجريبي المجاني</span></h2>
+            <p className="text-neutral text-sm mb-4">بدون تكلفة. بدون التزام. إجابات حقيقية فقط.</p>
+            <LeadForm courseId={course.id} courseName={course.name} showDemoDate />
+          </div>
+        </div>
+      </section>
+
+      {/* Overview */}
+      {webParagraphs.length > 0 && (
+        <section className="container-boxed py-16 lg:py-20">
+          <span className="eyebrow">نظرة عامة</span>
+          <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug max-w-3xl">
+            احصل على شهادة معتمدة في <span className="text-accent">{t.name}</span>
+          </h2>
+          <div className="mt-5 max-w-3xl">
+            {webParagraphs.map((para, i) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <p key={i} className="text-neutral mb-4 leading-loose">{para}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Curriculum */}
+      {curriculum.length > 0 && (
+        <section className="container-boxed pb-16 lg:pb-20">
+          <div className="bg-accent text-background font-semibold rounded-button px-6 py-3.5 mb-6">
+            ماذا ستتعلم في هذه الدورة؟
+          </div>
+          <ul className="grid sm:grid-cols-2 gap-3">
+            {curriculum.map((item, i) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <li key={i} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
+                <CheckIcon />
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Trainer */}
+      {t.instructorName && (
+        <section className="container-boxed py-16 lg:py-20 border-t border-secondary/20">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="eyebrow">تعرّف على مدربك</span>
+            <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
+              المدرب <span className="text-accent">المحترف</span>
+            </h2>
+          </div>
+          <div className="surface-card p-6 lg:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 max-w-3xl mx-auto">
+            {trainerPhoto && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={trainerPhoto} alt={t.instructorName} loading="lazy" className="w-28 h-28 rounded-full object-cover border border-secondary/40" />
+            )}
+            <div className="text-center sm:text-start">
+              <h3 className="text-xl font-semibold">{t.instructorName}</h3>
+              {t.instructorCredentials && <p className="text-neutral mt-3 leading-loose">{t.instructorCredentials}</p>}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="container-boxed py-16 lg:py-20 border-t border-secondary/20 space-y-16 lg:space-y-20">
+        <ReadMoreSection
+          label={t.name}
+          html={[t.fullDescription1, t.fullDescription2].filter(Boolean).join('\n')}
+          text={{ eyebrow: 'تفاصيل الدورة', suffix: ' — وصف تفصيلي', more: 'اقرأ المزيد', less: 'عرض أقل' }}
+        />
+
+        {faqs.length > 0 && (
+          <section>
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <span className="eyebrow">الأسئلة الشائعة</span>
+              <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
+                <span className="text-accent">إجابات عن الأسئلة الشائعة</span> حول الدورة
+              </h2>
+            </div>
+            <div className="max-w-3xl mx-auto">
+              <FaqAccordion faqs={faqs} />
+            </div>
+          </section>
+        )}
+
+        {related.length > 0 && (
+          <section>
+            <h2 className="text-2xl lg:text-3xl font-semibold mb-8">دورات <span className="text-accent">ذات صلة</span></h2>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {related.map((r) => (
+                <li key={r.id}>
+                  <Link
+                    href={arNames[r.slug] ? `/ar/courses/${r.slug}` : `/courses/${r.slug}`}
+                    className="surface-card block px-5 py-4 hover:border-accent/40 transition-colors"
+                    {...(arNames[r.slug] ? {} : { lang: 'en', hrefLang: 'en' })}
+                  >
+                    {arNames[r.slug] || r.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}

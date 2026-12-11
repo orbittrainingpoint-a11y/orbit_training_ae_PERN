@@ -2,16 +2,20 @@ const express = require('express');
 const { prisma } = require('@orbit/db');
 const { requireAuth, optionalAuth } = require('../middleware/auth');
 const { pingIndexNow } = require('../lib/indexnow');
-const { revalidatePath } = require('../lib/revalidate');
+const { revalidatePath, revalidateTag } = require('../lib/revalidate');
 
 const router = express.Router();
 
 // Excludes bodyHtml (full articles run tens of KB each) — see the equivalent note on the
 // courses list route; the list is used for cards/sitemaps, not full content.
+// ?section=<name> lists one WordPress news section; ?section=all lists everything (sitemaps,
+// admin). Default is the main blog only, so syndicated news never floods /blog.
 router.get('/', optionalAuth, async (req, res) => {
   const showAll = req.query.all === '1' && req.user;
+  const { section } = req.query;
+  const sectionWhere = section === 'all' ? {} : { section: section || null };
   const posts = await prisma.blogPost.findMany({
-    where: showAll ? {} : { isPublished: true },
+    where: { ...(showAll ? {} : { isPublished: true }), ...sectionWhere },
     select: {
       id: true,
       slug: true,
@@ -21,6 +25,7 @@ router.get('/', optionalAuth, async (req, res) => {
       isPublished: true,
       publishedAt: true,
       author: true,
+      section: true,
       updatedAt: true,
       featuredImage: true,
     },
@@ -50,17 +55,23 @@ router.get('/:slug', optionalAuth, async (req, res) => {
   res.json(post);
 });
 
+// Public URL of a post: main blog posts live at /blog/<slug>; WordPress news-section posts
+// keep their original /<section>/<slug> address.
+const postPath = (post) => (post.section ? `/${post.section}/${post.slug}` : `/blog/${post.slug}`);
+
 router.post('/', requireAuth, async (req, res) => {
   const post = await prisma.blogPost.create({ data: req.body });
-  pingIndexNow(`/blog/${post.slug}`);
-  revalidatePath(`/blog/${post.slug}`);
+  pingIndexNow(postPath(post));
+  revalidatePath(postPath(post));
+  revalidateTag('blog-posts');
   res.status(201).json(post);
 });
 
 router.put('/:id', requireAuth, async (req, res) => {
   const post = await prisma.blogPost.update({ where: { id: req.params.id }, data: req.body });
-  pingIndexNow(`/blog/${post.slug}`);
-  revalidatePath(`/blog/${post.slug}`);
+  pingIndexNow(postPath(post));
+  revalidatePath(postPath(post));
+  revalidateTag('blog-posts');
   res.json(post);
 });
 

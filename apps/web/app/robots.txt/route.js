@@ -33,6 +33,7 @@ Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml
 Sitemap: ${SITE_URL}/sitemap-courses.xml
+Sitemap: ${SITE_URL}/sitemap-courses-ar.xml
 Sitemap: ${SITE_URL}/sitemap-pages.xml
 Sitemap: ${SITE_URL}/sitemap-posts.xml
 

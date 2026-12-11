@@ -36,11 +36,11 @@ const DEFAULT_OG_IMAGE: OgImage = {
  * objects across segments) — so every page has to re-include the shared
  * fields itself rather than relying on inheriting them from the root.
  */
-export function pageOpenGraph({ url, images }: { url: string; images?: OgImage[] }) {
+export function pageOpenGraph({ url, images, locale = 'en_US' }: { url: string; images?: OgImage[]; locale?: string }) {
   return {
     type: 'website' as const,
     siteName: ORG_NAME,
-    locale: 'en_US',
+    locale,
     url,
     images: images && images.length > 0 ? images : [DEFAULT_OG_IMAGE],
   };
@@ -196,14 +196,14 @@ interface BlogPostLike {
 // BlogPosting rich-result markup — the old site had no Article schema on blog posts at
 // all, which is both a missed Google rich-result eligibility signal and a weaker
 // AI-citation/E-E-A-T signal (no machine-readable author/date) than the course pages get.
-export function articleSchema(post: BlogPostLike): BlogPosting {
+export function articleSchema(post: BlogPostLike, path: string = `/blog/${post.slug}`): BlogPosting {
   const image = post.featuredImage?.url || post.ogImage?.url;
   return {
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.metaDescription || post.excerpt || undefined,
-    url: `${SITE_URL}/blog/${post.slug}`,
-    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}/blog/${post.slug}` },
+    url: `${SITE_URL}${path}`,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` },
     ...(image ? { image: image.startsWith('http') ? image : `${SITE_URL}${image}` } : {}),
     ...(post.publishedAt ? { datePublished: new Date(post.publishedAt).toISOString() } : {}),
     dateModified: new Date(post.updatedAt || post.publishedAt || Date.now()).toISOString(),
@@ -216,13 +216,18 @@ export function articleSchema(post: BlogPostLike): BlogPosting {
   };
 }
 
-export function courseSchema(course: CourseLike): Course {
+// `path`/`inLanguage` let the Arabic mirror (/ar/courses/<slug>) describe itself.
+export function courseSchema(
+  course: CourseLike,
+  { path = `/courses/${course.slug}`, inLanguage = 'en' }: { path?: string; inLanguage?: string } = {},
+): Course {
   return {
     '@type': 'Course',
     name: course.name,
     description: course.webDescription || course.heroDescription || undefined,
     provider: { '@type': 'Organization', name: ORG_NAME, sameAs: SITE_URL },
-    url: `${SITE_URL}/courses/${course.slug}`,
+    url: `${SITE_URL}${path}`,
+    ...(inLanguage !== 'en' ? { inLanguage } : {}),
     ...(course.courseDurationHours
       ? { timeRequired: `PT${course.courseDurationHours}H` }
       : {}),
@@ -248,7 +253,7 @@ export function courseSchema(course: CourseLike): Course {
       // schema.org's CourseInstance.location expects a Place (or VirtualLocation), not
       // plain text — a bare string here is loosely tolerated but not what's documented.
       location: { '@type': 'Place', name: 'Dubai, UAE' },
-      inLanguage: 'en',
+      inLanguage,
       // `offers` belongs on CourseInstance (it extends Event, which has `offers`),
       // not on Course itself — only set when a real price exists in the CMS so we
       // never fabricate one for the courses without a listed price.
@@ -259,7 +264,7 @@ export function courseSchema(course: CourseLike): Course {
             price: course.coursePrice,
             priceCurrency: 'AED',
             availability: 'https://schema.org/InStock',
-            url: `${SITE_URL}/courses/${course.slug}`,
+            url: `${SITE_URL}${path}`,
           },
         }
         : {}),

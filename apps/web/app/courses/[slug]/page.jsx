@@ -41,6 +41,16 @@ export async function generateMetadata({ params }) {
       // A clean Markdown mirror for AI crawlers/LLMs (served by middleware.js) —
       // discoverable the same way RSS/JSON Feed alternates are.
       types: { 'text/markdown': `/courses/${course.slug}.md` },
+      // hreflang pair with the Arabic mirror (/ar/courses/<slug>) when one is published.
+      ...(course.locales?.includes('ar')
+        ? {
+          languages: {
+            en: `/courses/${course.slug}`,
+            ar: `/ar/courses/${course.slug}`,
+            'x-default': `/courses/${course.slug}`,
+          },
+        }
+        : {}),
     },
     openGraph: pageOpenGraph({
       url: `/courses/${course.slug}`,
@@ -112,6 +122,17 @@ export default async function CoursePage({ params }) {
               <ChipIcon />
               Join Our Free Workshop Programs
             </span>
+            {course.locales?.includes('ar') && (
+              <a
+                href={`/ar/courses/${course.slug}`}
+                hrefLang="ar"
+                lang="ar"
+                dir="rtl"
+                className="ms-3 inline-block align-middle text-sm text-neutral hover:text-accent transition-colors border border-secondary/35 rounded-button px-3 py-1"
+              >
+                النسخة العربية
+              </a>
+            )}
             <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] max-w-2xl mx-auto lg:mx-0">{courseDisplayName(course.name)}</h1>
             <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">
               Our {courseWithWord(course.name)} combines hands-on projects with expert instruction, helping you build real, job-ready skills in Dubai.

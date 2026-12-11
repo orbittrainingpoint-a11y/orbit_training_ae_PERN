@@ -120,6 +120,7 @@ model Course {
   curriculumItems CourseCurriculumItem[]
   faqs            CourseFaq[]
   courseTrainers  CourseTrainer[]
+  translations    CourseTranslation[]
 
   relatedFrom RelatedCourse[] @relation("RelatedFromCourse")
   relatedTo   RelatedCourse[] @relation("RelatedToCourse")
@@ -192,11 +193,16 @@ model BlogPost {
   ogImage         Media?  @relation("BlogOgImage", fields: [ogImageId], references: [id])
 
   author      String?
+  // null = the main /blog. Otherwise one of the old WordPress news sections
+  // (software | computer_and_ai | news | technology), served at /<section>/<slug>
+  // to keep the original URLs, and kept out of the /blog listing.
+  section     String?
   isPublished Boolean   @default(true)
   publishedAt DateTime?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
+  @@index([section])
   @@map("blog_posts")
 }
 
@@ -293,4 +299,42 @@ model ClickEvent {
   @@index([type])
   @@index([createdAt])
   @@map("click_events")
+}
+
+// Localised copy of a course (Phase 2: the Arabic mirror at /ar/courses/<slug>, migrated
+// from the WordPress "-ar-src" shadow posts). Shares the English course's slug, prices,
+// category, images and related courses; only the text lives here.
+model CourseTranslation {
+  id       String @id @default(cuid())
+  courseId String
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  locale   String // "ar"
+
+  name              String
+  heroDescription   String?
+  mobileDescription String?
+  webDescription    String?
+  fullDescription1  String?
+  fullDescription2  String?
+  hours             String?
+  modules           String?
+  certificateType   String?
+  instructorName        String?
+  instructorCredentials String?
+
+  // [{ text }] and [{ question, answer }], in display order
+  curriculum Json @default("[]")
+  faqs       Json @default("[]")
+
+  metaTitle       String?
+  metaDescription String?
+  metaKeywords    String?
+
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([courseId, locale])
+  @@index([locale])
+  @@map("course_translations")
 }

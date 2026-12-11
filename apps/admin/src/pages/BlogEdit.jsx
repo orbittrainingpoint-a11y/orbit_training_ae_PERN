@@ -1,7 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api } from '../lib/api';
-import { TextField, TextareaField, RichTextField, CheckboxField, MediaField } from '../components/fields';
+import { TextField, TextareaField, RichTextField, CheckboxField, MediaField, SelectField } from '../components/fields';
+
+// Old WordPress news sections keep their original /<section>/<slug> URLs and stay out of /blog.
+const SECTIONS = [
+  { value: 'software', label: 'Software news — /software/<slug>' },
+  { value: 'computer_and_ai', label: 'Computer & AI — /computer_and_ai/<slug>' },
+  { value: 'news', label: 'News — /news/<slug>' },
+  { value: 'technology', label: 'Technology — /technology/<slug>' },
+];
 
 const EMPTY = {
   slug: '', title: '', excerpt: '', bodyHtml: '', author: '',
@@ -53,6 +61,13 @@ export default function BlogEdit() {
       <form className="card" onSubmit={handleSubmit}>
         <TextField label="Title" value={item.title} onChange={(v) => setField('title', v)} />
         <TextField label="Slug" value={item.slug} onChange={(v) => setField('slug', v)} />
+        <SelectField
+          label="Section"
+          value={item.section}
+          onChange={(v) => setField('section', v || null)}
+          options={SECTIONS}
+          hint="Leave empty (—) for a normal blog post at /blog/<slug>."
+        />
         <TextField label="Author" value={item.author} onChange={(v) => setField('author', v)} />
         <TextareaField label="Excerpt" value={item.excerpt} onChange={(v) => setField('excerpt', v)} rows={3} />
         <RichTextField label="Body" value={item.bodyHtml} onChange={(v) => setField('bodyHtml', v)} />

@@ -6,7 +6,7 @@ export default function BlogList() {
   const [items, setItems] = useState(null);
 
   useEffect(() => {
-    api.get('/api/blog-posts?all=1').then(setItems);
+    api.get('/api/blog-posts?all=1&section=all').then(setItems);
   }, []);
 
   async function remove(id) {
