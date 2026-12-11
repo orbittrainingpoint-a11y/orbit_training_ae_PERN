@@ -14,6 +14,7 @@ export async function GET(request) {
   }
 
   if (path) revalidatePath(path);
-  if (tag) revalidateTag(tag);
+  // expire: 0 — the next request re-fetches instead of serving stale data (an admin save must show at once).
+  if (tag) revalidateTag(tag, { expire: 0 });
   return Response.json({ revalidated: true, path, tag });
 }
