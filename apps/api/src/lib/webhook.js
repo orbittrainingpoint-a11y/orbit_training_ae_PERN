@@ -111,7 +111,18 @@ async function sendLeadWebhook(lead) {
     headers['X-Orbit-Signature'] = crypto.createHmac('sha256', secret).update(payload).digest('hex');
   }
 
-  const res = await fetch(url, { method: 'POST', headers, body: payload, signal: AbortSignal.timeout(15000) });
+  // Follow redirects ourselves: a plain fetch turns a POST into a GET on 301/302, which would
+  // silently drop the lead (the CRM 301s http:// -> https://, and its copied URLs are http://).
+  let target = url;
+  let res;
+  for (let hop = 0; hop < 3; hop += 1) {
+    res = await fetch(target, {
+      method: 'POST', headers, body: payload, redirect: 'manual', signal: AbortSignal.timeout(15000),
+    });
+    const next = res.headers.get('location');
+    if (![301, 302, 303, 307, 308].includes(res.status) || !next) break;
+    target = new URL(next, target).toString();
+  }
   if (!res.ok) {
     const body = await res.text().catch(() => '');
     throw new Error(`CRM webhook responded ${res.status} ${body.slice(0, 200)}`);
