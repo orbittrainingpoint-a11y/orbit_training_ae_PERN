@@ -28,6 +28,31 @@ app.use('/uploads', express.static(UPLOAD_DIR));
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
 
+// robots.txt for api.orbittraining.ae. Uploaded images (course/blog/OG images) must stay
+// crawlable for Google Images and social link previews; the public content endpoints stay
+// open for AI agents (advertised in the site's ARD manifest); everything else is private.
+app.get('/robots.txt', (_req, res) => {
+  res.type('text/plain').set('Cache-Control', 'public, max-age=3600').send(`# robots.txt for the Orbit Training API host
+# Public site: https://orbittraining.ae
+
+User-agent: *
+Allow: /uploads/
+Allow: /api/courses
+Allow: /api/blog-posts
+Allow: /api/trainers
+Allow: /api/categories
+Disallow: /api/
+Disallow: /health
+`);
+});
+
+// JSON API responses are data, not pages: keep them out of search results even where
+// crawling is allowed. (Images under /uploads stay indexable for image search.)
+app.use('/api', (_req, res, next) => {
+  res.set('X-Robots-Tag', 'noindex');
+  next();
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/trainers', trainerRoutes);

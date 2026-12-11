@@ -1,0 +1,4 @@
+# robots.txt for admin.orbittraining.ae, the private content-management panel.
+# Nothing here is public. The public website is https://orbittraining.ae
+User-agent: *
+Disallow: /
