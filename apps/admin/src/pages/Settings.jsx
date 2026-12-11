@@ -176,6 +176,7 @@ export default function Settings() {
     "utmMedium": "...",
     "utmCampaign": "...",
     "referrerType": "chatgpt | perplexity | gemini | copilot | null",
+    "pageUrl": "https://orbittraining.ae/courses/... (page the form was submitted from)",
     "createdAt": "..."
   }
 }`}

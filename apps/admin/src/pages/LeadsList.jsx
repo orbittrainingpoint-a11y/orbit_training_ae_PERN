@@ -70,11 +70,11 @@ export default function LeadsList() {
   }
 
   function exportCsv() {
-    const header = ['Name', 'Email', 'Phone', 'Course', 'Preferred Demo Date', 'Status', 'Notes', 'Message', 'Source', 'Referrer Type', 'UTM Source', 'UTM Medium', 'UTM Campaign', 'Submitted At'];
+    const header = ['Name', 'Email', 'Phone', 'Course', 'Preferred Demo Date', 'Status', 'Notes', 'Message', 'Source', 'Page URL', 'Referrer Type', 'UTM Source', 'UTM Medium', 'UTM Campaign', 'Submitted At'];
     const rows = visible.map((l) => [
       l.name, l.email, l.phone, l.course?.name || '',
       fmtDate(l.preferredDate), STATUS_LABEL[l.status || 'NEW'], l.notes, l.message,
-      l.source, l.referrerType, l.utmSource, l.utmMedium, l.utmCampaign, l.createdAt,
+      l.source, l.pageUrl, l.referrerType, l.utmSource, l.utmMedium, l.utmCampaign, l.createdAt,
     ]);
     const csv = [header, ...rows].map((r) => r.map((v) => `"${(v ?? '').toString().replace(/"/g, '""')}"`).join(',')).join('\n');
     const blob = new Blob([`﻿${csv}`], { type: 'text/csv;charset=utf-8' });
@@ -186,6 +186,13 @@ export default function LeadsList() {
                     </td>
                     <td>
                       {l.source || '—'}
+                      {l.pageUrl && (
+                        <div style={{ maxWidth: 260, wordBreak: 'break-all' }}>
+                          <a href={l.pageUrl} target="_blank" rel="noopener noreferrer" title={l.pageUrl}>
+                            {(() => { try { const u = new URL(l.pageUrl); return u.pathname + u.search; } catch { return l.pageUrl; } })()}
+                          </a>
+                        </div>
+                      )}
                       {l.referrerType && <div className="hint">via {l.referrerType}</div>}
                       {l.utmSource && <div className="hint">utm: {[l.utmSource, l.utmMedium, l.utmCampaign].filter(Boolean).join(' / ')}</div>}
                     </td>

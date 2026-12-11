@@ -27,10 +27,12 @@ export const getTrainer = (slug) => apiFetch(`/api/trainers/slug/${slug}`, { tag
 // fall back to its hardcoded localhost default in production, sending every lead to the user's
 // own machine instead of the real API.
 export async function submitLead(payload) {
+  // Every form goes through here, so the submitting page's URL is captured once for all of them.
+  const pageUrl = payload.pageUrl || (typeof window !== 'undefined' ? window.location.href : undefined);
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || API_URL}/api/leads`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...payload, pageUrl }),
   });
   if (!res.ok) throw new Error('Failed to submit lead');
   return res.json();

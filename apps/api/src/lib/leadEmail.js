@@ -54,7 +54,8 @@ async function sendLeadEmail(lead) {
     ['Course', course?.name],
     ['Preferred demo date', lead.preferredDate && dubaiDate(lead.preferredDate)],
     ['Message', lead.message, lead.message && esc(lead.message).replace(/\n/g, '<br>')],
-    ['Form / page', lead.source],
+    ['Submitted from', lead.pageUrl, lead.pageUrl && `<a href="${esc(lead.pageUrl)}">${esc(lead.pageUrl)}</a>`],
+    ['Form', lead.source],
     ['Came from', [lead.referrerType, lead.utmSource, lead.utmMedium, lead.utmCampaign].filter(Boolean).join(' / ')],
     ['Submitted', dubai(lead.createdAt || Date.now())],
   ].filter(([, v]) => v);

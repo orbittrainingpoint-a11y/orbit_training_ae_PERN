@@ -12,6 +12,12 @@ router.post('/', async (req, res) => {
   const {
     name, email, phone, courseId, preferredDate, message, source, utmSource, utmMedium, utmCampaign, referrerType,
   } = req.body || {};
+  // Only keep a real http(s) URL, capped in length, so the field can't carry arbitrary junk.
+  let pageUrl;
+  try {
+    const u = new URL(String(req.body?.pageUrl || req.get('referer') || ''));
+    if (u.protocol === 'http:' || u.protocol === 'https:') pageUrl = u.toString().slice(0, 2000);
+  } catch { /* no usable URL */ }
   if (!name) return res.status(400).json({ error: 'name is required' });
 
   const lead = await prisma.lead.create({
@@ -27,6 +33,7 @@ router.post('/', async (req, res) => {
       utmMedium,
       utmCampaign,
       referrerType,
+      pageUrl,
     },
   });
 

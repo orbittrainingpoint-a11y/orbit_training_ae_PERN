@@ -253,6 +253,8 @@ model Lead {
   utmMedium    String?
   utmCampaign  String?
   referrerType String?
+  /// Full URL of the page the form was submitted from (incl. query string)
+  pageUrl      String?
   /// NEW | CONTACTED | DEMO_BOOKED | ENROLLED | LOST
   status       String   @default("NEW")
   notes        String?

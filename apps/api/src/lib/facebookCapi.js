@@ -21,6 +21,7 @@ async function sendFacebookLeadEvent(lead) {
         event_name: 'Lead',
         event_time: Math.floor(Date.now() / 1000),
         action_source: 'website',
+        event_source_url: lead.pageUrl || undefined,
         user_data: {
           em: lead.email ? [hash(lead.email)] : undefined,
           ph: lead.phone ? [hash(lead.phone)] : undefined,
