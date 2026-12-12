@@ -8,7 +8,7 @@ import DepartmentTabs from '../../../components/DepartmentTabs';
 import FaqAccordion from '../../../components/FaqAccordion';
 import JsonLd from '../../../components/JsonLd';
 import { buildJsonLd, breadcrumbSchema, faqSchema, pageOpenGraph } from '../../../lib/seo';
-import { getPage } from '../../../lib/api';
+import { getPage, getCourses } from '../../../lib/api';
 import { mergeSections } from '../../../lib/mergeSections';
 import OrbitFactsSection from '../../../components/OrbitFactsSection';
 
@@ -50,22 +50,37 @@ const DIFFERENTIATORS = [
   },
 ];
 
+// Course slugs per department tab; each renders as a full course card linking to the course page.
 const DEPARTMENTS = [
   {
     name: 'Engineering, BIM & Construction',
-    courses: ['AutoCAD', 'Revit Architecture', 'Revit Structure', 'Revit MEP', 'AutoCAD Civil 3D', 'STAAD Pro', 'Primavera P6', 'Quantity Surveying'],
+    slugs: [
+      'autocad-training-course-in-dubai-4', 'revit-architecture-training-course-dubai', 'revit-structure-training-in-dubai',
+      'revit-mep-training-course-in-dubai', 'autocad-civil-3d-training-course-in-dubai', 'staad-pro-course',
+      'primavera-course-in-dubai-2', 'quantity-surveying-course',
+    ],
   },
   {
     name: 'IT, Networking & Data',
-    courses: ['CCNA Networking', 'Data Analytics', 'Power BI', 'CCTV Systems', 'Windows Server', 'Python'],
+    slugs: [
+      'ccna-course-in-dubai', 'fortinet-fortigate-firewall-course-in-dubai', 'windows-server-course-in-dubai', 'aws-server-course-in-dubai',
+      'cctv-training-in-dubai', 'python-course-in-dubai', 'data-analytics-training-course', 'power-bi-course',
+    ],
   },
   {
     name: 'Design & Creative',
-    courses: ['Adobe Illustrator', 'Adobe Photoshop', '3ds Max', 'Interior Design', 'Figma UI/UX'],
+    slugs: [
+      'interior-design-training-course-in-dubai', '3ds-max-training-course-in-dubai', 'sketchup-training-course-in-dubai',
+      'graphic-design-training-in-dubai', 'photoshop-course-in-dubai', 'illustrator-course-in-dubai',
+      'figma-ui-ux-course-in-dubai', 'video-editing-course',
+    ],
   },
   {
     name: 'Marketing & Business',
-    courses: ['Digital Marketing', 'SEO Training', 'Social Media Marketing', 'Advanced Excel', 'Microsoft Project'],
+    slugs: [
+      'digital-marketing-course', 'search-engine-optimization-training', 'social-media-marketing-course', 'ai-marketing-course-in-dubai',
+      'advance-excel-course-in-dubai', 'microsoft-office-advance-course', 'microsoft-project-course', 'quickbooks-accounting-course-in-dubai',
+    ],
   },
 ];
 
@@ -179,7 +194,9 @@ function CheckIcon() {
 }
 
 export default async function ForCorporatePage() {
-  const page = await getPage('for-corporate').catch(() => null);
+  const [page, courses] = await Promise.all([getPage('for-corporate').catch(() => null), getCourses().catch(() => [])]);
+  const bySlug = Object.fromEntries(courses.map((c) => [c.slug, c]));
+  const departments = DEPARTMENTS.map((d) => ({ name: d.name, courses: d.slugs.map((slug) => bySlug[slug]).filter(Boolean) }));
   const s = mergeSections(DEFAULT_SECTIONS, page?.sections);
 
   const jsonLd = buildJsonLd([
@@ -234,7 +251,7 @@ export default async function ForCorporatePage() {
           ones listed here: browse the <Link href="/engineering-courses" className="text-accent hover:underline">engineering and BIM courses</Link>{' '}
           or the <Link href="/computer-and-it-training" className="text-accent hover:underline">computer and IT courses</Link> to build a custom programme.
         </p>
-        <DepartmentTabs departments={DEPARTMENTS} />
+        <DepartmentTabs departments={departments} />
       </section>
 
       <section className="container-boxed py-16 lg:py-20 border-t border-secondary/20">

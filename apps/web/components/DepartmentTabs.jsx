@@ -1,18 +1,22 @@
 'use client';
 
 import { useState } from 'react';
+import CourseCard from './CourseCard';
 
+// Every department's cards are in the HTML (inactive tabs are only hidden), so all the
+// course links stay crawlable; the tabs just switch which grid is visible.
 export default function DepartmentTabs({ departments }) {
   const [active, setActive] = useState(0);
-  const current = departments[active];
 
   return (
     <div>
-      <div className="flex flex-wrap gap-2 mb-6">
+      <div className="flex flex-wrap gap-2 mb-6" role="tablist">
         {departments.map((dept, i) => (
           <button
             key={dept.name}
             type="button"
+            role="tab"
+            aria-selected={active === i}
             onClick={() => setActive(i)}
             className={`text-sm font-mono rounded-button px-4 py-2 border transition-colors ${
               active === i
@@ -24,18 +28,18 @@ export default function DepartmentTabs({ departments }) {
           </button>
         ))}
       </div>
-      <div className="surface-card p-6 lg:p-8">
-        <h3 className="font-medium text-lg mb-4">
-          Courses for <span className="text-accent">{current.name}</span>
-        </h3>
-        <div className="flex flex-wrap gap-2">
-          {current.courses.map((course) => (
-            <span key={course} className="text-sm font-mono border border-secondary/35 rounded-button px-3 py-1.5 text-neutral">
-              {course}
-            </span>
-          ))}
+      {departments.map((dept, i) => (
+        <div key={dept.name} role="tabpanel" hidden={active !== i}>
+          <h3 className="font-medium text-lg mb-5">
+            Courses for <span className="text-accent">{dept.name}</span>
+          </h3>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            {dept.courses.map((course) => (
+              <CourseCard key={course.id} course={course} />
+            ))}
+          </div>
         </div>
-      </div>
+      ))}
     </div>
   );
 }
