@@ -1,11 +1,11 @@
 // Shared Arabic labels for the /ar pages.
 export const CATEGORY_AR = {
   'engineering-courses': 'الدورات الهندسية',
-  'architecture-and-engineering': 'العمارة والهندسة',
+  'architecture-and-engineering': 'العمارة والتصميم الداخلي',
   'bim-programs': 'برامج نمذجة معلومات البناء (BIM)',
-  'designing-and-modelling': 'التصميم والنمذجة ثلاثية الأبعاد',
+  'designing-and-modelling': 'التصميم الجرافيكي والوسائط المتعددة',
   'computer-and-it': 'الحاسوب وتقنية المعلومات',
-  'professional-development': 'التطوير المهني',
+  'professional-development': 'الأعمال والمحاسبة والتسويق',
   technology: 'التكنولوجيا',
 };
 

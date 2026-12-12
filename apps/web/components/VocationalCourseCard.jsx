@@ -22,12 +22,14 @@ export default function VocationalCourseCard({ course }) {
   const initial = course.name?.trim()?.[0]?.toUpperCase() || '?';
 
   return (
-    <div className="surface-card surface-card-hover overflow-hidden flex flex-col">
+    // The More Info link is stretched over the whole card (its ::after covers the card), so a
+    // click anywhere on the card opens the course page, with one link for crawlers and screen readers.
+    <div className="relative surface-card surface-card-hover overflow-hidden flex flex-col group">
       {/* Real course thumbnails are consistently 528x196 — matches CourseCard/CourseSummaryCard
           so the same image never gets cropped differently depending on where it's shown. */}
       <div className="corner aspect-[528/196] bg-card relative">
         {course.ogImage?.url ? (
-          <Image src={course.ogImage.url} alt={course.name} fill className="object-cover" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+          <Image src={course.ogImage.url} alt={course.name} fill className="object-cover" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <div className="w-12 h-12 rounded-button bg-accent/12 text-accent flex items-center justify-center font-semibold text-lg">
@@ -53,9 +55,9 @@ export default function VocationalCourseCard({ course }) {
         </ul>
         <Link
           href={`/courses/${course.slug}`}
-          className="flex items-center justify-between font-medium text-sm pt-4 border-t border-secondary/25 hover:text-accent transition-colors group"
+          className="flex items-center justify-between font-medium text-sm pt-4 border-t border-secondary/25 group-hover:text-accent transition-colors after:absolute after:inset-0 after:content-['']"
         >
-          More Info
+          <span>More Info<span className="sr-only"> about the {course.name} course</span></span>
           <span className="w-8 h-8 rounded-full border border-secondary/40 flex items-center justify-center group-hover:border-accent group-hover:text-accent transition-colors">
             <ArrowIcon />
           </span>

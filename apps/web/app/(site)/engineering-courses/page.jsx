@@ -14,7 +14,7 @@ export const metadata = {
 export default function EngineeringCoursesPage() {
   return (
     <CategoryCoursesPage
-      categorySlug="engineering-courses"
+      categorySlugs={["engineering-courses", "bim-programs", "architecture-and-engineering"]}
       path="/engineering-courses"
       breadcrumbName="Engineering Courses"
       heroEyebrow="Engineering & BIM"

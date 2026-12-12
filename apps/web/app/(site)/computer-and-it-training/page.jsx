@@ -14,7 +14,7 @@ export const metadata = {
 export default function ComputerAndItTrainingPage() {
   return (
     <CategoryCoursesPage
-      categorySlug="computer-and-it"
+      categorySlugs={["computer-and-it", "designing-and-modelling", "professional-development"]}
       path="/computer-and-it-training"
       breadcrumbName="Computer & IT Training"
       heroEyebrow="Computer & IT"

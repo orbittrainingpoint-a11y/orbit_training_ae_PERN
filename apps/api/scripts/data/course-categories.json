@@ -1,0 +1,46 @@
+{
+  "names": {
+    "architecture-and-engineering": "Architecture & Interior Design",
+    "designing-and-modelling": "Graphic Design & Multimedia",
+    "professional-development": "Business, Accounting & Marketing"
+  },
+  "default": "computer-and-it",
+  "courses": {
+    "bim-programs": [
+      "revit-architecture-training-course-dubai", "revit-mep-training-course-in-dubai", "revit-structure-training-in-dubai",
+      "revit-bim-training-course", "revit-courses", "revit-facade-design-training-course-in-dubai",
+      "revit-infrastructure-training-course-in-dubai", "revit-infrastructure-course-in-dubai-2", "bim-manager-training-program",
+      "bim-360-construction-cloud-course-in-dubai", "bim-standards-iso-19650-course-in-dubai", "navisworks-course",
+      "dynamo-course", "autodesk-forma-course-in-dubai"
+    ],
+    "architecture-and-engineering": [
+      "interior-design-training-course-in-dubai", "interior-design-certified-diploma-course-dubai", "3ds-max-training-course-in-dubai",
+      "archicad-course", "allplan-course-in-dubai", "sketchup-training-course-in-dubai", "vectorworks-course", "rhino-course-in-dubai",
+      "grasshopper-course-in-dubai", "lumion-training-course-in-dubai", "enscape-render-course", "twinmotion-course-in-dubai",
+      "vray-training-course-in-dubai", "dialux-course-in-dubai"
+    ],
+    "engineering-courses": [
+      "autocad-training-course-in-dubai-4", "autocad-civil-3d-training-course-in-dubai", "autocad-electrical-course", "autocad-mep-course-in-dubai",
+      "infraworks-course-in-dubai", "autodesk-inventor-course", "autodesk-vault-plm-course-in-dubai", "autodesk-vehicle-tracking-course-in-dubai",
+      "bentley-microstation-course-in-dubai", "openflows-course-in-dubai", "openroads-course-in-dubai", "catia-course-in-dubai",
+      "creo-parametric-course", "fusion-360-training-course-in-dubai", "solidworks-course-dubai", "3d-printing-course",
+      "esri-arcgis-course", "qgis-course-in-dubai", "etabs-structure-course-training-in-dubai", "robot-structural-analysis-course-in-dubai",
+      "safe-structure-course-training-in-dubai", "sap2000-course", "staad-pro-course", "structural-bridge-design-course-in-dubai",
+      "tekla-structure-training-in-dubai", "solar-professional-course", "solar-technician-training-course", "pvsyst-course-in-dubai",
+      "cost-x-training-course-in-dubai", "planswift-course", "quantity-estimation-course", "quantity-surveying-course",
+      "primavera-course-in-dubai-2", "microsoft-project-course"
+    ],
+    "designing-and-modelling": [
+      "graphic-design-training-in-dubai", "photoshop-course-in-dubai", "illustrator-course-in-dubai", "adobe-indesign-course-in-dubai",
+      "coreldraw-course", "canva-course-in-dubai", "after-effects-course", "premiere-pro-course-in-dubai", "video-editing-course",
+      "camtasia-course", "autodesk-maya-course-in-dubai", "blender-3d-animation-course-training-in-dubai", "adobe-xd-course-in-dubai",
+      "figma-ui-ux-course-in-dubai", "sketch-ui-ux-course"
+    ],
+    "professional-development": [
+      "digital-marketing-course", "ai-marketing-course-in-dubai", "e-commerce-marketing", "search-engine-optimization-training",
+      "social-media-marketing-course", "social-media-optimization-course", "accounting-course-in-dubai", "quickbooks-accounting-course-in-dubai",
+      "tally-accounting-course-in-dubai", "odoo-accounting-course-in-dubai", "microsoft-dynamics-course", "swift-banking-operations-course-in-dubai",
+      "microsoft-office-advance-course", "advance-excel-course-in-dubai"
+    ]
+  }
+}

@@ -23,13 +23,16 @@ import { mergeSections } from '../../lib/mergeSections';
 
 export const revalidate = 3600;
 
+// Homepage "Explore Our Best Vocational Skills" grid: 4 x 2 on desktop, the main courses in order.
 const FEATURED_SLUGS = [
-  'autocad-electrical-course',
+  'autocad-training-course-in-dubai-4',
   'revit-architecture-training-course-dubai',
-  'python-django-web-development',
-  'autocad-civil-3d-training-course-in-dubai',
-  'react-js-course-in-dubai',
-  'navisworks-course',
+  'revit-bim-training-course',
+  '3d-printing-course',
+  'interior-design-training-course-in-dubai',
+  'digital-marketing-course',
+  'ccna-course-in-dubai',
+  'fortinet-fortigate-firewall-course-in-dubai',
 ];
 
 const DEFAULT_SECTIONS = {
@@ -187,7 +190,7 @@ export default async function HomePage() {
             {renderAccent(s.vocational.title)}
           </h2>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featured.map((course) => (
             <VocationalCourseCard key={course.id} course={course} />
           ))}

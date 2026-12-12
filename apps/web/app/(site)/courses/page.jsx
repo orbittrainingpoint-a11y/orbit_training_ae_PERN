@@ -50,7 +50,7 @@ export default async function CoursesPage({ searchParams }) {
       <PageHero
         eyebrow={`${courses.length}+ Courses`}
         title="All Professional Training Courses"
-        subtitle="All courses at Orbit Training Center are instructor-led and hands-on, across Engineering & BIM, Design & Visualization, IT & Productivity and Project Management."
+        subtitle="All courses at Orbit Training Center are instructor-led and hands-on, across engineering, BIM, architecture and interior design, graphic design, IT, and business, accounting and marketing."
       />
 
       <div className="container-boxed">
@@ -94,7 +94,7 @@ export default async function CoursesPage({ searchParams }) {
                 return (
                   <section key={cat.slug}>
                     <div className="flex items-center justify-between gap-4 mb-6">
-                      <h2 className="text-xl lg:text-2xl font-semibold">{cat.name} Courses in Dubai</h2>
+                      <h2 className="text-xl lg:text-2xl font-semibold">{cat.name.replace(/\s+courses$/i, '')} Courses in Dubai</h2>
                       {CATEGORY_HUBS[cat.slug] && (
                         <Link href={CATEGORY_HUBS[cat.slug]} className="text-sm text-accent hover:underline shrink-0">
                           About {cat.name} courses

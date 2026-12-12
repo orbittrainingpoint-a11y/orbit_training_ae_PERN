@@ -187,19 +187,30 @@ body {
   .navdrop {
     position: relative;
   }
+  /* Closing waits 0.35s (visibility flips last), so moving the cursor from "Courses" down
+     into the panel, or briefly past its edge, does not shut it. The ::before strip covers
+     the gap between the label and the panel so the hover is never lost on the way down. */
   .navdrop .dropdown {
     display: block;
     opacity: 0;
     visibility: hidden;
     transform: translateY(6px) translateX(-50%);
-    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
-    pointer-events: none;
+    transition: opacity 0.18s ease 0.35s, transform 0.18s ease 0.35s, visibility 0s linear 0.53s;
   }
-  .navdrop:hover .dropdown {
+  .navdrop .dropdown::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -28px;
+    height: 28px;
+  }
+  .navdrop:hover .dropdown,
+  .navdrop:focus-within .dropdown {
     opacity: 1;
     visibility: visible;
     transform: translateY(0) translateX(-50%);
-    pointer-events: auto;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
   }
 
   /* Header nav links — bigger text + an animated accent underline on hover. */
