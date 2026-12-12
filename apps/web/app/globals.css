@@ -257,3 +257,33 @@ body {
     text-transform: uppercase;
   }
 }
+
+/* Mobile width safety. CMS content (course guides, blog posts) can hold wide tables, long
+   URLs and fixed-size embeds: tables scroll inside their own box, words wrap, media
+   shrinks, so no page is ever wider than the phone. overflow-x: clip (unlike hidden)
+   keeps the sticky header working and stops any leftover overflow from making the
+   whole page slide sideways. */
+html,
+body {
+  overflow-x: clip;
+}
+.prose {
+  overflow-wrap: break-word;
+}
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.prose img,
+.prose video {
+  max-width: 100%;
+  height: auto;
+}
+.prose iframe {
+  max-width: 100%;
+}
+.prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+}

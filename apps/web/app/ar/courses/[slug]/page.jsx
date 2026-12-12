@@ -141,7 +141,7 @@ export default async function ArabicCoursePage({ params }) {
           className="absolute inset-0 pointer-events-none"
           style={{ background: 'radial-gradient(circle at top center, rgba(84,202,132,0.2) 0%, rgba(84,202,132,0) 55%)' }}
         />
-        <div className="container-boxed relative py-10 lg:py-20 grid lg:grid-cols-[1fr_380px] gap-10">
+        <div className="container-boxed relative py-10 lg:py-20 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10">
           <div className="text-center lg:text-start">
             <nav className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-neutral mb-6">
               <Link href="/" className="hover:text-accent transition-colors">الرئيسية</Link>
@@ -238,7 +238,7 @@ export default async function ArabicCoursePage({ params }) {
           <h2 className="bg-accent text-background font-semibold text-base rounded-button px-6 py-3.5 mb-6">
             ماذا ستتعلم في {t.name}؟
           </h2>
-          <ul className="grid sm:grid-cols-2 gap-3">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {curriculum.map((item, i) => (
               // eslint-disable-next-line react/no-array-index-key
               <li key={i} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
@@ -296,7 +296,7 @@ export default async function ArabicCoursePage({ params }) {
         {related.length > 0 && (
           <section>
             <h2 className="text-2xl lg:text-3xl font-semibold mb-8">دورات ذات صلة بـ<span className="text-accent">{t.name}</span></h2>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {related.map((r) => (
                 <li key={r.id}>
                   <Link

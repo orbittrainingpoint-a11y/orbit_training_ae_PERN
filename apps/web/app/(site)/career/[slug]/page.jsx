@@ -87,7 +87,7 @@ export default async function JobPage({ params }) {
             background: 'radial-gradient(circle at top center, rgba(84,202,132,0.2) 0%, rgba(84,202,132,0) 55%)',
           }}
         />
-        <div className="container-boxed relative pt-10 pb-12 lg:pb-16 grid lg:grid-cols-[1fr_380px] gap-10 items-start">
+        <div className="container-boxed relative pt-10 pb-12 lg:pb-16 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10 items-start">
           <div>
             <nav className="flex items-center gap-2 text-xs text-neutral mb-6">
               <Link href="/" className="hover:text-accent transition-colors">Home</Link>
@@ -124,7 +124,7 @@ export default async function JobPage({ params }) {
       </section>
 
       {/* Body */}
-      <div className="container-boxed grid lg:grid-cols-[1fr_380px] gap-10 items-start py-16 lg:py-20">
+      <div className="container-boxed grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10 items-start py-16 lg:py-20">
         <div>
           <div className="lbl">FIG.01 — ROLE DETAILS</div>
           <span className="eyebrow">About the Role</span>

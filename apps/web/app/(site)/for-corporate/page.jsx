@@ -229,7 +229,7 @@ export default async function ForCorporatePage() {
           and IT staff use every single day, using the same software and workflows your team already runs on live
           projects.
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {DIFFERENTIATORS.map((d, i) => (
             <div key={d.title} className="surface-card surface-card-hover p-6">
               <div className="font-mono text-accent text-xs mb-3">{String(i + 1).padStart(2, '0')}</div>
@@ -281,7 +281,7 @@ export default async function ForCorporatePage() {
           Every course in our catalog can be delivered in any of these formats — the curriculum doesn&apos;t change,
           only how and where your team receives it.
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {FORMATS.map((f) => (
             <div key={f.title} className="surface-card surface-card-hover p-6">
               <span className="icon-tile mb-4">{f.icon}</span>
@@ -301,7 +301,7 @@ export default async function ForCorporatePage() {
           No matter the department, course, or delivery format, every corporate booking comes with the same
           baseline of support.
         </p>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {INCLUDED.map((item) => (
             <li key={item} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
               <CheckIcon />
@@ -327,7 +327,7 @@ export default async function ForCorporatePage() {
       </section>
 
       <section className="container-boxed py-16 lg:py-20 border-t border-secondary/20">
-        <div className="corner surface-card shadow-card p-8 lg:p-12 grid lg:grid-cols-2 gap-10 items-center">
+        <div className="corner surface-card shadow-card p-8 lg:p-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div>
             <div className="lbl">FIG.08 — GET A QUOTE</div>
             <h2 className="text-2xl lg:text-3xl font-semibold mb-3">

@@ -93,10 +93,10 @@ export default async function CoursesPage({ searchParams }) {
                 if (!list.length) return null;
                 return (
                   <section key={cat.slug}>
-                    <div className="flex items-center justify-between gap-4 mb-6">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-6">
                       <h2 className="text-xl lg:text-2xl font-semibold">{cat.name.replace(/\s+courses$/i, '')} Courses in Dubai</h2>
                       {CATEGORY_HUBS[cat.slug] && (
-                        <Link href={CATEGORY_HUBS[cat.slug]} className="text-sm text-accent hover:underline shrink-0">
+                        <Link href={CATEGORY_HUBS[cat.slug]} className="text-sm text-accent hover:underline">
                           About {cat.name} courses
                         </Link>
                       )}

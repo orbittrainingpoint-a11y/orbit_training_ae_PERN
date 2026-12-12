@@ -21,7 +21,7 @@ export default async function ArabicHeader() {
   const wa = whatsappHref(biz);
 
   const coursesMenu = (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {groups.map((g) => (
         <div key={g.key}>
           <Link href={`/ar/courses#${g.key}`} className="font-mono text-xs text-accent tracking-wide hover:underline">{g.label}</Link>

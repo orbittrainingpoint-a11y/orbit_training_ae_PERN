@@ -9,7 +9,7 @@ const STATS = [
 
 export default function AboutSection() {
   return (
-    <section className="container-boxed py-16 lg:py-20 grid lg:grid-cols-2 gap-14 items-center">
+    <section className="container-boxed py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
       <div>
         <div className="lbl">FIG.04 — ABOUT ORBIT</div>
         <span className="eyebrow">About Orbit</span>

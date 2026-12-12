@@ -51,7 +51,7 @@ export default async function OrbitFactsSection({ label, withTable = true, faq =
         <div className="mt-6">
           {/* Not headings: the same questions appear on several pages. */}
           <p className="font-mono text-accent text-xs uppercase tracking-wide mb-3">Quick answers</p>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {qa.map((f) => (
               <details key={f.question} className="surface-card p-4">
                 <summary className="cursor-pointer font-medium">{f.question}</summary>

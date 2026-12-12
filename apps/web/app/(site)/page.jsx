@@ -117,7 +117,7 @@ export default async function HomePage() {
             background: 'radial-gradient(circle at 15% 0%, rgba(84,202,132,0.25) 0%, rgba(84,202,132,0) 55%)',
           }}
         />
-        <div className="container-boxed relative py-10 lg:py-24 grid lg:grid-cols-2 gap-14 items-center">
+        <div className="container-boxed relative py-10 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           <div className="text-center lg:text-left">
             <span className="eyebrow">
               <RadioIcon />
@@ -190,7 +190,7 @@ export default async function HomePage() {
             {renderAccent(s.vocational.title)}
           </h2>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featured.map((course) => (
             <VocationalCourseCard key={course.id} course={course} />
           ))}

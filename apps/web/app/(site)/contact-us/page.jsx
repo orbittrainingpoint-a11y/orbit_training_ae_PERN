@@ -64,7 +64,7 @@ export default async function ContactUsPage() {
       />
       <TrustBar />
 
-      <section className="container-boxed py-16 lg:py-20 grid lg:grid-cols-2 gap-12">
+      <section className="container-boxed py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-2 gap-12">
         <div>
           <div className="lbl">FIG.01 — SEND A QUERY</div>
           <div className="surface-card shadow-card p-6 lg:p-8 h-fit">

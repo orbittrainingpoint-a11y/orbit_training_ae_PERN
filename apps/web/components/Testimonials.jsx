@@ -71,7 +71,7 @@ export default function Testimonials() {
           Our Satisfied <span className="text-accent">Students</span>
         </h2>
       </div>
-      <div className="grid sm:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
         {shown.map((t, i) => (
           <figure key={t.name + i} className="surface-card p-6 flex flex-col">
             <div className="flex items-center justify-between mb-4">

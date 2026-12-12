@@ -29,7 +29,7 @@ export default async function BlogIndexPage() {
       />
       <div className="container-boxed">
         <h2 className="text-xl font-semibold mb-6">Which Career Guides and Comparisons Are New?</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <BlogCard key={post.id} post={post} />
           ))}

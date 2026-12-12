@@ -82,7 +82,7 @@ export default async function ArabicCoursesHub() {
             <h2 className="text-2xl font-semibold mb-6">
               {key === 'other' ? 'دورات أخرى' : CATEGORY_AR[key]}
             </h2>
-            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {groups.get(key).map((r) => (
                 <li key={r.slug}>
                   <Link href={`/ar/courses/${r.slug}`} className="surface-card block px-5 py-4 hover:border-accent/40 transition-colors">

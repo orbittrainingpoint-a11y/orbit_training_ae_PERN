@@ -132,7 +132,7 @@ export default async function CoursePage({ params }) {
             background: 'radial-gradient(circle at top center, rgba(84,202,132,0.2) 0%, rgba(84,202,132,0) 55%)',
           }}
         />
-        <div className="container-boxed relative py-10 lg:py-20 grid lg:grid-cols-[1fr_380px] gap-10">
+        <div className="container-boxed relative py-10 lg:py-20 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10">
           <div className="text-center lg:text-left">
             <span className="eyebrow">
               <ChipIcon />
@@ -205,7 +205,7 @@ export default async function CoursePage({ params }) {
 
       <PartnerLogos />
 
-      <div className="container-boxed py-16 lg:py-20 grid lg:grid-cols-[1fr_430px] gap-10 items-start">
+      <div className="container-boxed py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-[1fr_430px] gap-10 items-start">
         <div>
           <div className="lbl">FIG.01 — OVERVIEW</div>
           <span className="eyebrow">Overview</span>
@@ -233,13 +233,13 @@ export default async function CoursePage({ params }) {
       </div>
 
       {(course.curriculumItems?.length > 0) && (
-        <div className="container-boxed grid lg:grid-cols-[1fr_430px] gap-10 items-start mt-4 lg:mt-0 mb-16 lg:mb-20">
+        <div className="container-boxed grid grid-cols-1 lg:grid-cols-[1fr_430px] gap-10 items-start mt-4 lg:mt-0 mb-16 lg:mb-20">
           <section>
             <div className="lbl">FIG.02 — CURRICULUM</div>
             <h2 className="bg-accent text-background font-semibold text-base rounded-button px-6 py-3.5 mb-6">
               What Does the {courseWithWord(course.name)} Cover?
             </h2>
-            <ul className="grid sm:grid-cols-2 gap-3">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {course.curriculumItems.map((item) => (
                 <li key={item.id} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
                   <CheckIcon />

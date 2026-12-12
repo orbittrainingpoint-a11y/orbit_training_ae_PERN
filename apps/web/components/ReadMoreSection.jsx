@@ -14,7 +14,7 @@ export default function ReadMoreSection({ label, html, text = EN_TEXT }) {
   if (!html) return null;
 
   return (
-    <section className="grid lg:grid-cols-[380px_1fr] gap-8">
+    <section className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-8">
       <div>
         <div className="lbl">FIG.05 — IN DEPTH</div>
         <span className="eyebrow">{text.eyebrow}</span>

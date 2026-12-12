@@ -71,7 +71,7 @@ export default function WhyChooseOrbit() {
           Why Professionals <span className="text-accent">Choose Orbit</span>
         </h2>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {ITEMS.map((item) => (
           <div key={item.title} className="surface-card surface-card-hover p-6">
             <span className="icon-tile mb-4">{item.icon}</span>

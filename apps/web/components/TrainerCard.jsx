@@ -6,7 +6,7 @@ export default function TrainerCard({ trainer }) {
   const chips = [trainer.credentials, trainer.certifications].filter(Boolean);
 
   return (
-    <div className="surface-card p-6 lg:p-8 grid sm:grid-cols-[220px_1fr] gap-8 items-start">
+    <div className="surface-card p-6 lg:p-8 grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-8 items-start">
       <div className="corner w-full max-w-[220px] aspect-[4/5] mx-auto sm:mx-0 rounded-image overflow-hidden shrink-0 border border-accent/40 relative bg-card flex items-center justify-center">
         {trainer.photo?.url ? (
           <Image src={trainer.photo.url} alt={trainer.name} fill className="object-contain" sizes="220px" />

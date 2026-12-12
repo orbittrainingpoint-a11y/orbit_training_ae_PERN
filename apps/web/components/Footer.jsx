@@ -42,7 +42,7 @@ export default async function Footer() {
 
   return (
     <footer className="border-t border-secondary/40 mt-20 pb-[calc(74px+env(safe-area-inset-bottom))] lg:pb-0">
-      <div className="container-boxed py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-boxed py-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Image src="/logo.png" alt="Orbit Training Center" width={161} height={58} className="mb-3" />
           <p className="text-neutral text-sm">Get started now and take advantage of Free Demo and Free Consultation with Experts</p>

@@ -66,7 +66,7 @@ export default async function AboutUsPage() {
         ))}
       </section>
 
-      <section className="container-boxed pb-16 grid lg:grid-cols-2 gap-10">
+      <section className="container-boxed pb-16 grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div>
           <div className="lbl">FIG.01 — MISSION</div>
           <div className="corner surface-card p-8">

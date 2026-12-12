@@ -1,6 +1,6 @@
 /**
  * Put every course in the category that fits it, and give three loosely named categories
- * clear names. Mapping: data/course-categories.json — courses not listed go to "default".
+ * clear names. Mapping: data/course-categories.json — courses not listed keep their category.
  * Slugs (and so category hub URLs) do not change.
  *
  *   node scripts/recategorise-courses.js --dry-run [--out=changes.json]
@@ -42,7 +42,8 @@ async function main() {
     }
   }
   for (const c of courses) {
-    const want = target[c.slug] || MAP.default;
+    const want = target[c.slug];
+    if (!want) continue;
     const have = c.category?.slug || null;
     if (have === want) continue;
     ops.push(prisma.course.update({ where: { id: c.id }, data: { categoryId: catBySlug[want].id } }));

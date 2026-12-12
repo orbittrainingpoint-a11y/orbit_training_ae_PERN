@@ -92,7 +92,7 @@ export default async function TrainerProfilePage({ params }) {
             <span className="text-neutral/70">{trainer.name}</span>
           </nav>
 
-          <div className="grid lg:grid-cols-[280px_1fr] gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-10 items-start">
             <div className="corner w-full max-w-[280px] aspect-[4/5] mx-auto lg:mx-0 rounded-image overflow-hidden border border-accent/40 relative bg-card flex items-center justify-center">
               {trainer.photo?.url ? (
                 <Image src={trainer.photo.url} alt={trainer.name} fill className="object-contain" sizes="280px" />
@@ -151,7 +151,7 @@ export default async function TrainerProfilePage({ params }) {
         </div>
       )}
 
-      <div className="container-boxed py-16 lg:py-20 grid lg:grid-cols-[1fr_380px] gap-10 items-start">
+      <div className="container-boxed py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10 items-start">
         <div>
           <div className="lbl">FIG.01 — ABOUT</div>
           <span className="eyebrow">About {firstName}</span>
@@ -204,7 +204,7 @@ export default async function TrainerProfilePage({ params }) {
           <div className="space-y-5">
             {trainer.careerJourney.map((job, i) => (
               // eslint-disable-next-line react/no-array-index-key
-              <div key={i} className="surface-card p-6 lg:p-7 grid sm:grid-cols-[1fr_auto] gap-2">
+              <div key={i} className="surface-card p-6 lg:p-7 grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
                 <div>
                   <div className="font-semibold">{job.company}</div>
                   <div className="text-accent text-sm mt-0.5">{job.role}</div>
@@ -227,7 +227,7 @@ export default async function TrainerProfilePage({ params }) {
           <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug mb-10">
             Technical <span className="text-accent">Arsenal</span>
           </h2>
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {trainer.skillGroups.map((group) => (
               <div key={group.category} className="surface-card p-6">
                 <h3 className="font-mono text-accent text-xs uppercase tracking-wide mb-4">{group.category}</h3>
@@ -251,7 +251,7 @@ export default async function TrainerProfilePage({ params }) {
           <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug mb-10">
             Published <span className="text-accent">&amp; Produced</span>
           </h2>
-          <ul className="grid sm:grid-cols-2 gap-4">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {trainer.publications.map((pub) => (
               <li key={pub.title} className="surface-card p-5 flex gap-3 items-start">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0" />
@@ -272,7 +272,7 @@ export default async function TrainerProfilePage({ params }) {
           <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug mb-10">
             Credentials &amp; <span className="text-accent">Certifications</span>
           </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {trainer.certificationCards.map((cert) => (
               <div key={cert.title} className="surface-card p-5 text-center">
                 <span className="icon-tile w-10 h-10 mx-auto mb-3 bg-accent/15">

@@ -346,7 +346,7 @@ export function makeBlogPostPage(section = null) {
           </div>
         </section>
 
-        <div className="container-boxed grid lg:grid-cols-[1fr_360px] gap-10 items-start pt-10">
+        <div className="container-boxed grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 items-start pt-10">
           <div>
             {post.featuredImage?.url && (
               <div className="corner aspect-[16/9] relative rounded-image overflow-hidden border border-secondary/30 bg-card mb-10">

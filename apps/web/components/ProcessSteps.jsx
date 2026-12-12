@@ -32,7 +32,7 @@ export default function ProcessSteps({
           {title}
         </h2>
       </div>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {steps.map((step, i) => (
           <div key={step.title + i} className="surface-card surface-card-hover p-6 relative">
             <div className="flex items-center justify-between mb-5">
