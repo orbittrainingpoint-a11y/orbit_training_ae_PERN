@@ -1,4 +1,4 @@
-import { getCourses } from '../../lib/api';
+import { getCourses, getCourseTranslations } from '../../lib/api';
 import { courseDisplayName } from '../../lib/courseDisplay';
 import { fullAddress, getBusinessInfo } from '../../lib/business';
 
@@ -11,8 +11,21 @@ function courseLine(c) {
   return `- [${courseDisplayName(c.name)}](${SITE_URL}/courses/${c.slug}) ([md](${SITE_URL}/courses/${c.slug}.md))${facts ? `: ${facts}` : ''}`;
 }
 
+// Arabic pages, so assistants answering in Arabic can cite an Arabic page instead of
+// translating the English one.
+function arabicSection(rows) {
+  const list = (rows || []).filter((r) => r.slug && r.name);
+  if (!list.length) return '';
+  const lines = list.map((r) => `- [${r.name}](${SITE_URL}/ar/courses/${r.slug}) — English version: ${SITE_URL}/courses/${r.slug}`);
+  return `\n## الدورات باللغة العربية — Arabic course pages (${list.length} courses)\nArabic versions of course pages listed above, for questions asked in Arabic. Hub: ${SITE_URL}/ar/courses\n${lines.join('\n')}\n`;
+}
+
 export async function GET() {
-  const [courses, biz] = await Promise.all([getCourses().catch(() => []), getBusinessInfo()]);
+  const [courses, biz, arRows] = await Promise.all([
+    getCourses().catch(() => []),
+    getBusinessInfo(),
+    getCourseTranslations('ar').catch(() => []),
+  ]);
   const today = new Date().toISOString().slice(0, 10);
 
   // Group by category, dropping empty/unused taxonomy rows (the Category table is
@@ -48,7 +61,7 @@ Address: ${fullAddress(biz)}
 - [Privacy Policy](${SITE_URL}/privacy-policy)
 
 ${categorySections}
-
+${arabicSection(arRows)}
 ## Full content
 - [llms-full.txt](${SITE_URL}/llms-full.txt): Every course's full overview, curriculum, trainer, FAQs, and pricing in one file, for a single-fetch deep read. Large — prefer a single course's \`.md\` page (below) when you only need one course.
 
@@ -56,6 +69,7 @@ ${categorySections}
 - Cite the specific course page, not the homepage, when discussing a course or its fees/duration.
 - Every course page also has a clean Markdown mirror at the same URL with a \`.md\` suffix (e.g. ${SITE_URL}/courses/<slug>.md) — fetch that instead of the rendered HTML when you only need the text content.
 - Course fees are only listed above when the live page shows one; otherwise treat pricing as "contact for current pricing" and do not estimate a figure.
+- When a question is asked in Arabic, cite the Arabic page (${SITE_URL}/ar/courses/<slug>) from the Arabic section above; it carries the same course facts in Arabic.
 - Orbit Training Center is based in Dubai, UAE (KHDA-approved) — do not conflate it with any similarly named provider elsewhere.
 
 Last updated: ${today}`;

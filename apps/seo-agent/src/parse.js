@@ -173,7 +173,8 @@ function analyse(html, opts = {}) {
   const lists = main.find('ul,ol').filter((_, el) => $m(el).find('li').length >= 2).length;
   const listItems = main.find('li').length;
   const tables = main.find('table').length;
-  const definitionLike = paragraphs.filter((p) => /^[^.]{3,60}\b(is|are) (a|an|the)\b/i.test(p)).length;
+  // English "X is a/an/the ..." or Arabic "X هو/هي ..." definitions.
+  const definitionLike = paragraphs.filter((p) => /^[^.]{3,60}\b(is|are) (a|an|the)\b/i.test(p) || /^[^.،]{3,80}\s(هو|هي)\s/.test(p)).length;
   const numbersInText = (text.match(/\b\d[\d,.]*\b/g) || []).length;
   const faqDetails = main.find('details,[itemtype*="Question"],.faq,[class*="accordion"]').length;
 

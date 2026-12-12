@@ -11,6 +11,7 @@ import LeadForm from '../../../../components/LeadForm';
 import LeadCaptureModal from '../../../../components/LeadCaptureModal';
 import ReadMoreSection from '../../../../components/ReadMoreSection';
 import { getBusinessInfo, whatsappHref } from '../../../../lib/business';
+import { CATEGORY_AR } from '../../../../lib/arabic';
 
 /**
  * Arabic mirror of a course page (Phase 2, migrated from the WordPress "-ar-src" posts).
@@ -316,6 +317,20 @@ export default async function ArabicCoursePage({ params }) {
             للاستفسار عن رسوم {t.name} ومواعيد الدفعة القادمة، اتصل بنا أو راسلنا عبر واتساب على{' '}
             <a href={whatsappHref(biz)} className="text-accent hover:underline" dir="ltr">{biz.phoneDisplay}</a>
             ، أو زرنا في مركز أوربت للتدريب: <span dir="ltr">{biz.street}, {biz.locality}</span>، دبي.
+          </p>
+          <p className="text-neutral leading-relaxed mt-3">
+            تصفّح{' '}
+            <Link href="/ar/courses" className="text-accent hover:underline">جميع الدورات باللغة العربية</Link>
+            {CATEGORY_AR[course.category?.slug] && (
+              <>
+                {' '}أو دورات{' '}
+                <Link href={`/ar/courses#${course.category.slug}`} className="text-accent hover:underline">{CATEGORY_AR[course.category.slug]}</Link>
+              </>
+            )}
+            ، أو اقرأ{' '}
+            <Link href={`/courses/${slug}`} hrefLang="en" className="text-accent hover:underline">صفحة هذه الدورة بالإنجليزية</Link>
+            ، أو{' '}
+            <Link href="/contact-us" hrefLang="en" className="text-accent hover:underline">تواصل معنا</Link>.
           </p>
         </div>
       </div>
