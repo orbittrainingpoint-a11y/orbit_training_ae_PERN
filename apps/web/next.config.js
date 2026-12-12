@@ -2,7 +2,7 @@
 const nextConfig = {
   // Inline the (small, ~9 KB) CSS into the HTML instead of a render-blocking <link> request —
   // removes the HTML -> CSS critical chain that delayed FCP/LCP on mobile.
-  experimental: { inlineCss: true },
+  experimental: { inlineCss: true, globalNotFound: true },
   // Always render <title>/meta in <head> (blocking metadata) for every user agent. With the default
   // streaming metadata, crawlers outside Next's built-in bot list (AI crawlers, SEO tools) receive
   // the <title> inside <body> on uncached renders and report the page as having no title.

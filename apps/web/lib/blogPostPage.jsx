@@ -2,9 +2,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getBlogPost, getBlogPosts, getCourses } from './api';
-import { courseWithWord } from './courseDisplay';
-import { buildJsonLd, breadcrumbSchema, articleSchema, pageOpenGraph } from './seo';
+import { courseWithWord, categoryHref } from './courseDisplay';
+import { buildJsonLd, breadcrumbSchema, articleSchema, faqSchema, pageOpenGraph } from './seo';
 import JsonLd from '../components/JsonLd';
+import OrbitFacts from '../components/OrbitFacts';
 import TrackedLink from '../components/TrackedLink';
 import { getBusinessInfo, whatsappHref } from './business';
 
@@ -68,6 +69,15 @@ const ALIASES = {
   'social-media-optimization-course': ['smo'],
   'vray-training-course-in-dubai': ['v-ray', 'vray'],
   'solar-professional-course': ['solar energy', 'solar panel', 'photovoltaic'],
+  'solar-technician-training-course': ['solar technician', 'solar installation', 'solar panel installation'],
+  'cctv-training-in-dubai': ['cctv'],
+  'quantity-surveying-course': ['quantity surveyor', 'quantity surveying'],
+  'quantity-estimation-course': ['quantity takeoff', 'estimating', 'estimation'],
+  'revit-bim-training-course': ['bim'],
+  'staad-pro-course': ['staad'],
+  'autodesk-vehicle-tracking-course-in-dubai': ['vehicle tracking', 'swept path'],
+  'bim-standards-iso-19650-course-in-dubai': ['iso 19650'],
+  'bim-360-construction-cloud-course-in-dubai': ['bim 360', 'construction cloud'],
 };
 // Courses to fall back on when an article names no tool we teach, per section.
 const FALLBACK = {
@@ -77,39 +87,91 @@ const FALLBACK = {
   software: ['autocad-training-course-in-dubai-4', 'revit-bim-training-course', 'microsoft-office-advance-course'],
   blog: ['autocad-training-course-in-dubai-4', 'python-course-in-dubai', 'digital-marketing-course'],
 };
-const coreName = (c) => c.name.replace(/\(.*?\)/g, '').replace(GENERIC, '').replace(/\s+/g, ' ').trim();
+const BRAND_WORDS = new Set(['autodesk', 'adobe', 'microsoft', 'bentley', 'professional', 'social', 'digital', 'advanced', 'interior', 'structural', 'website', 'python', 'revit', 'autocad', 'oracle', 'solar', 'safe', 'swift']);
+// Names where dropping "Development"/"Course" would leave an everyday word ("game").
+const CORE_OVERRIDE = {
+  'game-development-course-in-dubai': 'Game Development',
+  'website-development-course': 'Website Development',
+  'interior-design-certified-diploma-course-dubai': 'Interior Design Diploma',
+};
+// The product name people actually write: "Maya", not "Autodesk Maya"; Microsoft keeps its
+// prefix because "Office" or "Project" alone are everyday words.
+const coreName = (c) => CORE_OVERRIDE[c.slug] || c.name.replace(/\(.*?\)/g, '').replace(GENERIC, '')
+  .replace(/^(autodesk|adobe|bentley|esri)\s+/i, '').replace(/\s+/g, ' ').trim();
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const plain = (html) => (html || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').toLowerCase();
 
 function pickRelatedCourses(post, courses, n = 3) {
   const title = ` ${post.title.toLowerCase()} `;
   const body = ` ${plain(post.bodyHtml)} `;
-  const linked = new Set([...(post.bodyHtml || '').matchAll(/\/courses\/([a-z0-9-]+)/g)].map((m) => m[1]));
   const scored = [];
   for (const c of courses) {
-    if (linked.has(c.slug) || c.slug === 'revit-courses') continue;
-    const terms = [coreName(c).toLowerCase(), ...(ALIASES[c.slug] || [])].filter((t) => t.length >= 2);
+    if (c.slug === 'revit-courses') continue;
+    const core = coreName(c).toLowerCase();
+    // Full name and aliases weigh by word count ("revit mep" beats a bare "revit"); a distinctive
+    // first word ("cctv", "staad") counts for less, so a partial mention still registers.
+    const terms = [core, ...(ALIASES[c.slug] || [])].filter((t) => t.length >= 2).map((t) => ({ t, w: t.split(' ').length }));
+    const first = core.split(' ')[0];
+    const firstRaw = c.name.trim().split(/\s+/)[0];
+    // Only product-style first words (CCTV, ETABS, SolidWorks), never everyday ones (After, Cost, Data).
+    if (core.includes(' ') && first.length >= 4 && /[A-Z].*[A-Z]|\d/.test(firstRaw) && !BRAND_WORDS.has(first)) terms.push({ t: first, w: 0.5 });
     let score = 0;
-    for (const t of terms) {
+    for (const { t, w } of terms) {
       const re = new RegExp(`(^|[^a-z0-9+])${escapeRe(t)}(?![a-z0-9+])`, 'g');
-      const weight = t.split(' ').length; // "revit mep" beats a bare "revit"
-      if (re.test(title)) score += 10 * weight;
-      score += Math.min((body.match(re) || []).length, 6) * weight;
+      if (re.test(title)) score += 10 * w;
+      score += Math.min((body.match(re) || []).length, 6) * w;
     }
-    if (score >= 2) scored.push({ c, score });
+    if (score > 0) scored.push({ c, score });
   }
   scored.sort((a, b) => b.score - a.score);
-  const picked = scored.slice(0, n).map((s) => s.c);
+  const picked = scored.filter((s) => s.score >= 2).slice(0, n).map((s) => s.c);
   const matched = picked.length;
+  if (matched) {
+    // Top up only with courses from the best match's category that the article mentions at all;
+    // two relevant courses are better than a third unrelated one.
+    const cat = picked[0].category?.slug;
+    for (const s of scored) {
+      if (picked.length >= n) break;
+      if (!picked.includes(s.c) && cat && s.c.category?.slug === cat) picked.push(s.c);
+    }
+    return { picked, matched };
+  }
   for (const slug of FALLBACK[post.section || 'blog'] || FALLBACK.blog) {
     if (picked.length >= n) break;
     const c = courses.find((x) => x.slug === slug);
-    if (c && !picked.includes(c) && !linked.has(c.slug)) picked.push(c);
+    if (c && !picked.includes(c)) picked.push(c);
   }
   return { picked, matched };
 }
 
 const courseHours = (c) => (/hour/i.test(c.hours || '') ? (c.hours.match(/\d+/) || [])[0] : null);
+
+// Imported WordPress bodies carry stray page-level tags (`</article></main>`, `</body></html>`):
+// inside the template they close <main> early and push the rest of the page out of the main
+// content. Body HTML is article content, so those wrappers are always dropped.
+const stripPageTags = (html) => (html || '').replace(/<\/?(html|head|body|main|article|header|footer|aside|nav|form)\b[^>]*>/gi, '');
+
+// The template's H1 is the post title, so a body H1 that repeats it is dropped and any other
+// body H1 becomes an H2 — one H1 per page.
+const headingKey = (s) => s.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim().toLowerCase();
+function demoteBodyH1(html, title) {
+  const titleKey = headingKey(title || '');
+  return html.replace(/<h1([^>]*)>([\s\S]*?)<\/h1>/gi, (m, attrs, inner) => (headingKey(inner) === titleKey ? '' : `<h2${attrs}>${inner}</h2>`));
+}
+
+// Short Q&A about the best-matched course, from its stored data only (hours, certificate);
+// shown on the page and mirrored in FAQPage markup.
+function courseQuickAnswers(c, biz) {
+  if (!c) return [];
+  const name = courseWithWord(c.name);
+  const h = courseHours(c);
+  const qa = [];
+  if (h) qa.push({ question: `How long is the ${name} at Orbit Training Center?`, answer: `The ${name} runs for ${h} hours of hands-on, instructor-led training, in weekday, weekend or live-online batches.` });
+  qa.push({ question: `Where can I take the ${name} in Dubai?`, answer: `At Orbit Training Center, ${biz.street}, ${biz.locality}, Dubai, or live online from anywhere in the UAE.` });
+  if (c.certificateType) qa.push({ question: `Do you get a certificate after the ${name}?`, answer: `Yes. Students who complete the course receive a ${c.certificateType}.` });
+  qa.push({ question: 'How do I book a free demo class?', answer: `Call or WhatsApp ${biz.phoneDisplay}, or use the form on the course page, and the team will arrange a free demo session.` });
+  return qa;
+}
 
 // Adds an id to each H2 so the "In this article" list can link to it.
 function withHeadingIds(html) {
@@ -185,11 +247,45 @@ export function makeBlogPostPage(section = null) {
     const waUrl = whatsappHref(biz);
     const allCourses = await getCourses().catch(() => []);
     const { picked: related, matched } = pickRelatedCourses(post, allCourses || []);
-    const { html: bodyHtml, toc } = withHeadingIds(post.bodyHtml);
+    const { html: bodyHtml, toc } = withHeadingIds(demoteBodyH1(stripPageTags(post.bodyHtml), post.title));
+    const quickAnswers = matched ? courseQuickAnswers(related[0], biz) : [];
+    // The matched courses' category hub closes the list (a crawlable page for the whole topic).
+    const hubCat = related[0]?.category?.slug;
+    const HUB_LABELS = { 'engineering-courses': 'All engineering & BIM courses in Dubai', 'computer-and-it': 'All computer & IT courses in Dubai' };
+    const hub = HUB_LABELS[hubCat]
+      ? {
+        href: categoryHref(hubCat),
+        label: HUB_LABELS[hubCat],
+        count: Math.floor((allCourses || []).filter((c) => c.category?.slug === hubCat).length / 5) * 5,
+      }
+      : { href: '/courses', label: 'All training courses in Dubai', count: Math.floor((allCourses || []).length / 10) * 10 };
     const topicNames = related.slice(0, Math.min(matched, 2)).map(coreName);
+    // Several articles share a topic, so the wording rotates by slug (stable per page) rather
+    // than repeating one heading across every AutoCAD or BIM article.
+    const hash = [...post.slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7);
+    const topicText = topicNames.join(' and ');
+    // The article's own short topic ("Al Nahda Tower Fire Tragedy"), when the title has one.
+    const titleHead = post.title.split(/\s*[:|–—]\s*/)[0].trim();
+    const shortTopic = titleHead.split(/\s+/).length <= 6 && !/^(how|why|what|which|is|are|can|do|does|should|when|where|\d+)\b/i.test(titleHead) ? titleHead : null;
     const relatedHeading = topicNames.length
-      ? `Which Courses Teach ${topicNames.join(' and ')} in Dubai?`
-      : 'Where Can You Learn These Skills in Dubai?';
+      ? [
+        `Which Courses Teach ${topicText} in Dubai?`,
+        `Where Can You Learn ${topicText} in Dubai?`,
+        `How Can You Train in ${topicText} in Dubai?`,
+        `Which Orbit Courses Cover ${topicText}?`,
+        `Where Do Dubai Professionals Study ${topicText}?`,
+        `How Do You Get Certified in ${topicText} in Dubai?`,
+        `Which Classes Build ${topicText} Skills in Dubai?`,
+        `Where Is ${topicText} Taught in Dubai?`,
+      ][hash % 8]
+      : shortTopic
+        ? `What Can Readers Interested in ${shortTopic} Study at Orbit?`
+        : [
+          'Which Orbit Training Courses Are Popular in Dubai?',
+          'What Are the Most Requested Courses at Orbit Training Center?',
+          'Which Courses Do Dubai Professionals Take at Orbit?',
+          'What Can You Study at Orbit Training Center in Dubai?',
+        ][hash % 4];
     const path = postPath(post);
     const sectionPosts = await getBlogPosts(section || undefined).catch(() => []);
     const recentPosts = (sectionPosts || []).filter((p) => p.slug !== post.slug).slice(0, 5);
@@ -203,6 +299,7 @@ export function makeBlogPostPage(section = null) {
         { name: post.title, path },
       ]),
       articleSchema(post, path),
+      faqSchema(quickAnswers),
     ]);
 
     const date = formatDate(post.publishedAt);
@@ -286,20 +383,63 @@ export function makeBlogPostPage(section = null) {
               <section className="mt-14">
                 <h2 className="text-2xl font-semibold">{relatedHeading}</h2>
                 <p className="text-neutral mt-4">
-                  Orbit Training Center teaches these tools in small, instructor-led classes at its KHDA-approved centre in
-                  Al Barsha, Dubai, with weekday, weekend and live-online batches:
+                  {matched
+                    ? 'Orbit Training Center teaches these tools in small, instructor-led classes at its KHDA-approved centre in Al Barsha, Dubai, with weekday, weekend and live-online batches:'
+                    : 'Orbit Training Center runs small, instructor-led classes at its KHDA-approved centre in Al Barsha, Dubai, with weekday, weekend and live-online batches. Three of the most requested courses:'}
                 </p>
-                <ul className="mt-4 space-y-2 list-disc ps-5 text-neutral">
-                  {related.map((c) => {
-                    const h = courseHours(c);
-                    return (
-                      <li key={c.id}>
-                        <Link href={`/courses/${c.slug}`} className="text-accent hover:underline">{courseWithWord(c.name)}</Link>
-                        {h ? `: ${h} hours of hands-on training, in person or live online.` : ': hands-on training, in person or live online.'}
-                      </li>
-                    );
-                  })}
+                <div className="mt-5 overflow-x-auto">
+                  <table className="w-full text-sm text-left border border-secondary/30">
+                    <thead className="bg-card text-foreground">
+                      <tr>
+                        <th scope="col" className="p-3">Course</th>
+                        <th scope="col" className="p-3">Duration</th>
+                        <th scope="col" className="p-3">Certificate</th>
+                        <th scope="col" className="p-3">Format</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-neutral">
+                      {related.map((c) => {
+                        const h = courseHours(c);
+                        return (
+                          <tr key={c.id} className="border-t border-secondary/30">
+                            <td className="p-3">
+                              <Link href={`/courses/${c.slug}`} className="text-accent hover:underline">{courseWithWord(c.name)}</Link>
+                            </td>
+                            <td className="p-3">{h ? `${h} hours` : 'See course page'}</td>
+                            <td className="p-3">{c.certificateType || 'See course page'}</td>
+                            <td className="p-3">In person (Al Barsha) or live online</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <ul className="mt-5 space-y-2 list-disc ps-5 text-neutral">
+                  {hub && (
+                    <li>
+                      <Link href={hub.href} className="text-accent hover:underline">{hub.label}</Link>
+                      {`: the full list of ${hub.count}+ courses, with schedules and free demo sessions.`}
+                    </li>
+                  )}
+                  <li>
+                    <Link href="/contact-us" className="text-accent hover:underline">Book a free demo class</Link>
+                    {`: visit the centre in ${biz.locality} or join a live-online session.`}
+                  </li>
                 </ul>
+                {quickAnswers.length > 0 && (
+                  <div className="mt-8">
+                    {/* Not headings: the same questions recur across articles about one course. */}
+                    <p className="font-mono text-accent text-xs uppercase tracking-wide mb-3">Quick answers</p>
+                    <div className="space-y-3">
+                      {quickAnswers.map((f) => (
+                        <details key={f.question} className="surface-card p-4">
+                          <summary className="cursor-pointer font-medium">{f.question}</summary>
+                          <p className="text-neutral text-sm mt-2">{f.answer}</p>
+                        </details>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </section>
             )}
 
@@ -311,6 +451,8 @@ export function makeBlogPostPage(section = null) {
               </p>
               <Link href="/courses" className="btn-solid inline-block mt-5">Explore Courses</Link>
             </div>
+
+            <OrbitFacts biz={biz} courses={allCourses} label="About the publisher" className="mt-8" />
           </div>
 
           <aside className="space-y-6 lg:sticky lg:top-24">

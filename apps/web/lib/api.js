@@ -4,8 +4,19 @@ const API_URL = process.env.API_URL || 'http://localhost:4010';
  * Tagged fetch wrapper so `revalidateTag`/`revalidatePath` (called from the
  * admin API on publish) can invalidate exactly the content that changed.
  */
-async function apiFetch(path, { tags = [], revalidate = 3600 } = {}) {
-  const res = await fetch(`${API_URL}${path}`, { next: { tags, revalidate } });
+async function apiFetch(path, { tags = [], revalidate = 3600 } = {}, attempt = 0) {
+  let res;
+  try {
+    res = await fetch(`${API_URL}${path}`, { next: { tags, revalidate } });
+  } catch (err) {
+    // A full build renders hundreds of pages in parallel; one retry absorbs a dropped connection.
+    if (attempt < 1) return new Promise((r) => { setTimeout(r, 500); }).then(() => apiFetch(path, { tags, revalidate }, attempt + 1));
+    throw err;
+  }
+  if ((res.status === 429 || res.status >= 500) && attempt < 1) {
+    await new Promise((r) => { setTimeout(r, 500); });
+    return apiFetch(path, { tags, revalidate }, attempt + 1);
+  }
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`API error ${res.status} for ${path}`);
   return res.json();

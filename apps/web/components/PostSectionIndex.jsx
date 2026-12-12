@@ -5,6 +5,7 @@ import { SECTION_LABELS, postPath } from '../lib/blogPostPage';
 import BlogCard from './BlogCard';
 import PageHero from './PageHero';
 import JsonLd from './JsonLd';
+import OrbitFactsSection from './OrbitFactsSection';
 
 /**
  * Hub page for one of the migrated WordPress news sections (/news, /software, /technology,
@@ -75,12 +76,19 @@ export default async function PostSectionIndex({ section }) {
             and <Link href="/computer-and-it-training" className="text-accent hover:underline">computer and IT courses in Dubai</Link>, or read the{' '}
             <Link href="/blog" className="text-accent hover:underline">career guides on our blog</Link>.
           </p>
-          <h2 className="text-xl font-semibold mt-8 mb-3">Who Are These Articles For?</h2>
+          <h2 className="text-xl font-semibold mt-8 mb-3">Who Reads {copy.title}?</h2>
           <ul className="list-disc ps-5 space-y-1 text-neutral">
             <li>Students and fresh graduates deciding which technical skill to learn first.</li>
             <li>Working professionals keeping up with the tools and trends in their field.</li>
             <li>Team leads and managers planning training for their staff in the UAE.</li>
           </ul>
+          <h2 className="text-xl font-semibold mt-8 mb-3">How Does {copy.title} Connect to Training?</h2>
+          <p className="text-neutral">
+            Every article in this section ends with the Orbit courses that teach the tools it discusses, so a reader can move from
+            background reading to hands-on practice. Classes run at our KHDA-approved centre in Al Barsha, Dubai, or live online,
+            on weekday and weekend schedules, and most courses start with a free demo session. If a topic you need is not covered
+            here, our team can point you to the right course on WhatsApp or by phone.
+          </p>
         </section>
         <h2 className="text-xl font-semibold mb-6">All {SECTION_LABELS[section]} posts ({posts.length})</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -88,7 +96,7 @@ export default async function PostSectionIndex({ section }) {
             <BlogCard key={post.id} post={post} href={postPath(post)} />
           ))}
         </div>
-        <h2 className="text-xl font-semibold mt-14 mb-4">More from Orbit Training</h2>
+        <h2 className="text-xl font-semibold mt-14 mb-4">What Else Does Orbit Publish Besides {copy.title}?</h2>
         <ul className="flex flex-wrap gap-3 text-sm">
           <li><Link href="/blog" className="surface-card inline-block px-4 py-2 hover:text-accent">Career guides &amp; blog</Link></li>
           {others.map((s) => (
@@ -97,6 +105,7 @@ export default async function PostSectionIndex({ section }) {
           <li><Link href="/courses" className="surface-card inline-block px-4 py-2 hover:text-accent">All courses</Link></li>
         </ul>
       </div>
+      <OrbitFactsSection />
     </main>
   );
 }

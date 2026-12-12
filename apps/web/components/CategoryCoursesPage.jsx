@@ -4,6 +4,7 @@ import CourseCard from './CourseCard';
 import PageHero from './PageHero';
 import JsonLd from './JsonLd';
 import { buildJsonLd, breadcrumbSchema, courseListSchema } from '../lib/seo';
+import OrbitFactsSection from './OrbitFactsSection';
 
 // Renders a dedicated category hub at its own top-level URL (e.g. /engineering-courses),
 // matching the exact path these pages lived at on the old WordPress site, rather than
@@ -48,6 +49,7 @@ export default async function CategoryCoursesPage({ categorySlug, heroEyebrow, h
         {/* Hand-written hub copy with static, one-per-course contextual links. */}
         {children && <div className="prose prose-invert max-w-3xl mt-16">{children}</div>}
       </div>
+      <OrbitFactsSection />
     </main>
   );
 }

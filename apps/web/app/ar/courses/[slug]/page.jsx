@@ -10,6 +10,7 @@ import FaqAccordion from '../../../../components/FaqAccordion';
 import LeadForm from '../../../../components/LeadForm';
 import LeadCaptureModal from '../../../../components/LeadCaptureModal';
 import ReadMoreSection from '../../../../components/ReadMoreSection';
+import { getBusinessInfo, whatsappHref } from '../../../../lib/business';
 
 /**
  * Arabic mirror of a course page (Phase 2, migrated from the WordPress "-ar-src" posts).
@@ -91,7 +92,7 @@ function Chip({ children }) {
 
 export default async function ArabicCoursePage({ params }) {
   const { slug } = await params;
-  const data = await getCourseTranslation(slug, 'ar');
+  const [data, biz] = await Promise.all([getCourseTranslation(slug, 'ar'), getBusinessInfo()]);
   if (!data) notFound();
   const { course, translation: t } = data;
   const path = `/ar/courses/${slug}`;
@@ -263,7 +264,7 @@ export default async function ArabicCoursePage({ params }) {
               <img src={trainerPhoto} alt={t.instructorName} loading="lazy" className="w-28 h-28 rounded-full object-cover border border-secondary/40" />
             )}
             <div className="text-center sm:text-start">
-              <h3 className="text-xl font-semibold">{t.instructorName}</h3>
+              <p className="text-xl font-semibold">{t.instructorName}</p>
               {t.instructorCredentials && <p className="text-neutral mt-3 leading-loose">{t.instructorCredentials}</p>}
             </div>
           </div>
@@ -309,6 +310,14 @@ export default async function ArabicCoursePage({ params }) {
             </ul>
           </section>
         )}
+
+        <div className="surface-card p-6 max-w-3xl">
+          <p className="text-neutral leading-relaxed">
+            للاستفسار عن رسوم {t.name} ومواعيد الدفعة القادمة، اتصل بنا أو راسلنا عبر واتساب على{' '}
+            <a href={whatsappHref(biz)} className="text-accent hover:underline" dir="ltr">{biz.phoneDisplay}</a>
+            ، أو زرنا في مركز أوربت للتدريب: <span dir="ltr">{biz.street}, {biz.locality}</span>، دبي.
+          </p>
+        </div>
       </div>
     </main>
   );

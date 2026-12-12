@@ -3,6 +3,8 @@ import { IBM_Plex_Sans_Arabic } from 'next/font/google';
 import { getCourses, getCourseTranslations } from '../../../lib/api';
 import { buildJsonLd, breadcrumbSchema, pageOpenGraph } from '../../../lib/seo';
 import JsonLd from '../../../components/JsonLd';
+import { hoursRange, GOOGLE_REVIEWS_URL } from '../../../components/OrbitFacts';
+import { getBusinessInfo, whatsappHref } from '../../../lib/business';
 
 /**
  * Arabic course hub (/ar/courses): the one page that links every Arabic course page, grouped by
@@ -34,10 +36,12 @@ const CATEGORY_AR = {
 };
 
 export default async function ArabicCoursesHub() {
-  const [rows, courses] = await Promise.all([
+  const [rows, courses, biz] = await Promise.all([
     getCourseTranslations('ar').catch(() => []),
     getCourses().catch(() => []),
+    getBusinessInfo(),
   ]);
+  const range = hoursRange(courses);
   const categoryBySlug = Object.fromEntries((courses || []).map((c) => [c.slug, c.category]));
 
   // Group Arabic pages by their English course's category (stable order, "other" last).
@@ -134,6 +138,26 @@ export default async function ArabicCoursesHub() {
             تفضّل الدراسة بالإنجليزية، يمكنك تصفّح <Link href="/courses" hrefLang="en" className="text-accent hover:underline">جميع الدورات باللغة الإنجليزية</Link>{' '}
             التي تضم أكثر من 130 دورة في الهندسة وتقنية المعلومات والتصميم والإدارة.
           </p>
+        </section>
+        <section className="max-w-3xl">
+          <h2 className="text-2xl font-semibold mb-5">كيف تتواصل مع مركز أوربت وتقرأ آراء المتدربين؟</h2>
+          <p className="text-neutral leading-loose">
+            للاستفسار عن الرسوم ومواعيد الدفعات وفرص العمل بعد الدورة، اتصل بنا أو راسلنا عبر واتساب على{' '}
+            <a href={whatsappHref(biz)} className="text-accent hover:underline" dir="ltr">{biz.phoneDisplay}</a>، واقرأ تقييمات
+            المتدربين السابقين على{' '}
+            <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">مراجعات Google</a>.
+          </p>
+          <div className="mt-5 overflow-x-auto">
+            <table className="w-full text-sm text-right border border-secondary/30">
+              <caption className="sr-only">مركز أوربت للتدريب في سطور</caption>
+              <tbody className="text-neutral">
+                <tr className="border-t border-secondary/30 first:border-t-0"><th scope="row" className="p-3 text-foreground font-medium w-40">العنوان</th><td className="p-3" dir="ltr">{biz.street}, {biz.locality}, Dubai</td></tr>
+                {range && <tr className="border-t border-secondary/30"><th scope="row" className="p-3 text-foreground font-medium">مدة الدورات</th><td className="p-3">من {range[0]} إلى {range[1]} ساعة تدريب</td></tr>}
+                <tr className="border-t border-secondary/30"><th scope="row" className="p-3 text-foreground font-medium">الدفعات</th><td className="p-3">صباحية ومسائية وفي عطلة نهاية الأسبوع، حضورياً أو أونلاين</td></tr>
+                <tr className="border-t border-secondary/30"><th scope="row" className="p-3 text-foreground font-medium">ساعات العمل</th><td className="p-3" dir="ltr">{biz.opens} – {biz.closes}</td></tr>
+              </tbody>
+            </table>
+          </div>
         </section>
       </div>
     </main>

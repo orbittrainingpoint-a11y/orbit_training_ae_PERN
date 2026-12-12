@@ -9,7 +9,8 @@ const EEAT_TERMS = {
   experience: /\b\d{1,2}\+?\s*(years?|yrs)\b|سنوات|خبرة/i,
   certification: /\b(certified|certificate|certification|accredited|accreditation|khda|autodesk|microsoft|cisco|pmi|adobe|authori[sz]ed)\b|شهادة|معتمد/i,
   reviews: /\b(review|testimonial|rating|rated|students? say|google reviews?)\b|تقييم|آراء/i,
-  stats: /\b\d[\d,.]*\s*(\+|%|students|learners|graduates|hours|modules)\b|\d+\s*(ساعة|ساعات|طالب|متدرب|وحدة|%)/i,
+  // \b only after the words: a trailing \b after "+" or "%" never matched "130+ courses".
+  stats: /\b\d[\d,.]*\s*(?:\+|%|(?:students|learners|graduates|hours|modules|professionals|courses|trainers)\b)|\d+\s*(ساعة|ساعات|طالب|متدرب|وحدة|%)/i,
   price: /\b(aed|dhs?|price|fee|fees|cost)\b|درهم|سعر|رسوم/i,
   duration: /\b\d+\s*(hours?|hrs|weeks?|days?|months?)\b|ساعة|ساعات|أسابيع/i,
   schedule: /\b(weekend|weekday|evening|morning|online|in-person|classroom|live|batch|schedule)\b|عطلة|مسائي|أونلاين/i,
