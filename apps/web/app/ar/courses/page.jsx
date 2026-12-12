@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Arabic } from 'next/font/google';
 import { getCourses, getCourseTranslations } from '../../../lib/api';
 import { buildJsonLd, breadcrumbSchema, pageOpenGraph } from '../../../lib/seo';
 import JsonLd from '../../../components/JsonLd';
+import { CATEGORY_AR } from '../../../lib/arabic';
 import { hoursRange, GOOGLE_REVIEWS_URL } from '../../../components/OrbitFacts';
 import { getBusinessInfo, whatsappHref } from '../../../lib/business';
 
@@ -25,15 +26,6 @@ export const metadata = {
   openGraph: pageOpenGraph({ url: '/ar/courses', locale: 'ar_AE' }),
 };
 
-const CATEGORY_AR = {
-  'engineering-courses': 'الدورات الهندسية',
-  'architecture-and-engineering': 'العمارة والهندسة',
-  'bim-programs': 'برامج نمذجة معلومات البناء (BIM)',
-  'designing-and-modelling': 'التصميم والنمذجة ثلاثية الأبعاد',
-  'computer-and-it': 'الحاسوب وتقنية المعلومات',
-  'professional-development': 'التطوير المهني',
-  technology: 'التكنولوجيا',
-};
 
 export default async function ArabicCoursesHub() {
   const [rows, courses, biz] = await Promise.all([
@@ -86,7 +78,7 @@ export default async function ArabicCoursesHub() {
 
       <div className="container-boxed py-12 space-y-14">
         {ordered.map((key) => (
-          <section key={key}>
+          <section key={key} id={key} className="scroll-mt-24">
             <h2 className="text-2xl font-semibold mb-6">
               {key === 'other' ? 'دورات أخرى' : CATEGORY_AR[key]}
             </h2>

@@ -168,7 +168,7 @@ export default async function ArabicCoursePage({ params }) {
                 courseId={course.id}
                 courseName={course.name}
                 source={`brochure:${course.name} (ar)`}
-                submitLabel="Download Now"
+                submitLabel="حمّل الآن"
               />
               <LeadCaptureModal
                 trigger="احجز عرضاً تجريبياً مجانياً"
@@ -186,7 +186,7 @@ export default async function ArabicCoursePage({ params }) {
           <div id="book-demo" className="surface-card shadow-card p-6 h-fit lg:sticky lg:top-24 scroll-mt-24">
             <p className="font-semibold text-lg mb-1">احجز <span className="text-accent">العرض التجريبي المجاني</span></p>
             <p className="text-neutral text-sm mb-4">بدون تكلفة. بدون التزام. إجابات حقيقية فقط.</p>
-            <LeadForm courseId={course.id} courseName={course.name} showDemoDate />
+            <LeadForm courseId={course.id} courseName={course.name} submitLabel="احجز الآن" showDemoDate />
           </div>
         </div>
       </section>

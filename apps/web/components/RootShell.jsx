@@ -4,6 +4,8 @@ import { Space_Grotesk, JetBrains_Mono } from 'next/font/google';
 import Script from 'next/script';
 import Header from './Header';
 import Footer from './Footer';
+import ArabicHeader from './ArabicHeader';
+import ArabicFooter from './ArabicFooter';
 import JsonLd from './JsonLd';
 import WebMcpTools from './WebMcpTools';
 import { buildJsonLd, educationalOrganizationSchema, websiteSchema } from '../lib/seo';
@@ -60,10 +62,10 @@ export default async function RootShell({ lang = 'en', children }) {
         <JsonLd data={buildJsonLd([educationalOrganizationSchema(undefined, biz), websiteSchema()])} />
         <WebMcpTools />
 
-        {/* On Arabic pages the document is lang="ar"; the shared header and footer stay English. */}
-        {lang === 'en' ? <Header /> : <div lang="en" style={{ display: 'contents' }}><Header /></div>}
+                {/* Arabic pages get an Arabic, right-to-left header and footer. */}
+        {lang === 'ar' ? <ArabicHeader /> : <Header />}
         {children}
-        {lang === 'en' ? <Footer /> : <div lang="en" style={{ display: 'contents' }}><Footer /></div>}
+        {lang === 'ar' ? <ArabicFooter /> : <Footer />}
 
         {/* Google Tag Manager — runs alongside the direct GA4 tag below (GTM carries other
             marketing tags; GA4 itself is not inside this container). */}

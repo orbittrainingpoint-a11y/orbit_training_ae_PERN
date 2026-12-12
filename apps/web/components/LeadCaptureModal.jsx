@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { submitLead } from '../lib/api';
 import { trackEvent } from '../lib/trackEvent';
+import { formText } from '../lib/formText';
 
 function detectReferrerType() {
   if (typeof document === 'undefined') return undefined;
@@ -43,7 +44,7 @@ export default function LeadCaptureModal({
   trigger,
   triggerClassName = 'btn-solid',
   heading,
-  subheading = 'No cost. No obligation. Just real answers.',
+  subheading,
   courseId,
   courseName,
   source,
@@ -56,6 +57,7 @@ export default function LeadCaptureModal({
   const [form, setForm] = useState({ name: '', email: '', phone: '', course: courseName || '', date: '' });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const t = formText(pathname);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -100,7 +102,7 @@ export default function LeadCaptureModal({
       router.push(`/thank-you?from=${encodeURIComponent(pathname || '/')}`);
     } catch (err) {
       console.error('Lead submission failed:', err);
-      setError('Something went wrong — please try again or WhatsApp us directly.');
+      setError(t.error);
     } finally {
       setSubmitting(false);
     }
@@ -124,6 +126,7 @@ export default function LeadCaptureModal({
           role="dialog"
           aria-modal="true"
           aria-label={heading}
+          dir={t.dir}
           className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm"
           onClick={close}
         >
@@ -135,24 +138,24 @@ export default function LeadCaptureModal({
               <button
                 type="button"
                 onClick={close}
-                aria-label="Close"
-                className="absolute top-4 right-4 text-neutral hover:text-accent transition-colors"
+                aria-label={t.close}
+                className="absolute top-4 end-4 text-neutral hover:text-accent transition-colors"
               >
                 <CloseIcon />
               </button>
 
-              <h3 className="text-lg font-semibold leading-snug pr-6">
-                    Fill Your Details to <span className="text-accent">{heading}</span>
+              <h3 className="text-lg font-semibold leading-snug pe-6">
+                    {t.fillDetails} <span className="text-accent">{heading}</span>
                   </h3>
-                  <p className="text-neutral text-xs mt-1.5 mb-4">{subheading}</p>
+                  <p className="text-neutral text-xs mt-1.5 mb-4">{subheading || t.subheading}</p>
 
                   <form onSubmit={handleSubmit} className="space-y-2.5">
                     <input
                       required
                       name="name"
                       autoComplete="name"
-                      aria-label="Full name"
-                      placeholder="Type Your Name"
+                      aria-label={t.name}
+                      placeholder={t.modalNamePh}
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       className={FIELD_CLASS}
@@ -161,8 +164,8 @@ export default function LeadCaptureModal({
                       type="email"
                       name="email"
                       autoComplete="email"
-                      aria-label="Email address"
-                      placeholder="Email Address"
+                      aria-label={t.email}
+                      placeholder={t.modalEmailPh}
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       className={FIELD_CLASS}
@@ -171,7 +174,7 @@ export default function LeadCaptureModal({
                       type="tel"
                       name="phone"
                       autoComplete="tel"
-                      aria-label="Mobile number"
+                      aria-label={t.modalPhone}
                       inputMode="tel"
                       required
                       placeholder="+971-"
@@ -183,19 +186,19 @@ export default function LeadCaptureModal({
                       required
                       name="course"
                       autoComplete="off"
-                      aria-label="Course name"
-                      placeholder="Course Name"
+                      aria-label={t.course}
+                      placeholder={t.coursePh}
                       value={form.course}
                       onChange={(e) => setForm({ ...form, course: e.target.value })}
                       className={FIELD_CLASS}
                     />
                     {showDemoDate && (
                       <label className="block">
-                        <span className="text-xs text-neutral mb-1 block">Preferred Demo Date</span>
+                        <span className="text-xs text-neutral mb-1 block">{t.date}</span>
                         <input
                           type="date"
                           name="date"
-                          aria-label="Preferred demo date"
+                          aria-label={t.dateAria}
                           min={todayISO()}
                           value={form.date}
                           onChange={(e) => setForm({ ...form, date: e.target.value })}
@@ -205,7 +208,7 @@ export default function LeadCaptureModal({
                     )}
                     {error && <p className="text-sm text-red-400">{error}</p>}
                     <button type="submit" disabled={submitting} className="btn-solid w-full">
-                      {submitting ? 'Sending…' : submitLabel}
+                      {submitting ? t.sending : submitLabel}
                     </button>
                   </form>
             </div>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { submitLead } from '../lib/api';
 import { trackEvent } from '../lib/trackEvent';
+import { formText } from '../lib/formText';
 
 function detectReferrerType() {
   if (typeof document === 'undefined') return undefined;
@@ -25,6 +26,7 @@ export default function LeadForm({
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const t = formText(pathname);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -52,20 +54,20 @@ export default function LeadForm({
       router.push(`/thank-you?from=${encodeURIComponent(pathname || '/')}`);
     } catch (err) {
       console.error('Lead submission failed:', err);
-      setError('Something went wrong — please try again or WhatsApp us directly.');
+      setError(t.error);
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3 max-w-md">
+    <form onSubmit={handleSubmit} className="space-y-3 max-w-md" dir={t.dir}>
       <input
         required
         name="name"
         autoComplete="name"
-        aria-label="Full name"
-        placeholder="Full name"
+        aria-label={t.name}
+        placeholder={t.namePh}
         value={form.name}
         onChange={(e) => setForm({ ...form, name: e.target.value })}
         className="w-full bg-white/[0.03] border border-secondary/40 rounded-button px-4 py-2.5 outline-none focus:border-accent transition-colors"
@@ -74,8 +76,8 @@ export default function LeadForm({
         type="email"
         name="email"
         autoComplete="email"
-        aria-label="Email address"
-        placeholder="Email (optional)"
+        aria-label={t.email}
+        placeholder={t.emailPh}
         value={form.email}
         onChange={(e) => setForm({ ...form, email: e.target.value })}
         className="w-full bg-white/[0.03] border border-secondary/40 rounded-button px-4 py-2.5 outline-none focus:border-accent transition-colors"
@@ -84,7 +86,7 @@ export default function LeadForm({
         type="tel"
         name="phone"
         autoComplete="tel"
-        aria-label="WhatsApp number"
+        aria-label={t.phone}
         inputMode="tel"
         required
         placeholder="+971 5X XXX XXXX"
@@ -96,19 +98,19 @@ export default function LeadForm({
         required
         name="course"
         autoComplete="off"
-        aria-label="Course name"
-        placeholder="Course Name"
+        aria-label={t.course}
+        placeholder={t.coursePh}
         value={form.course}
         onChange={(e) => setForm({ ...form, course: e.target.value })}
         className="w-full bg-white/[0.03] border border-secondary/40 rounded-button px-4 py-2.5 outline-none focus:border-accent transition-colors"
       />
       {showDemoDate && (
         <label className="block">
-          <span className="text-xs text-neutral mb-1 block">Preferred Demo Date</span>
+          <span className="text-xs text-neutral mb-1 block">{t.date}</span>
           <input
             type="date"
             name="date"
-            aria-label="Preferred demo date"
+            aria-label={t.dateAria}
             min={new Date().toISOString().slice(0, 10)}
             value={form.date}
             onChange={(e) => setForm({ ...form, date: e.target.value })}
@@ -118,7 +120,7 @@ export default function LeadForm({
       )}
       {error && <p className="text-sm text-red-400">{error}</p>}
       <button type="submit" disabled={submitting} className="btn-solid w-full">
-        {submitting ? 'Sending…' : submitLabel}
+        {submitting ? t.sending : submitLabel}
       </button>
     </form>
   );
