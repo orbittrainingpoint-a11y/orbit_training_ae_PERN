@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import PageHero from '../../components/PageHero';
 import JsonLd from '../../components/JsonLd';
 import { buildJsonLd, breadcrumbSchema, pageOpenGraph } from '../../lib/seo';
@@ -32,9 +33,9 @@ export default async function PrivacyPolicyPage() {
 
       <section className="container-boxed max-w-3xl mx-auto py-12 space-y-8 text-neutral text-sm leading-relaxed">
         <p>
-          Orbit Training Center ("Orbit", "we", "us") operates orbittraining.ae. This page explains
-          what personal data we collect when you use this website, why we collect it, and the
-          choices you have.
+          This page is the privacy policy of Orbit Training Center ("Orbit", "we", "us"), which operates
+          orbittraining.ae. It covers what personal data we collect when you use this website, why we
+          collect it, and the choices you have.
         </p>
 
         <div>
@@ -99,6 +100,11 @@ export default async function PrivacyPolicyPage() {
             Email: <a className="text-accent hover:underline" href={`mailto:${biz.email}`}>{biz.email}</a>
             <br />
             Phone: <a className="text-accent hover:underline" href={`tel:${biz.phone}`}>{biz.phoneDisplay}</a>
+          </p>
+          <p className="mt-3">
+            You can also reach us through the <Link href="/contact-us" className="text-accent hover:underline">contact page</Link>,
+            read <Link href="/about-us" className="text-accent hover:underline">about Orbit Training Center</Link>, or return to{' '}
+            <Link href="/courses" className="text-accent hover:underline">all courses</Link>.
           </p>
         </div>
       </section>

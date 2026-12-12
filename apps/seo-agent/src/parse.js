@@ -17,6 +17,9 @@ const EEAT_TERMS = {
   contact: /(\+971|whatsapp|call us|contact us)|واتساب|اتصل/i,
 };
 
+const ANSWER_FILLER = /^(in (today[’']?s?|the (ever|rapid|fast|dynamic|competitive|digital|modern|current|constantly)[\w-]*|an era|an age|a world|the world of|the realm of|recent years)|as (we|businesses|technology|technologies|the world|web|industries|organizations|companies)\b|imagine\b|have you\b|ever wondered|picture this|let[’']?s\b|welcome\b|when it comes to)/i;
+const ANSWER_VERBS = /\b(is|are|was|were|teaches|covers|helps|means|refers|represents|encompasses|includes|provides|offers|enables|allows|describes|defines|serves|remains|requires|powers|gives|lets|launched|announced|unveiled|introduced|stands)\b|هو|هي|تعلم|يغطي/i;
+
 const arabicRatio = (s) => {
   const letters = s.replace(/[^\p{L}]/gu, '');
   if (!letters.length) return 0;
@@ -135,10 +138,35 @@ function analyse(html, opts = {}) {
   const words = tokens(text);
   const wordCount = words.length;
   const uniqueWords = new Set(words).size;
+  // Plain unique/total falls as any page gets longer, so long, detailed pages were flagged as
+  // "repetitive". MATTR (mean TTR over sliding 200-word windows) is independent of length.
+  const W = 200;
+  let mattr = uniqueWords / Math.max(wordCount, 1);
+  if (wordCount > W) {
+    const counts = new Map();
+    let distinct = 0;
+    let sum = 0;
+    for (let i = 0; i < wordCount; i += 1) {
+      const w = words[i];
+      counts.set(w, (counts.get(w) || 0) + 1);
+      if (counts.get(w) === 1) distinct += 1;
+      if (i >= W) {
+        const o = words[i - W];
+        counts.set(o, counts.get(o) - 1);
+        if (counts.get(o) === 0) distinct -= 1;
+      }
+      if (i >= W - 1) sum += distinct / W;
+    }
+    mattr = sum / (wordCount - W + 1);
+  }
   const paragraphs = main.find('p').map((_, el) => norm($m(el).text())).get().filter((p) => p.length > 0);
   const longParas = paragraphs.filter((p) => tokens(p).length > 120).length;
   const firstPara = paragraphs.find((p) => tokens(p).length >= 12) || '';
-  const answerFirst = /\b(is|are|teaches|covers|helps|means|refers)\b|هو|هي|تعلم|يغطي/i.test(firstPara.split(/[.!?؟]/)[0] || '') && tokens(firstPara).length <= 80;
+  // Answer-first: the opening sentence states what the topic is. Filler openers ("In today's
+  // fast-paced world…", "Imagine…") fail even when they contain "is"; direct statements built on
+  // verbs other than is/are ("X represents…", "X encompasses…", "X announced…") now pass.
+  const lead = (firstPara.split(/[.!?؟](?=\s|$)/)[0] || '').trim();
+  const answerFirst = !ANSWER_FILLER.test(lead) && ANSWER_VERBS.test(lead) && tokens(firstPara).length <= 80;
   const sentences = text.split(/[.!?؟]+\s/).filter((s) => tokens(s).length > 2);
   const avgSentence = sentences.length ? Math.round(wordCount / sentences.length) : 0;
   const lists = main.find('ul,ol').filter((_, el) => $m(el).find('li').length >= 2).length;
@@ -151,7 +179,9 @@ function analyse(html, opts = {}) {
   // Images
   const imgs = main.find('img');
   const images = imgs.length;
-  const missingAlt = imgs.filter((_, el) => !norm($m(el).attr('alt'))).length;
+  // Decorative images marked alt="" with aria-hidden/role=presentation are correct as they are.
+  const decorative = (el) => $m(el).attr('alt') === '' && ($m(el).attr('aria-hidden') === 'true' || /presentation|none/.test($m(el).attr('role') || ''));
+  const missingAlt = imgs.filter((_, el) => !decorative(el) && !norm($m(el).attr('alt'))).length;
 
   // Links (whole document, excluding header/nav/footer → in-content links)
   const internal = new Set();
@@ -212,7 +242,7 @@ function analyse(html, opts = {}) {
     ogTitle: !!ogTitle, ogImage: !!ogImage, ogLocale, twitterCard: !!twitterCard,
     schemaTypes: [...schemaTypes], faqSchemaCount, hasRating, schemaErrors,
     outline, placeholderHeadings, h1s, h2Count: h2s.length, h3Count: h3s.length, h2s, h3s, skips, dupHeadingsInPage, questionHeadings, emptyOrGeneric,
-    wordCount, uniqueWords, paragraphs: paragraphs.length, longParas, firstPara: firstPara.slice(0, 300), answerFirst, avgSentence,
+    wordCount, uniqueWords, mattr, paragraphs: paragraphs.length, longParas, firstPara: firstPara.slice(0, 300), answerFirst, avgSentence,
     lists, listItems, tables, definitionLike, numbersInText, faqDetails,
     images, missingAlt,
     internalLinks: internal.size, internalAnchors, externalLinks: external.size, externalHosts: [...external], genericAnchors, allInternal: [...allInternal],
@@ -262,7 +292,7 @@ function scorePage(p, opts) {
   } else if (p.wordCount < 300 && !isCourse && !/\/(blog|news|software|technology|computer_and_ai)\//.test(p.url)) add('High', 'Content', `Very thin hub/landing page (${p.wordCount} words)`, 'Add an intro (150–300 words) explaining the category, who it is for, and links to every course in it.');
   else if (p.wordCount < 300) add('Critical', 'Content', `Very thin content (${p.wordCount} words)`, `Expand to ${isCourse ? '1,500+' : '1,000+'} words of unique, useful content.`);
   else if (p.wordCount < thin) add('High', 'Content', `Thin content (${p.wordCount} words)`, `Competitor course pages average 1,500–2,500 words — expand to ${isCourse ? '1,500+' : '1,000+'}.`);
-  if (p.uniqueWords / Math.max(p.wordCount, 1) < 0.25 && p.wordCount > 500) add('Medium', 'Content', 'Repetitive wording (low lexical variety)', 'Rewrite repeated blocks; add specific examples, tools, projects.');
+  if (p.mattr < 0.5 && p.wordCount > 500) add('Medium', 'Content', 'Repetitive wording (low lexical variety)', 'Rewrite repeated blocks; add specific examples, tools, projects.');
   if (p.lists === 0 && p.wordCount > 400) add('Medium', 'Structure', 'No bullet/numbered lists', 'Use lists for curriculum, outcomes, prerequisites — easier to scan and to quote by AI.');
   if (isCourse && p.tables === 0) add('Medium', 'Structure', 'No table (e.g. course details / schedule / fees)', 'Add a "Course at a glance" table: duration, mode, schedule, certificate, fee.');
   if (p.longParas > 2) add('Low', 'Readability', `${p.longParas} very long paragraphs (>120 words)`, 'Split into 2–4 sentence paragraphs.');
@@ -273,7 +303,7 @@ function scorePage(p, opts) {
 
   // --- Schema
   if (isCourse && !p.schemaTypes.includes('Course')) add('High', 'Schema', 'No Course schema', 'Add Course JSON-LD with provider, offers, hasCourseInstance.');
-  if (!p.schemaTypes.includes('BreadcrumbList')) add('Low', 'Schema', 'No BreadcrumbList schema', 'Add breadcrumb JSON-LD.');
+  if (!p.schemaTypes.includes('BreadcrumbList') && !/^https?:\/\/[^/]+\/?$/.test(p.url)) add('Low', 'Schema', 'No BreadcrumbList schema', 'Add breadcrumb JSON-LD.');
   if (p.schemaErrors) add('High', 'Schema', `${p.schemaErrors} JSON-LD block(s) fail to parse`, 'Fix the JSON syntax.');
   if (isCourse && !p.hasRating) add('Low', 'Schema', 'No aggregateRating in schema', 'Add genuine review ratings (from Google reviews) to Course/LocalBusiness schema.');
 

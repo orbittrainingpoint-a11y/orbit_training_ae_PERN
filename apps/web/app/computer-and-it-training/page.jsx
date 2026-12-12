@@ -5,8 +5,8 @@ import { pageOpenGraph } from '../../lib/seo';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Computer & IT Training Courses in Dubai | Orbit Training Center',
-  description: 'Browse all Computer & IT training courses at Orbit Training Center, Dubai — networking, cloud, programming, data analytics, design and office productivity. In-person and online.',
+  title: { absolute: 'Computer & IT Training Courses in Dubai | Orbit Training' },
+  description: 'Computer & IT courses in Dubai: networking, cloud, programming, data analytics, design and office skills. In person or live online, with a free demo.',
   alternates: { canonical: '/computer-and-it-training' },
   openGraph: pageOpenGraph({ url: '/computer-and-it-training' }),
 };
@@ -19,7 +19,7 @@ export default function ComputerAndItTrainingPage() {
       breadcrumbName="Computer & IT Training"
       heroEyebrow="Computer & IT"
       heroTitle="Computer & IT Training Courses in Dubai"
-      heroSubtitle="Practical, project-based networking, cloud, programming, and productivity training — in-person and online, with free demo sessions."
+      heroSubtitle="Computer and IT courses at Orbit Training Center are practical, project-based programmes in networking, cloud, programming, data and design, in Dubai or live online."
     >
       <h2>Data, office and analytics skills</h2>
       <p>
@@ -47,11 +47,14 @@ export default function ComputerAndItTrainingPage() {
         <Link href="/courses/search-engine-optimization-training">SEO training</Link>. All courses run in person in Dubai or live online, with a free demo session first.
       </p>
       <h2>Who are these IT courses for?</h2>
+      <ul>
+        <li>Complete beginners who want a first job in IT, data or design.</li>
+        <li>Professionals in finance, HR, sales and operations who need stronger digital skills in their current role.</li>
+        <li>IT staff preparing for a vendor certification or a move into a more senior technical position.</li>
+      </ul>
       <p>
-        The courses are designed for three groups: complete beginners who want a first job in IT, data or design; working
-        professionals in finance, HR, sales and operations who need stronger digital skills in their current role; and IT
-        staff preparing for a vendor certification or a move into a more senior technical position. Each course page lists
-        the entry level and any prerequisites, and our advisors can recommend a starting point after a short skills chat.
+        Each of our 55+ computer and IT course pages lists the entry level and any prerequisites, and our advisors can
+        recommend a starting point after a short skills chat.
       </p>
       <h2>How are the classes run, and what certificate do you receive?</h2>
       <p>

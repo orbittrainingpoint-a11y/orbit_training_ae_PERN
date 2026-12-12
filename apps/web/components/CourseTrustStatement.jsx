@@ -7,7 +7,14 @@ function ShieldIcon() {
   );
 }
 
-export default function CourseTrustStatement() {
+import { getBusinessInfo, whatsappHref } from '../lib/business';
+
+// Google Maps opens the centre's own Business Profile, where its real student reviews are
+// listed. The page links to them rather than quoting reviews it cannot verify.
+const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/search/?api=1&query=Orbit+Training+Center+Al+Barsha+Dubai';
+
+export default async function CourseTrustStatement({ courseLabel }) {
+  const biz = await getBusinessInfo();
   return (
     <div className="container-boxed pb-16 lg:pb-20">
       <div className="surface-card flex gap-4 px-6 py-5">
@@ -20,6 +27,12 @@ export default function CourseTrustStatement() {
             <strong className="text-foreground">Autodesk Certified Training Partner</strong>, offering official Autodesk
             Certification exams through Certiport for our Autodesk software courses, alongside other vendor-recognized
             certifications.
+          </p>
+          <p className="text-neutral text-sm leading-relaxed mt-2">
+            Questions about the {courseLabel || 'course'}? Call or WhatsApp us on{' '}
+            <a href={whatsappHref(biz)} className="text-accent hover:underline">{biz.phoneDisplay}</a>, or read what past
+            students say in our{' '}
+            <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google reviews</a>.
           </p>
         </div>
       </div>

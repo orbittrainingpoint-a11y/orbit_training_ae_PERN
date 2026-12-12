@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { getJobs, getPage } from '../../lib/api';
 import PageHero from '../../components/PageHero';
 import { mergeSections } from '../../lib/mergeSections';
-import { pageOpenGraph } from '../../lib/seo';
+import { buildJsonLd, breadcrumbSchema, pageOpenGraph } from '../../lib/seo';
+import JsonLd from '../../components/JsonLd';
 
 export const revalidate = 3600;
 
@@ -31,6 +32,7 @@ export default async function CareerPage() {
 
   return (
     <main className="pb-16">
+      <JsonLd data={buildJsonLd([breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/career' }])])} />
       <PageHero
         eyebrow={s.hero.eyebrow}
         title={s.hero.title}
@@ -61,6 +63,20 @@ export default async function CareerPage() {
             ))}
           </div>
         )}
+        <section className="mt-14 space-y-4 text-neutral leading-relaxed">
+          <h2 className="text-xl font-semibold text-foreground">What Is It Like to Work at Orbit Training Center?</h2>
+          <p>
+            Orbit Training Center is a KHDA-approved training institute in Al Barsha, Dubai, running 130+ instructor-led courses in
+            engineering, IT, design and business. The team works directly with learners and companies every day, from the first
+            enquiry and free demo class to course delivery and certification.
+          </p>
+          <h2 className="text-xl font-semibold text-foreground pt-2">How Do You Apply?</h2>
+          <ul className="list-disc ps-5 space-y-1">
+            <li>Open a role above to read the responsibilities, requirements and job type.</li>
+            <li>Fill in the short application form on that page; the hiring team contacts shortlisted candidates.</li>
+            <li>Learn more about us on the <Link href="/about-us" className="text-accent hover:underline">About Orbit page</Link> or browse the <Link href="/courses" className="text-accent hover:underline">courses we teach</Link>.</li>
+          </ul>
+        </section>
       </div>
     </main>
   );

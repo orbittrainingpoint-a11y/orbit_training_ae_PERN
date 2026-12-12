@@ -10,13 +10,39 @@ import { getBusinessInfo, whatsappHref } from '../../../lib/business';
 
 export const revalidate = 3600;
 
+const BRAND = ' | Orbit Training Center';
+// Title within ~65 chars once the layout template adds the brand: full role if it fits, else a short form.
+function trainerTitle(t) {
+  const full = t.title ? `${t.name} – ${t.title}` : null;
+  if (full && full.length + BRAND.length <= 65) return full;
+  return `${t.name}, Trainer in Dubai`;
+}
+function metaFromBio(t) {
+  const bio = (t.bio || '').replace(/\s+/g, ' ').trim();
+  if (!bio) return `Meet ${t.name}, trainer at Orbit Training Center, Dubai.`;
+  if (bio.length <= 160) return bio;
+  const cut = bio.slice(0, 157);
+  const sentence = cut.match(/^(.*[.!?])\s/);
+  return sentence && sentence[1].length >= 100 ? sentence[1] : `${cut.replace(/\s+\S*$/, '')}…`;
+}
+// One factual opening sentence from the trainer's own record: who they are and what they teach.
+function trainerIntro(t, courses) {
+  const role = (t.title || 'trainer').replace(/\s*·\s*/g, ', ');
+  const names = courses.slice(0, 3).map((c) => c.name);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+  const teaches = courses.length
+    ? ` and teaches ${courses.length} course${courses.length > 1 ? 's' : ''} there, including ${list}`
+    : '';
+  return `${t.name} is a ${role} at Orbit Training Center in Dubai${teaches}.`;
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const trainer = await getTrainer(slug);
   if (!trainer) return {};
   return {
-    title: `${trainer.name}${trainer.title ? ` | ${trainer.title}` : ''}`,
-    description: trainer.bio?.slice(0, 160) || `Meet ${trainer.name}, trainer at Orbit Training Center, Dubai.`,
+    title: trainerTitle(trainer),
+    description: metaFromBio(trainer),
     alternates: { canonical: `/trainers/${trainer.slug}` },
     openGraph: pageOpenGraph({
       url: `/trainers/${trainer.slug}`,
@@ -130,8 +156,9 @@ export default async function TrainerProfilePage({ params }) {
           <div className="lbl">FIG.01 — ABOUT</div>
           <span className="eyebrow">About {firstName}</span>
           <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug">
-            Professional <span className="text-accent">Background</span>
+            Who Is <span className="text-accent">{trainer.name}</span>?
           </h2>
+          <p className="text-neutral mt-6 leading-relaxed">{trainerIntro(trainer, courses)}</p>
           {trainer.bio ? (
             <div className="text-neutral mt-6 space-y-4 leading-relaxed">
               {trainer.bio.split(/\n+/).filter(Boolean).map((para, i) => (
@@ -147,7 +174,7 @@ export default async function TrainerProfilePage({ params }) {
         <div className="space-y-6">
           {courses.length > 0 && (
             <div className="surface-card p-6">
-              <h3 className="font-mono text-accent text-xs uppercase tracking-wide mb-4">Courses Taught</h3>
+              <h3 className="font-mono text-accent text-xs uppercase tracking-wide mb-4">Which Courses Does {firstName} Teach?</h3>
               <ul className="space-y-2.5 text-sm">
                 {courses.map((c) => (
                   <li key={c.id}>

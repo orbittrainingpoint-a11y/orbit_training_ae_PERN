@@ -291,7 +291,7 @@ export default async function CoursePage({ params }) {
         <RelatedCourses courses={course.relatedCourses} title={`Courses Related to ${courseWithWord(course.name)}`} />
       </div>
 
-      <CourseTrustStatement />
+      <CourseTrustStatement courseLabel={courseWithWord(course.name)} />
     </main>
   );
 }

@@ -28,7 +28,7 @@ function targetKeyword(pathname) {
   const slug = pathname.split('/').filter(Boolean).pop() || '';
   const type = pageType(pathname);
   const prio = prioBySlug.get(slug);
-  if (type === 'Course') return { keyword: prio ? prio.keyword : keywordFromSlug(slug), priority: !!prio };
+  if (type === 'Course') return { keyword: prio ? prio.keyword : (config.keywordOverrides || {})[slug] || keywordFromSlug(slug), priority: !!prio };
   if (type === 'Arabic course') return { keyword: prio && prio.keywordAr ? prio.keywordAr : null, priority: !!prio };
   return { keyword: null, priority: false };
 }

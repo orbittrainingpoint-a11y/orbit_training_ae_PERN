@@ -206,6 +206,30 @@ export default async function ArabicCoursePage({ params }) {
         </section>
       )}
 
+      {/* At a glance — every value comes from the translation record or applies to all courses */}
+      <section className="container-boxed pb-16 lg:pb-20">
+        <h2 className="text-2xl lg:text-3xl font-semibold mb-6">تفاصيل {t.name} في لمحة</h2>
+        <div className="surface-card overflow-x-auto max-w-3xl">
+          <table className="w-full text-sm text-start">
+            <tbody className="divide-y divide-secondary/20">
+              {[
+                t.hours && ['مدة الدورة', t.hours],
+                t.modules && ['عدد الوحدات', t.modules],
+                ['الشهادة', t.certificateType || 'شهادة معتمدة من هيئة المعرفة والتنمية البشرية (KHDA)'],
+                ['طريقة الدراسة', 'حضورياً في مركزنا في دبي أو أونلاين بشكل مباشر'],
+                ['المواعيد', 'دفعات صباحية ومسائية وفي عطلة نهاية الأسبوع'],
+                ['الجلسة التجريبية', 'مجانية قبل التسجيل'],
+              ].filter(Boolean).map(([k, v]) => (
+                <tr key={k}>
+                  <th scope="row" className="py-3 px-5 font-medium text-foreground whitespace-nowrap w-1/3">{k}</th>
+                  <td className="py-3 px-5 text-neutral">{v}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* Curriculum */}
       {curriculum.length > 0 && (
         <section className="container-boxed pb-16 lg:pb-20">

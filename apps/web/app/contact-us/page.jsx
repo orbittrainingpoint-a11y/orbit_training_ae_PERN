@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import ContactQueryForm from '../../components/ContactQueryForm';
 import LeadCaptureModal from '../../components/LeadCaptureModal';
 import TrackedLink from '../../components/TrackedLink';
@@ -157,6 +158,20 @@ export default async function ContactUsPage() {
             className="w-full h-full border-0"
           />
         </div>
+      </section>
+
+      <section className="container-boxed max-w-3xl pt-16 space-y-4 text-neutral leading-relaxed">
+        <h2 className="text-xl font-semibold text-foreground">When Is Orbit Training Center Open?</h2>
+        <p>
+          Our Dubai centre at {biz.street}, {biz.locality} is open from {biz.opens} to {biz.closes}. Evening and weekend
+          batches run inside these hours, so you can visit after work to meet a trainer or see a classroom.
+        </p>
+        <h2 className="text-xl font-semibold text-foreground pt-2">What Can We Help You With?</h2>
+        <ul className="list-disc ps-5 space-y-1">
+          <li>Choosing a course, checking batch dates and fees, or booking a free demo class.</li>
+          <li>Corporate and group training quotes — see our <Link href="/for-corporate" className="text-accent hover:underline">corporate training page</Link>.</li>
+          <li>Certificates, course content and online classes — browse <Link href="/courses" className="text-accent hover:underline">all courses</Link> first if you like.</li>
+        </ul>
       </section>
     </main>
   );

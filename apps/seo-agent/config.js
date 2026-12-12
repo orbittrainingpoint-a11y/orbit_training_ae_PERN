@@ -36,6 +36,12 @@ module.exports = {
    * match: URL tokens that identify the same course on a competitor site (all must appear).
    * avoid: tokens that indicate a different course.
    */
+  // Pages whose legacy URL slug no longer describes the course: the slug-derived keyword would
+  // be wrong (and for the -2 page would collide with the real Revit Infrastructure course).
+  keywordOverrides: {
+    'html-web-development-course': 'frontend development course in dubai',
+    'revit-infrastructure-course-in-dubai-2': 'infrastructure bim course in dubai',
+  },
   priorityCourses: [
     { slug: 'autocad-training-course-in-dubai-4', keyword: 'autocad course in dubai', keywordAr: 'دورة اوتوكاد في دبي', match: ['autocad'], avoid: ['civil', 'mep', 'electrical', 'mechanical', 'plant', 'map', '3d-course', 'lt'] },
     { slug: 'revit-architecture-training-course-dubai', keyword: 'revit architecture course in dubai', keywordAr: 'دورة ريفيت معماري في دبي', match: ['revit'], avoid: ['mep', 'structure', 'structural', 'family', 'families'] },

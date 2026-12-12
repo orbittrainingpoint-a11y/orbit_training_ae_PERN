@@ -5,8 +5,8 @@ import { pageOpenGraph } from '../../lib/seo';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Engineering Courses in Dubai | AutoCAD, Revit, BIM & More',
-  description: 'Browse all Engineering & BIM training courses at Orbit Training Center, Dubai — AutoCAD, Revit, STAAD Pro, ETABS, Navisworks, Primavera and more. In-person and online, with a free demo.',
+  title: { absolute: 'Engineering & BIM Courses in Dubai | Orbit Training Center' },
+  description: 'Engineering & BIM courses in Dubai: AutoCAD, Revit, ETABS, STAAD Pro, Navisworks, Primavera and more. In person or online, with a free demo class.',
   alternates: { canonical: '/engineering-courses' },
   openGraph: pageOpenGraph({ url: '/engineering-courses' }),
 };
@@ -19,7 +19,7 @@ export default function EngineeringCoursesPage() {
       breadcrumbName="Engineering Courses"
       heroEyebrow="Engineering & BIM"
       heroTitle="Engineering Courses in Dubai"
-      heroSubtitle="Hands-on AutoCAD, Revit, structural analysis, and BIM coordination training — in-person and online, with free demo sessions."
+      heroSubtitle="Engineering courses at Orbit Training Center are hands-on AutoCAD, Revit, structural analysis and BIM coordination programmes, taught in person in Dubai or live online."
     >
       <h2>Which engineering course should you start with?</h2>
       <p>
@@ -44,11 +44,14 @@ export default function EngineeringCoursesPage() {
         Every course is instructor-led, project-based and available in person in Dubai or live online, with a free demo before you enrol.
       </p>
       <h2>Who are these engineering courses for?</h2>
+      <ul>
+        <li>Fresh civil, mechanical, electrical and architecture graduates who need job-ready software skills.</li>
+        <li>Working engineers and draughtspersons moving from 2D drafting to 3D modelling and BIM.</li>
+        <li>Site and project staff who read, check and coordinate models produced by consultants.</li>
+      </ul>
       <p>
-        The programmes suit fresh civil, mechanical, electrical and architecture graduates who need job-ready software skills,
-        working engineers and draughtspersons moving from 2D drafting to BIM, and site and project staff who must read, check
-        and coordinate models produced by consultants. No previous software experience is needed for the foundation courses;
-        the advanced tracks assume you already use the basic tools at work.
+        No previous software experience is needed for the foundation courses; the advanced tracks assume you already use the
+        basic tools at work. With 60+ engineering and BIM courses to choose from, our advisors help you pick the right order.
       </p>
       <h2>How long do the courses take, and what certificate do you get?</h2>
       <p>

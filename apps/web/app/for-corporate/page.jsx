@@ -22,7 +22,7 @@ const DEFAULT_SECTIONS = {
 export async function generateMetadata() {
   const page = await getPage('for-corporate').catch(() => null);
   return {
-    title: page?.metaTitle || 'Corporate Training Programs in Dubai | Employee Upskilling',
+    title: page?.metaTitle || 'Corporate Training Programs in Dubai',
     description: page?.metaDescription || "Orbit Training Center delivers customized, project-based technical training for companies across Dubai's engineering, construction, IT, and design sectors — on-site at your office, at our Dubai campus, or fully online. KHDA-aligned certification, trusted by Wattz, Emkaan, GBI, Crescent Engineering, HunterDouglas, and Svitzer.",
     keywords: 'corporate training Dubai, employee training programs Dubai, company training UAE, workforce upskilling Dubai, corporate training courses Dubai, staff training Dubai, technical training for companies Dubai, in-house training Dubai, group training Dubai, corporate AutoCAD training, corporate Revit training',
     alternates: { canonical: '/for-corporate' },
@@ -230,7 +230,8 @@ export default async function ForCorporatePage() {
         <p className="text-neutral max-w-2xl mb-10">
           These are the tracks companies book most often — each links through to the full course page with
           curriculum detail. Any course in our catalog can be delivered as a corporate/group booking, not just the
-          ones listed here.
+          ones listed here: browse the <Link href="/engineering-courses" className="text-accent hover:underline">engineering and BIM courses</Link>{' '}
+          or the <Link href="/computer-and-it-training" className="text-accent hover:underline">computer and IT courses</Link> to build a custom programme.
         </p>
         <DepartmentTabs departments={DEPARTMENTS} />
       </section>
@@ -242,15 +243,15 @@ export default async function ForCorporatePage() {
         </h2>
         <p className="text-neutral max-w-2xl mb-8">
           Our corporate clients span the industries that make up the bulk of Dubai&apos;s private sector — which is
-          also why our technical course catalog runs as deep as it does.
+          also why our technical course catalog runs to 130+ courses, and why we have trained 5,000+ professionals.
         </p>
-        <div className="flex flex-wrap gap-2">
+        <ul className="flex flex-wrap gap-2">
           {SECTORS.map((sector) => (
-            <span key={sector} className="text-sm font-mono border border-secondary/35 rounded-button px-4 py-2 text-neutral">
+            <li key={sector} className="text-sm font-mono border border-secondary/35 rounded-button px-4 py-2 text-neutral">
               {sector}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="container-boxed py-16 lg:py-20 border-t border-secondary/20">
@@ -282,14 +283,14 @@ export default async function ForCorporatePage() {
           No matter the department, course, or delivery format, every corporate booking comes with the same
           baseline of support.
         </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {INCLUDED.map((item) => (
-            <div key={item} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
+            <li key={item} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
               <CheckIcon />
               <span>{item}</span>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <ProcessSteps

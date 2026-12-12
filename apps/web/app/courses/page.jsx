@@ -9,8 +9,8 @@ import { buildJsonLd, breadcrumbSchema, courseListSchema, pageOpenGraph } from '
 export const revalidate = 3600;
 
 export const metadata = {
-  title: 'Professional Training Courses in Dubai | 130+ Courses | Orbit Training',
-  description: 'Browse 130+ KHDA-approved professional training courses in Dubai: AutoCAD, Revit, BIM, Primavera, Power BI, Python, digital marketing and more. In person or live online, with a free demo.',
+  title: { absolute: '130+ Professional Training Courses in Dubai | Orbit Training' },
+  description: 'Browse 130+ KHDA-approved training courses in Dubai: AutoCAD, Revit, BIM, Primavera, Power BI, Python, digital marketing and more, in person or online.',
   alternates: { canonical: '/courses' },
   openGraph: pageOpenGraph({ url: '/courses' }),
 };
@@ -49,7 +49,7 @@ export default async function CoursesPage({ searchParams }) {
       <PageHero
         eyebrow={`${courses.length}+ Courses`}
         title="All Professional Training Courses"
-        subtitle="Instructor-led, hands-on training across Engineering & BIM, Design & Visualization, IT & Productivity, and Project Management."
+        subtitle="All courses at Orbit Training Center are instructor-led and hands-on, across Engineering & BIM, Design & Visualization, IT & Productivity and Project Management."
       />
 
       <div className="container-boxed">
@@ -122,12 +122,13 @@ export default async function CoursesPage({ searchParams }) {
               </div>
               <div>
                 <h2 className="text-xl lg:text-2xl font-semibold text-foreground mb-3">How are courses delivered and certified?</h2>
-                <p>
-                  Courses are taught by working professionals in small groups, with weekday, evening and weekend batches. You can
-                  attend in person at our Dubai centre or join the same class live online. Training is built around practical
-                  projects rather than slides, and learners who complete the course receive a KHDA-approved certificate from Orbit
-                  Training Center. Selected courses also prepare you for vendor exams such as Autodesk, Cisco, AWS and PMI.
-                </p>
+                <ul className="list-disc ps-5 space-y-1">
+                  <li>Small groups taught by working professionals, in weekday, evening and weekend batches.</li>
+                  <li>In person at our Dubai centre, or the same class live online.</li>
+                  <li>Built around practical projects rather than slides.</li>
+                  <li>A KHDA-approved certificate from Orbit Training Center on completion.</li>
+                  <li>Exam preparation on selected courses for Autodesk, Cisco, AWS and PMI certifications.</li>
+                </ul>
               </div>
               <div>
                 <h2 className="text-xl lg:text-2xl font-semibold text-foreground mb-3">Can you try a class before enrolling?</h2>

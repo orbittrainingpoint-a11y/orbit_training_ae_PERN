@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { API_URL } from '../../../lib/api';
 import { formatJobDescription } from '../../../lib/formatJobDescription';
-import { pageOpenGraph } from '../../../lib/seo';
+import { buildJsonLd, breadcrumbSchema, pageOpenGraph } from '../../../lib/seo';
+import JsonLd from '../../../components/JsonLd';
 import LeadForm from '../../../components/LeadForm';
 import TrackedLink from '../../../components/TrackedLink';
 import { getBusinessInfo, whatsappHref } from '../../../lib/business';
@@ -16,6 +17,14 @@ async function getJob(slug) {
   return res.json();
 }
 
+// Leads with the role, so two jobs with a similar description never share a meta description.
+function jobMeta(job, plain) {
+  if (!plain) return undefined;
+  const lead = `${job.jobTitle} (${job.jobType || 'Full-time'}, ${job.jobLocation || 'Dubai'}): `;
+  const room = 155 - lead.length;
+  return lead + (plain.length > room ? `${plain.slice(0, room).replace(/\s+\S*$/, '')}…` : plain);
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const job = await getJob(slug);
@@ -27,7 +36,7 @@ export async function generateMetadata({ params }) {
     .replace(/\s+/g, ' ').trim();
   return {
     title: `${job.jobTitle} Job in ${job.jobLocation || 'Dubai'}`,
-    description: plain ? `${plain.slice(0, 155).replace(/\s+\S*$/, '')}…` : undefined,
+    description: jobMeta(job, plain),
     alternates: { canonical: `/career/${job.slug}` },
     openGraph: pageOpenGraph({ url: `/career/${job.slug}` }),
   };
@@ -68,6 +77,7 @@ export default async function JobPage({ params }) {
 
   return (
     <main className="pb-16">
+      <JsonLd data={buildJsonLd([breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/career' }, { name: job.jobTitle, path: '/career/' + job.slug }])])} />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-secondary/25">
         <div className="absolute inset-0 bg-grid-fade pointer-events-none" />
