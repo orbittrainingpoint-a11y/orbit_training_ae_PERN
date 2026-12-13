@@ -5,8 +5,13 @@ const { revalidatePath } = require('../lib/revalidate');
 
 const router = express.Router();
 
-router.get('/', async (_req, res) => {
+// ?active=1 (the public site): only trainers who teach at least one live course, so a
+// trainer with no current courses drops off /trainers and the sitemap without being deleted.
+const ACTIVE = { courseTrainers: { some: { course: { isPublished: true } } } };
+
+router.get('/', async (req, res) => {
   const trainers = await prisma.trainer.findMany({
+    where: req.query.active ? ACTIVE : undefined,
     include: { photo: true },
     orderBy: { name: 'asc' },
   });
@@ -18,11 +23,13 @@ router.get('/slug/:slug', async (req, res) => {
     where: { slug: req.params.slug },
     include: { photo: true, courseTrainers: { include: { course: true } } },
   });
-  if (!trainer) return res.status(404).json({ error: 'Trainer not found' });
+  const courses = (trainer?.courseTrainers || []).map((ct) => ct.course).filter((c) => c.isPublished);
+  // No live courses = not a current trainer: the public profile 404s (the record stays for the admin).
+  if (!trainer || !courses.length) return res.status(404).json({ error: 'Trainer not found' });
   res.json({
     ...trainer,
     // Public endpoint: never leak an unpublished/duplicate course onto a trainer's bio page.
-    courses: (trainer.courseTrainers || []).map((ct) => ct.course).filter((c) => c.isPublished),
+    courses,
     courseTrainers: undefined,
   });
 });

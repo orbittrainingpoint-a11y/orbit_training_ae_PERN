@@ -33,7 +33,7 @@ export const getJobs = () => apiFetch('/api/jobs', { tags: ['jobs'] });
 export const getCategories = () => apiFetch('/api/categories', { tags: ['categories'] });
 export const getPage = (slug) => apiFetch(`/api/pages/slug/${slug}`, { tags: ['pages', `page:${slug}`] });
 export const getMegaMenu = () => apiFetch('/api/menu/mega-menu', { tags: ['mega-menu'] });
-export const getTrainers = () => apiFetch('/api/trainers', { tags: ['trainers'] });
+export const getTrainers = () => apiFetch('/api/trainers?active=1', { tags: ['trainers'] });
 export const getTrainer = (slug) => apiFetch(`/api/trainers/slug/${slug}`, { tags: ['trainers', `trainer:${slug}`] });
 
 // Called from client components, so it needs an env var Next.js actually inlines into the
