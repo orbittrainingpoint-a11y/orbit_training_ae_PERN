@@ -13,6 +13,7 @@
  *    rest of the sentence (what the course covers) is kept.
  * Safe to re-run: a second run finds nothing to change.
  */
+require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
 const { prisma } = require('@orbit/db');
