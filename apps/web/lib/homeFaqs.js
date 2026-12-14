@@ -27,15 +27,15 @@ export const HOME_FAQS = [
   },
   {
     question: 'What makes Orbit Training Center the best training institute in Dubai?',
-    answer: 'Orbit Training Center combines hands-on, instructor-led training across 130+ courses in Engineering, IT, BIM, Design and professional development, KHDA-aligned certification, trainers with real industry experience, and both classroom and live online batches — the mix that most working professionals and students look for when choosing a training institute in Dubai.',
+    answer: 'Orbit Training Center combines hands-on, instructor-led training across 130+ courses in Engineering, IT, BIM, Design and professional development, KHDA-approved certification, trainers with real industry experience, and both classroom and live online batches — the mix that most working professionals and students look for when choosing a training institute in Dubai.',
   },
   {
     question: 'How is Orbit Training Center different from other training institutes in Dubai?',
     answer: 'Unlike institutes that focus on a single subject area, Orbit Training Center teaches across Computer & IT, Engineering, BIM & Architecture, Design & Modelling and professional development from one campus, with trainers who bring direct industry and corporate-training experience rather than only academic backgrounds, and every course available in both classroom and live online formats.',
   },
   {
-    question: 'Is Orbit Training Center accredited or KHDA-aligned?',
-    answer: "Yes — Orbit Training Center's certification is KHDA-aligned. Specialist programs are additionally built around the relevant industry standard where one applies; for example, its Revit and BIM courses follow ISO 19650 workflows and Dubai Municipality/Abu Dhabi Municipality drawing requirements, so certificates reflect standards that are actually used on real projects in the UAE, not just generic course completion.",
+    question: 'Is Orbit Training Center accredited or KHDA-approved?',
+    answer: "Yes — Orbit Training Center's certification is KHDA-approved. Specialist programs are additionally built around the relevant industry standard where one applies; for example, its Revit and BIM courses follow ISO 19650 workflows and Dubai Municipality/Abu Dhabi Municipality drawing requirements, so certificates reflect standards that are actually used on real projects in the UAE, not just generic course completion.",
   },
   {
     question: 'How many courses does Orbit Training Center offer, and in which categories?',
@@ -67,6 +67,6 @@ export const HOME_FAQS = [
   },
   {
     question: 'Are online students taught the same way as classroom students?',
-    answer: 'Yes — online students follow the same course content and receive the same KHDA-aligned certificate on completion as classroom students; only the delivery format differs. Classes are run live by the same trainers, not delivered as pre-recorded video, so online students get the same opportunity to ask questions and get direct feedback during the session.',
+    answer: 'Yes — online students follow the same course content and receive the same KHDA-approved certificate on completion as classroom students; only the delivery format differs. Classes are run live by the same trainers, not delivered as pre-recorded video, so online students get the same opportunity to ask questions and get direct feedback during the session.',
   },
 ].map((faq, i) => ({ id: `home-faq-${i}`, ...faq }));

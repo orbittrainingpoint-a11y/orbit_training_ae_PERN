@@ -44,7 +44,7 @@ export async function GET() {
 
   const body = `# Orbit Training Center
 
-> Orbit Training Center is a KHDA-approved vocational training provider in Dubai, UAE, delivering hands-on, project-based courses in engineering software, computer & IT, BIM, and professional development. Courses include free demo sessions, instructor-led in-person or online delivery, and KHDA-aligned certification.
+> Orbit Training Center is a KHDA-approved vocational training provider in Dubai, UAE, delivering hands-on, project-based courses in engineering software, computer & IT, BIM, and professional development. Courses include free demo sessions, instructor-led in-person or online delivery, and KHDA-approved certification.
 
 Contact: WhatsApp ${biz.phoneDisplay} (https://wa.me/${biz.whatsapp}) · Email ${biz.email}
 Address: ${fullAddress(biz)}

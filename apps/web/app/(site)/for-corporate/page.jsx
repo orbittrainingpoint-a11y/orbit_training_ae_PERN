@@ -24,7 +24,7 @@ export async function generateMetadata() {
   const page = await getPage('for-corporate').catch(() => null);
   return {
     title: page?.metaTitle || 'Corporate Training Programs in Dubai',
-    description: page?.metaDescription || "Orbit Training Center delivers customized, project-based technical training for companies across Dubai's engineering, construction, IT, and design sectors — on-site at your office, at our Dubai campus, or fully online. KHDA-aligned certification, trusted by Wattz, Emkaan, GBI, Crescent Engineering, HunterDouglas, and Svitzer.",
+    description: page?.metaDescription || "Orbit Training Center delivers customized, project-based technical training for companies across Dubai's engineering, construction, IT, and design sectors — on-site at your office, at our Dubai campus, or fully online. KHDA-approved certification, trusted by Wattz, Emkaan, GBI, Crescent Engineering, HunterDouglas, and Svitzer.",
     keywords: 'corporate training Dubai, employee training programs Dubai, company training UAE, workforce upskilling Dubai, corporate training courses Dubai, staff training Dubai, technical training for companies Dubai, in-house training Dubai, group training Dubai, corporate AutoCAD training, corporate Revit training',
     alternates: { canonical: '/for-corporate' },
     openGraph: pageOpenGraph({ url: '/for-corporate' }),
@@ -41,8 +41,8 @@ const DIFFERENTIATORS = [
     body: 'We train at your office, at our campus near Insurance Market Metro Station, or through scheduled online sessions for distributed teams.',
   },
   {
-    title: 'KHDA-aligned certification',
-    body: 'Every completed program is backed by a KHDA-aligned certificate — the accreditation standard recognized by employers across the UAE.',
+    title: 'KHDA-approved certification',
+    body: 'Every completed program is backed by a KHDA-approved certificate — the accreditation standard recognized by employers across the UAE.',
   },
   {
     title: 'Flexible scheduling & group rates',
@@ -142,7 +142,7 @@ const FORMATS = [
 
 const INCLUDED = [
   'A dedicated account manager for your company',
-  'KHDA-aligned certification for every participant',
+  'KHDA-approved certification for every participant',
   'Post-training support and follow-up guidance',
   'Customized project files matched to your workflows',
   'Flexible rescheduling around project deadlines',
@@ -153,7 +153,7 @@ const PROCESS_STEPS = [
   { title: 'Needs assessment', body: "A short call to understand your team's skill level, the software/workflows they use, and the outcome you need." },
   { title: 'Custom curriculum', body: 'We map your requirements onto existing course modules and adjust depth, pace, and project examples for real work.' },
   { title: 'Delivery, your way', body: 'On-site, at our Dubai centre, or online — in small groups or one-to-one, on a schedule that fits your timelines.' },
-  { title: 'Certification & follow-up', body: 'Every participant receives a KHDA-aligned certificate, plus post-training support applying it on live projects.' },
+  { title: 'Certification & follow-up', body: 'Every participant receives a KHDA-approved certificate, plus post-training support applying it on live projects.' },
 ];
 
 const CORPORATE_FAQS = [
@@ -170,7 +170,7 @@ const CORPORATE_FAQS = [
   {
     id: 'corp-3',
     question: 'Do you provide a certificate our HR department can verify?',
-    answer: 'Every corporate program concludes with a KHDA-aligned certificate for each participant, listing the course content covered and hours completed — the same documentation format used across our individual course enrollments, recognized by UAE employers.',
+    answer: 'Every corporate program concludes with a KHDA-approved certificate for each participant, listing the course content covered and hours completed — the same documentation format used across our individual course enrollments, recognized by UAE employers.',
   },
   {
     id: 'corp-4',

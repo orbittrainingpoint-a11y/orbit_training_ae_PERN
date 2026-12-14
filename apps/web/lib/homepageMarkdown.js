@@ -11,7 +11,7 @@ export function buildHomepageMarkdown({ courses, siteUrl }) {
   const lines = [];
   lines.push('# Orbit Training Center');
   lines.push('');
-  lines.push('> A KHDA-approved vocational training provider in Dubai, UAE, delivering hands-on, project-based courses in engineering software, computer & IT, BIM, and professional development — with free demo sessions and KHDA-aligned certification.');
+  lines.push('> A KHDA-approved vocational training provider in Dubai, UAE, delivering hands-on, project-based courses in engineering software, computer & IT, BIM, and professional development — with free demo sessions and KHDA-approved certification.');
   lines.push('');
   lines.push('## Facts');
   lines.push(`- **Courses offered:** ${courses.length}+ across Engineering, Computer & IT, BIM, and Professional Development`);
