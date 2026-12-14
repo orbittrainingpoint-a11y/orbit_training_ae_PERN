@@ -12,7 +12,7 @@ import LeadCaptureModal from '../../../../components/LeadCaptureModal';
 import ReadMoreSection from '../../../../components/ReadMoreSection';
 import { getBusinessInfo, whatsappHref } from '../../../../lib/business';
 import { CATEGORY_AR, trainerAr } from '../../../../lib/arabic';
-import { toParagraphs, toPlainText } from '../../../../lib/safeHtml';
+import { decodeEntities, toParagraphs, toPlainText } from '../../../../lib/safeHtml';
 
 /**
  * Arabic mirror of a course page (Phase 2, migrated from the WordPress "-ar-src" posts).
@@ -244,7 +244,7 @@ export default async function ArabicCoursePage({ params }) {
               // eslint-disable-next-line react/no-array-index-key
               <li key={i} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
                 <CheckIcon />
-                <span>{item.text}</span>
+                <span>{decodeEntities(item.text)}</span>
               </li>
             ))}
           </ul>

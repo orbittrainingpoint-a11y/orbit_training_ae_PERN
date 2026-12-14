@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { hasHtml, safeInlineHtml } from '../lib/safeHtml';
+import { decodeEntities, hasHtml, safeInlineHtml } from '../lib/safeHtml';
 
 function PlusMinusIcon({ open }) {
   return (
@@ -31,7 +31,7 @@ export default function FaqAccordion({ faqs }) {
               onClick={() => setOpenIndex(isOpen ? -1 : i)}
               aria-expanded={isOpen}
             >
-              <span>{faq.question}</span>
+              <span>{decodeEntities(faq.question)}</span>
               <PlusMinusIcon open={isOpen} />
             </button>
             {/* Rendered into the DOM regardless of open state so it stays fully crawlable. */}
@@ -43,7 +43,7 @@ export default function FaqAccordion({ faqs }) {
                 dangerouslySetInnerHTML={{ __html: safeInlineHtml(faq.answer) }}
               />
             ) : (
-              <div className={isOpen ? 'pb-5 text-neutral text-sm leading-relaxed whitespace-pre-line' : 'hidden'}>{faq.answer}</div>
+              <div className={isOpen ? 'pb-5 text-neutral text-sm leading-relaxed whitespace-pre-line' : 'hidden'}>{decodeEntities(faq.answer)}</div>
             )}
           </div>
         );

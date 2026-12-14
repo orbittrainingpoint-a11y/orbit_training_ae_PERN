@@ -2,9 +2,9 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getBlogPosts, getCourse, getCourses } from '../../../../lib/api';
 import { guidesForCourse, postPath } from '../../../../lib/relatedPosts';
-import { decodeEntities } from '../../../../lib/safeHtml';
+
 import { courseDisplayName, courseWithWord } from '../../../../lib/courseDisplay';
-import { toParagraphs, toPlainText } from '../../../../lib/safeHtml';
+import { decodeEntities, toParagraphs, toPlainText } from '../../../../lib/safeHtml';
 import {
   buildJsonLd, breadcrumbSchema, courseSchema, faqSchema, pageOpenGraph,
 } from '../../../../lib/seo';
@@ -249,7 +249,7 @@ export default async function CoursePage({ params }) {
               {course.curriculumItems.map((item) => (
                 <li key={item.id} className="surface-card flex gap-3 text-sm text-neutral px-4 py-3.5">
                   <CheckIcon />
-                  <span>{item.text}</span>
+                  <span>{decodeEntities(item.text)}</span>
                 </li>
               ))}
             </ul>
