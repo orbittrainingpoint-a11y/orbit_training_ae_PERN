@@ -2,7 +2,7 @@
  * Data fixes from the Day 1 blog audit (15 Dec 2026):
  *  - post titles stored with an encoded apostrophe ("Dubai&#x27;s") get the plain character,
  *  - the older "Overhyped BIM Shift" post points readers to the new AI/BIM-modelers article,
- *  - the 377 KB Windows Server featured image is re-encoded (new file name, so caches refresh).
+ *  - the 377 KB Windows Server featured image is re-encoded at 1400 px (new file name, so caches refresh).
  *
  *   node scripts/fix-day1-blog-audit.js            # dry run
  *   node scripts/fix-day1-blog-audit.js --apply
@@ -51,12 +51,13 @@ const decodeTitle = (s) => s.replace(/&#x27;|&#39;|&#82(?:1[1267]|2[01]);|&quot;
   if (media) {
     const oldFile = path.join(UPLOAD_DIR, path.basename(media.url));
     const newName = 'blog-windows-server-2016-end-of-support-uae-v2.webp';
-    const buf = await sharp(oldFile).webp({ quality: 70, effort: 6 }).toBuffer();
+    // 1400 px still covers the 900 px article column at 1.5x; a busy photo needs the smaller size.
+    const { data: buf, info } = await sharp(oldFile).resize({ width: 1400 }).webp({ quality: 65, effort: 6 }).toBuffer({ resolveWithObject: true });
     log('image', `${fs.statSync(oldFile).size} -> ${buf.length} bytes`, newName);
     touched.add('/blog/windows-server-2016-end-of-support-uae');
     if (APPLY) {
       fs.writeFileSync(path.join(UPLOAD_DIR, newName), buf);
-      await prisma.media.update({ where: { id: media.id }, data: { url: media.url.replace(path.basename(media.url), newName) } });
+      await prisma.media.update({ where: { id: media.id }, data: { url: media.url.replace(path.basename(media.url), newName), width: info.width, height: info.height } });
     }
   }
 
