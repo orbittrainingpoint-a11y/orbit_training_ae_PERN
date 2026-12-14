@@ -52,6 +52,10 @@ export function guidesForCourse(course, all, limit = 4) {
   // The full topic ("revit mep"); for a long name also its distinctive first word ("figma").
   const first = topic.split(' ')[0];
   const terms = [topic, ...(first !== topic && first.length >= 4 && !BROAD.has(first) ? [first] : [])];
+  // A brand-led name is also matched without the brand ("autocad civil 3d" -> "civil 3d"), when
+  // what is left is still a specific phrase of two or more words.
+  const rest = topic.split(' ').slice(1);
+  if (BROAD.has(first) && rest.length >= 2) terms.push(rest.join(' '));
   const re = new RegExp(`(^|[^a-z0-9])(${terms.map(esc).join('|')})($|[^a-z0-9])`, 'i');
   return (all || [])
     .filter((p) => LINKABLE(p) && re.test(p.title.replace(/&amp;/g, '&').replace(/&/g, 'and')))
