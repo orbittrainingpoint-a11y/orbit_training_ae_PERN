@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
-import { getBlogPost, getBlogPosts, getCourses } from './api';
+import { getBlogPost, getBlogPosts, getCourses, getTrainers } from './api';
 import { courseWithWord, categoryHref } from './courseDisplay';
 import { buildJsonLd, breadcrumbSchema, articleSchema, faqSchema, pageOpenGraph } from './seo';
 import JsonLd from '../components/JsonLd';
@@ -298,6 +298,9 @@ export function makeBlogPostPage(section = null) {
     const allPosts = await getBlogPosts('all').catch(() => []);
     const readNext = relatedPosts(post, allPosts || []);
     const sectionLabel = section ? SECTION_LABELS[section] : null;
+    // A byline that names one of our trainers links to their profile (and says so in the schema).
+    const trainers = post.author ? await getTrainers().catch(() => []) : [];
+    const authorProfile = (trainers || []).find((t) => t.name === post.author) || null;
 
     const jsonLd = buildJsonLd([
       breadcrumbSchema([
@@ -306,7 +309,7 @@ export function makeBlogPostPage(section = null) {
         ...(sectionLabel ? [{ name: sectionLabel, path: `/${section}` }] : []),
         { name: post.title, path },
       ]),
-      articleSchema(post, path),
+      articleSchema(post, path, authorProfile),
       faqSchema(quickAnswers),
     ]);
 
@@ -345,7 +348,12 @@ export function makeBlogPostPage(section = null) {
             </span>
             <h1 className="mt-5 text-3xl lg:text-4xl font-semibold leading-tight max-w-3xl">{decodeEntities(post.title)}</h1>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral font-mono mt-5">
-              <span>By <span className="text-foreground">{author}</span></span>
+              <span>
+                By{' '}
+                {authorProfile
+                  ? <Link href={`/trainers/${authorProfile.slug}`} className="text-foreground hover:text-accent transition-colors">{author}</Link>
+                  : <span className="text-foreground">{author}</span>}
+              </span>
               {date && <span className="text-secondary">•</span>}
               {date && <span>{date}</span>}
               {(post.author || date) && <span className="text-secondary">•</span>}

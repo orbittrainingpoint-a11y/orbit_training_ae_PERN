@@ -197,7 +197,12 @@ interface BlogPostLike {
 // BlogPosting rich-result markup — the old site had no Article schema on blog posts at
 // all, which is both a missed Google rich-result eligibility signal and a weaker
 // AI-citation/E-E-A-T signal (no machine-readable author/date) than the course pages get.
-export function articleSchema(post: BlogPostLike, path: string = `/blog/${post.slug}`): BlogPosting {
+// `authorProfile`: the author's trainer page, when the byline names one of our trainers.
+export function articleSchema(
+  post: BlogPostLike,
+  path: string = `/blog/${post.slug}`,
+  authorProfile?: { slug: string; title?: string | null } | null,
+): BlogPosting {
   const image = post.featuredImage?.url || post.ogImage?.url;
   return {
     '@type': 'BlogPosting',
@@ -208,7 +213,12 @@ export function articleSchema(post: BlogPostLike, path: string = `/blog/${post.s
     ...(image ? { image: image.startsWith('http') ? image : `${SITE_URL}${image}` } : {}),
     ...(post.publishedAt ? { datePublished: new Date(post.publishedAt).toISOString() } : {}),
     dateModified: new Date(post.updatedAt || post.publishedAt || Date.now()).toISOString(),
-    author: { '@type': 'Person', name: post.author || ORG_NAME },
+    author: {
+      '@type': 'Person',
+      name: post.author || ORG_NAME,
+      ...(authorProfile ? { url: `${SITE_URL}/trainers/${authorProfile.slug}` } : {}),
+      ...(authorProfile?.title ? { jobTitle: authorProfile.title } : {}),
+    },
     publisher: {
       '@type': 'Organization',
       name: ORG_NAME,
