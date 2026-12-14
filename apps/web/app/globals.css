@@ -287,3 +287,11 @@ body {
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* FAQ answers stored as HTML (see lib/safeHtml.js) */
+.faq-rich p + p, .faq-rich p + ul, .faq-rich ul + p { margin-top: 0.6rem; }
+.faq-rich ul, .faq-rich ol { padding-inline-start: 1.25rem; list-style: disc; margin-top: 0.4rem; }
+.faq-rich ol { list-style: decimal; }
+.faq-rich li + li { margin-top: 0.25rem; }
+.faq-rich a { color: rgb(84 202 132); text-decoration: underline; }
+.faq-rich strong { color: #fff; font-weight: 600; }

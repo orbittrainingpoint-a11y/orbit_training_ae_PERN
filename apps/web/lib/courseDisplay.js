@@ -5,7 +5,7 @@
 // doesn't already read like a complete course title.
 export function courseDisplayName(name) {
   const trimmed = (name || '').trim();
-  if (/\b(course|training|program)\b/i.test(trimmed)) return trimmed;
+  if (/\b(courses?|training|program)\b/i.test(trimmed)) return /dubai/i.test(trimmed) ? trimmed : `${trimmed} in Dubai`;
   return `${trimmed} Course in Dubai`;
 }
 
@@ -28,6 +28,6 @@ export function categoryHref(slug) {
 // or "X Course Detailed Description" where only the word "Course" is needed.
 export function courseWithWord(name) {
   const trimmed = (name || '').trim();
-  if (/\b(course|training|program)\b/i.test(trimmed)) return trimmed;
+  if (/\b(courses?|training|program)\b/i.test(trimmed)) return trimmed;
   return `${trimmed} Course`;
 }

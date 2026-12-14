@@ -1,3 +1,4 @@
+import { toPlainText } from './safeHtml';
 import type {
   BlogPosting,
   BreadcrumbList,
@@ -13,7 +14,7 @@ import type {
 } from 'schema-dts';
 import { DEFAULT_BUSINESS, socialLinks, type BusinessInfo } from './business';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3010';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3010';
 const ORG_NAME = 'Orbit Training Center';
 
 interface OgImage {
@@ -127,7 +128,7 @@ export function educationalOrganizationSchema(catalog?: OfferCatalog, biz: Busin
     ...(catalog ? { hasOfferCatalog: catalog } : {}),
     '@id': `${SITE_URL}/#organization`,
     name: ORG_NAME,
-    description: 'Leading professional training institute in Dubai offering Engineering, IT, BIM, Digital Marketing, Project Management, and over 60+ certification courses.',
+    description: 'Leading professional training institute in Dubai offering Engineering, IT, BIM, Digital Marketing, Project Management, and 130+ certification courses.',
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
     image: `${SITE_URL}/logo.png`,
@@ -201,7 +202,7 @@ export function articleSchema(post: BlogPostLike, path: string = `/blog/${post.s
   return {
     '@type': 'BlogPosting',
     headline: post.title,
-    description: post.metaDescription || post.excerpt || undefined,
+    description: toPlainText(post.metaDescription || post.excerpt) || undefined,
     url: `${SITE_URL}${path}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` },
     ...(image ? { image: image.startsWith('http') ? image : `${SITE_URL}${image}` } : {}),
@@ -224,7 +225,7 @@ export function courseSchema(
   return {
     '@type': 'Course',
     name: course.name,
-    description: course.webDescription || course.heroDescription || undefined,
+    description: toPlainText(course.webDescription || course.heroDescription) || undefined,
     provider: { '@type': 'Organization', name: ORG_NAME, sameAs: SITE_URL },
     url: `${SITE_URL}${path}`,
     ...(inLanguage !== 'en' ? { inLanguage } : {}),
@@ -329,7 +330,7 @@ export function faqSchema(faqs: FaqLike[] | null | undefined): FAQPage | null {
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      acceptedAnswer: { '@type': 'Answer', text: toPlainText(f.answer) },
     })),
   };
 }

@@ -15,7 +15,7 @@ import CtaBanner from '../../components/CtaBanner';
 import LeadCaptureModal from '../../components/LeadCaptureModal';
 import JsonLd from '../../components/JsonLd';
 import {
-  buildJsonLd, localBusinessSchema, educationalOrganizationSchema, websiteSchema, courseOfferCatalog, faqSchema,
+  buildJsonLd, localBusinessSchema, courseOfferCatalog, faqSchema, SITE_URL,
 } from '../../lib/seo';
 import { HOME_FAQS } from '../../lib/homeFaqs';
 import { renderAccent } from '../../lib/accentText';
@@ -39,10 +39,10 @@ const DEFAULT_SECTIONS = {
   hero: {
     eyebrow: 'Join Our Free Workshop Programs',
     title: 'Best Professional {{Training Institute}} Where {{Professionals}} can Upgrade their {{Skills}}',
-    subtitle: 'Orbit Training in Dubai provides a variety of over 60+ professional certification courses across diverse fields.',
+    subtitle: 'Orbit Training in Dubai provides 130+ professional certification courses across diverse fields.',
   },
   stats: [
-    { value: '60+', label: 'Certified courses' },
+    { value: '130+', label: 'Certified courses' },
     { value: '5,000+', label: 'Professionals trained' },
     { value: 'KHDA', label: 'Certified center' },
   ],
@@ -93,13 +93,11 @@ export default async function HomePage() {
   const featured = FEATURED_SLUGS.map((slug) => bySlug[slug]).filter(Boolean);
   const s = mergeSections(DEFAULT_SECTIONS, page?.sections);
 
-  // Self-contained graph (not relying only on the root layout's own separate
-  // script tag) so a scanner that only reads one <script type="application/ld+json">
-  // block still sees the full set of types this page describes: Organization,
-  // WebSite, LocalBusiness, its course catalog (OfferCatalog/Offer/Course), and FAQs.
+  // The root layout already outputs the full EducationalOrganization and WebSite nodes on
+  // every page. Here the organisation appears only as an @id reference that adds the course
+  // catalogue, so the homepage no longer repeats both nodes in full.
   const jsonLd = buildJsonLd([
-    educationalOrganizationSchema(courseOfferCatalog(courses), biz),
-    websiteSchema(),
+    { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, hasOfferCatalog: courseOfferCatalog(courses) },
     localBusinessSchema(biz),
     faqSchema(HOME_FAQS),
   ]);

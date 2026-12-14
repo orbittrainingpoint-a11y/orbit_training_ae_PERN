@@ -16,7 +16,7 @@ const DEFAULT_SECTIONS = {
     subtitle: 'Bridging the gap between academic education and industry-ready skills across Dubai and the UAE.',
   },
   intro: [
-    'Founded in 2023, Orbit Training bridges the gap between academic education and industry skills in Dubai and the UAE. With over 15 years of experience, our founder recognized the need for hands-on vocational training. We offer 50+ certificate programs and have successfully trained over 400 students from diverse backgrounds.',
+    'Founded in 2023, Orbit Training bridges the gap between academic education and industry skills in Dubai and the UAE. With over 15 years of experience, our founder recognized the need for hands-on vocational training. We offer 130+ certificate courses and have trained 5,000+ professionals from diverse backgrounds.',
     'Our expert instructors bring current industry experience, ensuring our programs align with the latest market trends. Our focus on practical, real-world learning has earned us recognition from WSU California. With an outstanding 4.9/5 student satisfaction score, we aim to empower 10,000 learners annually, equipping them with the skills needed for rewarding careers in their chosen fields. Our commitment to continuous improvement and innovation ensures that we remain at the forefront of vocational education in the region.',
   ],
   mission: {

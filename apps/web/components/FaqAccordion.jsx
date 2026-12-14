@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { hasHtml, safeInlineHtml } from '../lib/safeHtml';
 
 function PlusMinusIcon({ open }) {
   return (
@@ -34,7 +35,16 @@ export default function FaqAccordion({ faqs }) {
               <PlusMinusIcon open={isOpen} />
             </button>
             {/* Rendered into the DOM regardless of open state so it stays fully crawlable. */}
-            <div className={isOpen ? 'pb-5 text-neutral text-sm leading-relaxed' : 'hidden'}>{faq.answer}</div>
+            {hasHtml(faq.answer) ? (
+              <div
+                className={isOpen ? 'faq-rich pb-5 text-neutral text-sm leading-relaxed' : 'hidden'}
+                // Answers stored as HTML: allowlist-sanitised (p, lists, emphasis, links only).
+                // eslint-disable-next-line react/no-danger
+                dangerouslySetInnerHTML={{ __html: safeInlineHtml(faq.answer) }}
+              />
+            ) : (
+              <div className={isOpen ? 'pb-5 text-neutral text-sm leading-relaxed whitespace-pre-line' : 'hidden'}>{faq.answer}</div>
+            )}
           </div>
         );
       })}

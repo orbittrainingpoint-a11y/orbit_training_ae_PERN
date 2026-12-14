@@ -4,7 +4,8 @@ export const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/search/?api=1&que
 
 // Shortest and longest course, from the live course list ("30 Hours Training" → 30).
 export function hoursRange(courses) {
-  const hs = (courses || []).map((c) => Number.parseInt((c.hours || '').match(/\d+/)?.[0] || '', 10)).filter((n) => n > 0);
+  // Only values that are hours ("7 Specialisations" is not), and the top of a range ("120–200 Hours" → 200).
+  const hs = (courses || []).filter((c) => /hour/i.test(c.hours || '')).flatMap((c) => (c.hours.match(/\d+/g) || []).map(Number)).filter((n) => n > 0);
   return hs.length ? [Math.min(...hs), Math.max(...hs)] : null;
 }
 

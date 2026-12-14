@@ -21,7 +21,14 @@ export function formatJobDescription(raw) {
   const heading = headingMatch ? headingMatch[1] : '';
   const body = headingMatch ? raw.slice(headingMatch[0].length) : raw;
 
-  const lines = body.split(/\r?\n/).map((l) => l.trim());
+  // Some postings mix real tags into the plain lines ("<h3>Key Responsibilities:</h3>",
+  // "<li>…</li>"). Unwrap those so every line is plain text before it is escaped below;
+  // otherwise the tags were escaped and shown on the page as literal text.
+  const lines = body.split(/\r?\n/).map((l) => l
+    .replace(/^<h[1-6][^>]*>(.*?)<\/h[1-6]>$/i, (_, t) => (/:$/.test(t.trim()) ? t.trim() : `${t.trim()}:`))
+    .replace(/<\/?(li|ul|ol|p|strong|b|em|span)[^>]*>/gi, '')
+    .replace(/&amp;/g, '&')
+    .trim());
 
   let html = heading;
   let paragraphBuffer = [];

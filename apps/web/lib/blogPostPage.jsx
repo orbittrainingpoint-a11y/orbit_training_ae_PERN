@@ -8,6 +8,9 @@ import JsonLd from '../components/JsonLd';
 import OrbitFacts from '../components/OrbitFacts';
 import TrackedLink from '../components/TrackedLink';
 import { getBusinessInfo, whatsappHref } from './business';
+import { relatedPosts } from './relatedPosts';
+import { isOffTopicSection, NOINDEX } from './offTopic';
+import { decodeEntities } from './safeHtml';
 
 /**
  * One blog-post template for the main blog (/blog/<slug>) and the old WordPress news
@@ -41,10 +44,12 @@ function metaDescription(post) {
 }
 
 // Very short stored titles get the brand appended so the SERP title is descriptive.
+// Every title carries the brand when it still fits a ~65-character SERP title.
 function metaTitle(post) {
-  const t = post.metaTitle || post.title;
-  if (t.length < 40 && !/orbit/i.test(t)) return `${t} | Orbit Training Center`;
-  if (!post.metaTitle) return `${post.title} | Orbit Training Center`;
+  const t = decodeEntities(post.metaTitle || post.title).trim();
+  if (/orbit/i.test(t)) return t;
+  if (t.length + 23 <= 65) return `${t} | Orbit Training Center`;
+  if (t.length + 17 <= 65) return `${t} | Orbit Training`;
   return t;
 }
 
@@ -222,6 +227,7 @@ export function makeBlogPostPage(section = null) {
       description: metaDescription(post),
       keywords: post.metaKeywords || undefined,
       alternates: { canonical: path },
+      ...(isOffTopicSection(post.section) ? { robots: NOINDEX } : {}),
       openGraph: pageOpenGraph({
         url: path,
         images: post.ogImage
@@ -289,6 +295,8 @@ export function makeBlogPostPage(section = null) {
     const path = postPath(post);
     const sectionPosts = await getBlogPosts(section || undefined).catch(() => []);
     const recentPosts = (sectionPosts || []).filter((p) => p.slug !== post.slug).slice(0, 5);
+    const allPosts = await getBlogPosts('all').catch(() => []);
+    const readNext = relatedPosts(post, allPosts || []);
     const sectionLabel = section ? SECTION_LABELS[section] : null;
 
     const jsonLd = buildJsonLd([
@@ -335,7 +343,7 @@ export function makeBlogPostPage(section = null) {
               <span className="w-1.5 h-1.5 rounded-full bg-accent" />
               {sectionLabel ? `Orbit Training — ${sectionLabel}` : 'Orbit Training Blog'}
             </span>
-            <h1 className="mt-5 text-3xl lg:text-4xl font-semibold leading-tight max-w-3xl">{post.title}</h1>
+            <h1 className="mt-5 text-3xl lg:text-4xl font-semibold leading-tight max-w-3xl">{decodeEntities(post.title)}</h1>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral font-mono mt-5">
               <span>By <span className="text-foreground">{author}</span></span>
               {date && <span className="text-secondary">•</span>}
@@ -378,6 +386,21 @@ export function makeBlogPostPage(section = null) {
             )}
 
             <div className="prose prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+
+            {readNext.length > 0 && (
+              <section className="mt-14">
+                <h2 className="text-2xl font-semibold">Related Articles</h2>
+                <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {readNext.map((p) => (
+                    <li key={p.id}>
+                      <Link href={postPath(p)} className="surface-card block p-4 text-sm hover:text-accent transition-colors leading-snug">
+                        {decodeEntities(p.title)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {related.length > 0 && (
               <section className="mt-14">
@@ -465,7 +488,7 @@ export function makeBlogPostPage(section = null) {
                   {recentPosts.map((p) => (
                     <li key={p.id}>
                       <Link href={postPath(p)} className="text-sm text-neutral hover:text-accent transition-colors leading-snug">
-                        {p.title}
+                        {decodeEntities(p.title)}
                       </Link>
                     </li>
                   ))}

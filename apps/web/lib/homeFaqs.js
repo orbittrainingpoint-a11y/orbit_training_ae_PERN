@@ -3,7 +3,7 @@
 export const HOME_FAQS = [
   {
     question: 'What courses are offered at Orbit Training Center?',
-    answer: 'Orbit Training Center offers a wide range of courses across many industries including engineering, IT, graphic designing, languages and soft skills. Some of the popular courses include Revit, AutoCAD, Solidworks, VRay, programming languages like Python, PHP, web development, digital marketing, Adobe software, project management and industry-oriented short term programs. Each course is delivered by trainers with hands-on industry experience, and new programs are added regularly to keep pace with current industry demand in Dubai and the wider UAE market.',
+    answer: 'Orbit Training Center offers a wide range of courses across many industries including engineering, BIM, IT, graphic design, digital marketing, accounting and business. Some of the popular courses include Revit, AutoCAD, Solidworks, VRay, programming languages like Python, PHP, web development, digital marketing, Adobe software, project management and industry-oriented short term programs. Each course is delivered by trainers with hands-on industry experience, and new programs are added regularly to keep pace with current industry demand in Dubai and the wider UAE market.',
   },
   {
     question: 'What is the mode of training – online or classroom?',
@@ -27,7 +27,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'What makes Orbit Training Center the best training institute in Dubai?',
-    answer: 'Orbit Training Center combines hands-on, instructor-led training across more than 60 courses in Engineering, IT, BIM, Design and professional development, KHDA-aligned certification, trainers with real industry experience, and both classroom and live online batches — the mix that most working professionals and students look for when choosing a training institute in Dubai.',
+    answer: 'Orbit Training Center combines hands-on, instructor-led training across 130+ courses in Engineering, IT, BIM, Design and professional development, KHDA-aligned certification, trainers with real industry experience, and both classroom and live online batches — the mix that most working professionals and students look for when choosing a training institute in Dubai.',
   },
   {
     question: 'How is Orbit Training Center different from other training institutes in Dubai?',
@@ -39,7 +39,7 @@ export const HOME_FAQS = [
   },
   {
     question: 'How many courses does Orbit Training Center offer, and in which categories?',
-    answer: 'Orbit Training Center offers 60+ courses across Computer & IT, Engineering, BIM & Architecture, Design & Modelling and Professional Development — including Revit, AutoCAD and BIM programs, programming and IT certifications, digital marketing, and exam-preparation programs such as GED and IGCSE tuition. New courses are added as industry demand shifts, so students can check the current course list for the latest additions before enrolling.',
+    answer: 'Orbit Training Center offers 130+ courses across Computer & IT, Engineering, BIM & Architecture, Design & Modelling and Professional Development — including Revit, AutoCAD and BIM programs, programming and IT certifications, networking exam preparation (CCNA, CCNP), digital marketing and accounting software. New courses are added as industry demand shifts, so students can check the current course list for the latest additions before enrolling.',
   },
   {
     question: 'Who are the trainers at Orbit Training Center?',
@@ -64,10 +64,6 @@ export const HOME_FAQS = [
   {
     question: 'Who can join courses at Orbit Training Center – working professionals, students, or companies?',
     answer: 'All three. Orbit Training Center\'s courses are taken by working professionals upgrading their skills, students preparing for a career or further study, and companies enrolling staff through corporate and group training. Course pacing and batch timing are adjusted where needed so that each of these groups can complete the training around their existing commitments.',
-  },
-  {
-    question: 'Does Orbit Training Center provide exam-preparation programs like GED or IGCSE?',
-    answer: "Yes — alongside its professional and technical courses, Orbit Training Center runs dedicated exam-preparation programs, including GED Preparation and IGCSE Tuition Classes, each with a free-repeat class policy if a student doesn't pass a subject on their first attempt. These programs are taught in small batches or one-to-one, with pacing built around each student's starting level in every subject.",
   },
   {
     question: 'Are online students taught the same way as classroom students?',

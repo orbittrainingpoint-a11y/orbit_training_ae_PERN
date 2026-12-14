@@ -22,7 +22,9 @@ function metaFromBio(t) {
   if (!bio) return `Meet ${t.name}, trainer at Orbit Training Center, Dubai.`;
   if (bio.length <= 160) return bio;
   const cut = bio.slice(0, 157);
-  const sentence = cut.match(/^(.*[.!?])\s/);
+  // Last sentence end inside the cut, skipping initials such as the "K." in "K. Balamurugan".
+  const ends = [...cut.matchAll(/(?<!\b[A-Z])[.!?](?=\s)/g)];
+  const sentence = ends.length ? [null, cut.slice(0, ends[ends.length - 1].index + 1)] : null;
   return sentence && sentence[1].length >= 100 ? sentence[1] : `${cut.replace(/\s+\S*$/, '')}…`;
 }
 // One factual opening sentence from the trainer's own record: who they are and what they teach.
@@ -33,7 +35,8 @@ function trainerIntro(t, courses) {
   const teaches = courses.length
     ? ` and teaches ${courses.length} course${courses.length > 1 ? 's' : ''} there, including ${list}`
     : '';
-  return `${t.name} is a ${role} at Orbit Training Center in Dubai${teaches}.`;
+  const article = /^[aeiou]/i.test(role) ? 'an' : 'a';
+  return `${t.name} is ${article} ${role} at Orbit Training Center in Dubai${teaches}.`;
 }
 
 export async function generateMetadata({ params }) {

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { isOffTopicSection, NOINDEX } from '../lib/offTopic';
 import { getBlogPosts } from '../lib/api';
 import { buildJsonLd, breadcrumbSchema, pageOpenGraph } from '../lib/seo';
 import { SECTION_LABELS, postPath } from '../lib/blogPostPage';
@@ -47,6 +48,7 @@ export function sectionMetadata(section) {
     description: copy.description,
     alternates: { canonical: `/${section}` },
     openGraph: pageOpenGraph({ url: `/${section}` }),
+    ...(isOffTopicSection(section) ? { robots: NOINDEX } : {}),
   };
 }
 

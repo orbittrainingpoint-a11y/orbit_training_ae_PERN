@@ -22,7 +22,7 @@ export default function ClassSchedule({ title }) {
               <th className="py-4 px-5 text-left font-medium">Day</th>
               <th className="py-4 px-5 text-left font-medium">Timing</th>
               <th className="py-4 px-5 text-left font-medium">Classes Type</th>
-              <th className="py-4 px-5 text-left font-medium">Class Hour&apos;s</th>
+              <th className="py-4 px-5 text-left font-medium">Class Hours</th>
             </tr>
           </thead>
           <tbody>

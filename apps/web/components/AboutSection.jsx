@@ -2,8 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 const STATS = [
-  { value: '60+', label: 'Courses' },
-  { value: '15+', label: 'Expert Trainers' },
+  { value: '130+', label: 'Courses' },
+  { value: '5,000+', label: 'Professionals trained' },
   { value: 'KHDA', label: 'Certified' },
 ];
 

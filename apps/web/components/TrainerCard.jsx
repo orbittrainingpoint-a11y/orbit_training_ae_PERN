@@ -3,7 +3,9 @@ import Link from 'next/link';
 
 export default function TrainerCard({ trainer }) {
   const initial = trainer.name?.trim()?.[0]?.toUpperCase() || '?';
-  const chips = [trainer.credentials, trainer.certifications].filter(Boolean);
+  // Only the experience line: the trainer's own certificate (e.g. "KHDA Approved Certificate in
+  // AutoCAD") read as the course's certificate on course pages, so it stays on the profile page.
+  const chips = [trainer.credentials].filter(Boolean);
 
   return (
     <div className="surface-card p-6 lg:p-8 grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-8 items-start">

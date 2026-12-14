@@ -1,6 +1,10 @@
 import { notFound } from 'next/navigation';
-import { getCourse, getCourses } from '../../../../lib/api';
+import Link from 'next/link';
+import { getBlogPosts, getCourse, getCourses } from '../../../../lib/api';
+import { guidesForCourse, postPath } from '../../../../lib/relatedPosts';
+import { decodeEntities } from '../../../../lib/safeHtml';
 import { courseDisplayName, courseWithWord } from '../../../../lib/courseDisplay';
+import { toParagraphs, toPlainText } from '../../../../lib/safeHtml';
 import {
   buildJsonLd, breadcrumbSchema, courseSchema, faqSchema, pageOpenGraph,
 } from '../../../../lib/seo';
@@ -34,7 +38,7 @@ export async function generateMetadata({ params }) {
   const title = course.metaTitle || `${courseDisplayName(course.name)} | Orbit Training Center`;
   return {
     title: { absolute: title },
-    description: course.metaDescription || course.webDescription || undefined,
+    description: course.metaDescription || toPlainText(course.webDescription) || undefined,
     keywords: course.metaKeywords || undefined,
     alternates: {
       canonical: `/courses/${course.slug}`,
@@ -117,7 +121,9 @@ export default async function CoursePage({ params }) {
     faqSchema(course.faqs),
   ]);
 
-  const webParagraphs = (course.webDescription || '').split(/\n+/).filter(Boolean);
+  const guides = guidesForCourse(course, await getBlogPosts('all').catch(() => []));
+  const webParagraphs = toParagraphs(course.webDescription);
+  const hero = toPlainText(course.heroDescription);
 
   return (
     <main className="pb-16">
@@ -151,8 +157,8 @@ export default async function CoursePage({ params }) {
             )}
             <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] max-w-2xl mx-auto lg:mx-0">{courseDisplayName(course.name)}</h1>
             <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">{courseSummary(course)}</p>
-            {course.heroDescription && (
-              <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0">{course.heroDescription}</p>
+            {hero && (
+              <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0">{hero}</p>
             )}
             <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-8 mb-2 text-sm text-neutral">
               {course.hours && (
@@ -285,6 +291,23 @@ export default async function CoursePage({ params }) {
             <div className="max-w-3xl mx-auto">
               <FaqAccordion faqs={course.faqs} />
             </div>
+          </section>
+        )}
+
+        {guides.length > 0 && (
+          <section>
+            <h2 className="text-2xl lg:text-3xl font-semibold mb-6">
+              Guides About the <span className="text-accent">{courseWithWord(course.name)}</span>
+            </h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {guides.map((p) => (
+                <li key={p.id}>
+                  <Link href={postPath(p)} className="surface-card block p-4 text-sm hover:text-accent transition-colors leading-snug">
+                    {decodeEntities(p.title)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         )}
 

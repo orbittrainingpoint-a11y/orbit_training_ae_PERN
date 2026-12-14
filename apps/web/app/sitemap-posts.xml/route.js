@@ -1,5 +1,6 @@
 import { getBlogPosts } from '../../lib/api';
 import { buildUrlset } from '../../lib/sitemap';
+import { isOffTopicSection } from '../../lib/offTopic';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3010';
 
@@ -13,7 +14,7 @@ export async function GET() {
 
   const urls = [
     { loc: `${SITE_URL}/blog`, priority: '0.6', changefreq: 'weekly' },
-    ...posts.map((p) => ({
+    ...posts.filter((p) => !isOffTopicSection(p.section)).map((p) => ({
       loc: `${SITE_URL}${postPath(p)}`,
       lastmod: p.updatedAt,
       // Syndicated news is older/lower-value than the main blog's guides.

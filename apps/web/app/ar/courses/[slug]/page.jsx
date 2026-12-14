@@ -11,7 +11,8 @@ import LeadForm from '../../../../components/LeadForm';
 import LeadCaptureModal from '../../../../components/LeadCaptureModal';
 import ReadMoreSection from '../../../../components/ReadMoreSection';
 import { getBusinessInfo, whatsappHref } from '../../../../lib/business';
-import { CATEGORY_AR } from '../../../../lib/arabic';
+import { CATEGORY_AR, trainerAr } from '../../../../lib/arabic';
+import { toParagraphs, toPlainText } from '../../../../lib/safeHtml';
 
 /**
  * Arabic mirror of a course page (Phase 2, migrated from the WordPress "-ar-src" posts).
@@ -106,6 +107,9 @@ export default async function ArabicCoursePage({ params }) {
   const arNames = Object.fromEntries((arRows || []).map((r) => [r.slug, r.name]));
   const related = (course.relatedCourses || []).slice(0, 6);
 
+  // Who teaches comes from the English course, so both languages always name the same trainer.
+  const trainers = (course.trainers || []).map(trainerAr);
+
   const jsonLd = buildJsonLd([
     breadcrumbSchema([
       { name: 'الرئيسية', path: '/' },
@@ -118,17 +122,14 @@ export default async function ArabicCoursePage({ params }) {
         name: t.name,
         webDescription: t.webDescription,
         heroDescription: t.heroDescription,
-        trainers: t.instructorName
-          ? [{ name: t.instructorName, credentials: t.instructorCredentials }]
-          : course.trainers,
+        trainers: trainers.map((tr) => ({ ...tr, name: tr.nameAr })),
       },
       { path, inLanguage: 'ar' },
     ),
     faqSchema(faqs),
   ]);
 
-  const webParagraphs = (t.webDescription || '').split(/\n+/).filter(Boolean);
-  const trainerPhoto = course.trainers?.[0]?.photo?.url;
+  const webParagraphs = toParagraphs(t.webDescription);
 
   return (
     <main lang="ar" dir="rtl" className={`pb-16 ${arabicFont.className}`}>
@@ -154,7 +155,7 @@ export default async function ArabicCoursePage({ params }) {
             <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.3] max-w-2xl mx-auto lg:mx-0">{t.name}</h1>
             <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0 leading-loose">{arabicSummary(t)}</p>
             {t.heroDescription && (
-              <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0 leading-loose">{t.heroDescription}</p>
+              <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0 leading-loose">{toPlainText(t.heroDescription)}</p>
             )}
             <div className="flex flex-wrap justify-center lg:justify-start gap-3 mt-8 mb-2 text-sm text-neutral">
               {t.hours && <Chip>{t.hours}</Chip>}
@@ -251,7 +252,7 @@ export default async function ArabicCoursePage({ params }) {
       )}
 
       {/* Trainer */}
-      {t.instructorName && (
+      {trainers.length > 0 && (
         <section className="container-boxed py-16 lg:py-20 border-t border-secondary/20">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="eyebrow">تعرّف على مدربك</span>
@@ -259,15 +260,24 @@ export default async function ArabicCoursePage({ params }) {
               تعرّف على مدرب <span className="text-accent">{t.name}</span>
             </h2>
           </div>
-          <div className="surface-card p-6 lg:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 max-w-3xl mx-auto">
-            {trainerPhoto && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={trainerPhoto} alt={t.instructorName} loading="lazy" className="w-28 h-28 rounded-full object-cover border border-secondary/40" />
-            )}
-            <div className="text-center sm:text-start">
-              <p className="text-xl font-semibold">{t.instructorName}</p>
-              {t.instructorCredentials && <p className="text-neutral mt-3 leading-loose">{t.instructorCredentials}</p>}
-            </div>
+          <div className="space-y-6 max-w-3xl mx-auto">
+            {trainers.map((tr) => (
+              <div key={tr.id || tr.slug} className="surface-card p-6 lg:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                {tr.photo?.url ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={tr.photo.url} alt={tr.nameAr} loading="lazy" className="w-28 h-28 rounded-full object-cover border border-secondary/40" />
+                ) : (
+                  <span className="w-28 h-28 shrink-0 rounded-full border border-accent/40 flex items-center justify-center text-4xl font-semibold text-accent">{tr.nameAr.trim()[0]}</span>
+                )}
+                <div className="text-center sm:text-start">
+                  <p className="text-xl font-semibold">{tr.nameAr}</p>
+                  {tr.descAr && <p className="text-neutral mt-3 leading-loose">{tr.descAr}</p>}
+                  {tr.slug && (
+                    <Link href={`/trainers/${tr.slug}`} hrefLang="en" className="btn-accent mt-4 inline-block">الملف التعريفي الكامل (بالإنجليزية)</Link>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       )}
