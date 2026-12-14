@@ -55,7 +55,8 @@ async function main() {
     // ---- Post --------------------------------------------------------------------------------
     const existing = await prisma.blogPost.findUnique({ where: { slug: p.slug } });
     const data = {
-      title: p.title,
+      // Titles are plain text: the writers' HTML encodes apostrophes and ampersands.
+      title: p.title.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'),
       excerpt: p.excerpt,
       bodyHtml: p.bodyHtml,
       metaTitle: p.metaTitle,

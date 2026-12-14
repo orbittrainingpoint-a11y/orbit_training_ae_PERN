@@ -1,4 +1,4 @@
-import { toPlainText } from './safeHtml';
+import { decodeEntities, toPlainText } from './safeHtml';
 import type {
   BlogPosting,
   BreadcrumbList,
@@ -188,6 +188,7 @@ interface BlogPostLike {
   excerpt?: string | null;
   metaDescription?: string | null;
   author?: string | null;
+  metaKeywords?: string | null;
   publishedAt?: string | Date | null;
   updatedAt?: string | Date | null;
   featuredImage?: { url: string } | null;
@@ -202,11 +203,27 @@ export function articleSchema(
   post: BlogPostLike,
   path: string = `/blog/${post.slug}`,
   authorProfile?: { slug: string; title?: string | null } | null,
+  // What the page knows beyond the post row: body word count and the course it is about.
+  extra: { wordCount?: number; aboutCourse?: { name: string; slug: string } | null } = {},
 ): BlogPosting {
   const image = post.featuredImage?.url || post.ogImage?.url;
+  const keywords = (post.metaKeywords || '').split(/[,;]/).map((k) => k.trim()).filter(Boolean);
   return {
     '@type': 'BlogPosting',
-    headline: post.title,
+    headline: decodeEntities(post.title),
+    inLanguage: 'en',
+    ...(extra.wordCount ? { wordCount: extra.wordCount } : {}),
+    ...(keywords.length ? { keywords } : {}),
+    ...(extra.aboutCourse
+      ? {
+        about: {
+          '@type': 'Course',
+          name: extra.aboutCourse.name,
+          url: `${SITE_URL}/courses/${extra.aboutCourse.slug}`,
+          provider: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, name: ORG_NAME },
+        },
+      }
+      : {}),
     description: toPlainText(post.metaDescription || post.excerpt) || undefined,
     url: `${SITE_URL}${path}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` },

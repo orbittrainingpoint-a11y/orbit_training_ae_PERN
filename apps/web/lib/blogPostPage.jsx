@@ -10,7 +10,7 @@ import TrackedLink from '../components/TrackedLink';
 import { getBusinessInfo, whatsappHref } from './business';
 import { relatedPosts } from './relatedPosts';
 import { isOffTopicSection, NOINDEX } from './offTopic';
-import { decodeEntities } from './safeHtml';
+import { decodeEntities, toPlainText } from './safeHtml';
 
 /**
  * One blog-post template for the main blog (/blog/<slug>) and the old WordPress news
@@ -44,12 +44,12 @@ function metaDescription(post) {
 }
 
 // Very short stored titles get the brand appended so the SERP title is descriptive.
-// Every title carries the brand when it still fits a ~65-character SERP title.
+// Every title carries the brand when it still fits a 60-character SERP title.
 function metaTitle(post) {
   const t = decodeEntities(post.metaTitle || post.title).trim();
   if (/orbit/i.test(t)) return t;
-  if (t.length + 23 <= 65) return `${t} | Orbit Training Center`;
-  if (t.length + 17 <= 65) return `${t} | Orbit Training`;
+  if (t.length + 23 <= 60) return `${t} | Orbit Training Center`;
+  if (t.length + 17 <= 60) return `${t} | Orbit Training`;
   return t;
 }
 
@@ -63,7 +63,7 @@ const ALIASES = {
   'essential-networking-course': ['networking'],
   'react-js-course-in-dubai': ['react'],
   'node-js-course-in-dubai': ['node.js', 'nodejs'],
-  'vue-js-course-in-dubai': ['vue'],
+  'vue-js-course-in-dubai': ['vue.js', 'vuejs', 'vue js'],
   'c-course': ['c++'],
   'esri-arcgis-course': ['arcgis', 'gis'],
   'revit-infrastructure-course-in-dubai-2': ['bim infrastructure', 'infrastructure bim'],
@@ -183,7 +183,7 @@ function withHeadingIds(html) {
   const toc = [];
   const used = new Set();
   const out = (html || '').replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/gi, (m, attrs, inner) => {
-    const text = inner.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').trim();
+    const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
     if (!text) return m;
     let id = (attrs.match(/\bid="([^"]+)"/) || [])[1];
     if (!id) {
@@ -221,24 +221,35 @@ export function makeBlogPostPage(section = null) {
     const post = await load(params);
     if (!post || (post.section || null) !== section) return {};
     const path = postPath(post);
+    const title = metaTitle(post);
+    const description = metaDescription(post);
+    const img = post.ogImage || post.featuredImage;
+    const ogImages = img?.url
+      ? [{ url: img.url, width: img.width || undefined, height: img.height || undefined, alt: img.altText || decodeEntities(post.title) }]
+      : undefined;
     // See the course page's generateMetadata for why this bypasses the title template.
     return {
-      title: { absolute: metaTitle(post) },
-      description: metaDescription(post),
+      title: { absolute: title },
+      description,
       keywords: post.metaKeywords || undefined,
       alternates: { canonical: path },
       ...(isOffTopicSection(post.section) ? { robots: NOINDEX } : {}),
-      openGraph: pageOpenGraph({
-        url: path,
-        images: post.ogImage
-          ? [{
-            url: post.ogImage.url,
-            width: post.ogImage.width || undefined,
-            height: post.ogImage.height || undefined,
-            alt: post.ogImage.altText || post.title,
-          }]
-          : undefined,
-      }),
+      openGraph: {
+        ...pageOpenGraph({ url: path, images: ogImages }),
+        type: 'article',
+        title,
+        description,
+        ...(post.publishedAt ? { publishedTime: new Date(post.publishedAt).toISOString() } : {}),
+        modifiedTime: new Date(post.updatedAt || post.publishedAt || Date.now()).toISOString(),
+        ...(post.author ? { authors: [post.author] } : {}),
+      },
+      // The root layout's twitter image is the homepage hero; a post shows its own picture.
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description,
+        ...(ogImages ? { images: [ogImages[0].url] } : {}),
+      },
     };
   }
 
@@ -253,7 +264,11 @@ export function makeBlogPostPage(section = null) {
     const waUrl = whatsappHref(biz);
     const allCourses = await getCourses().catch(() => []);
     const { picked: related, matched } = pickRelatedCourses(post, allCourses || []);
-    const { html: bodyHtml, toc } = withHeadingIds(demoteBodyH1(stripPageTags(post.bodyHtml), post.title));
+    const { html: fullBody, toc } = withHeadingIds(demoteBodyH1(stripPageTags(post.bodyHtml), post.title));
+    // A closing "Featured image: <credit>" line is the picture's caption, shown under the picture.
+    const creditMatch = post.featuredImage?.url && fullBody.match(/\s*<p><em>Featured image:\s*([\s\S]*?)\.?<\/em><\/p>\s*$/);
+    const imageCredit = creditMatch ? creditMatch[1] : null;
+    const bodyHtml = creditMatch ? fullBody.slice(0, creditMatch.index) : fullBody;
     const quickAnswers = matched ? courseQuickAnswers(related[0], biz) : [];
     // The matched courses' category hub closes the list (a crawlable page for the whole topic).
     const hubCat = related[0]?.category?.slug;
@@ -309,7 +324,10 @@ export function makeBlogPostPage(section = null) {
         ...(sectionLabel ? [{ name: sectionLabel, path: `/${section}` }] : []),
         { name: post.title, path },
       ]),
-      articleSchema(post, path, authorProfile),
+      articleSchema(post, path, authorProfile, {
+        wordCount: toPlainText(bodyHtml).split(/\s+/).filter(Boolean).length,
+        aboutCourse: matched ? related[0] : null,
+      }),
       faqSchema(quickAnswers),
     ]);
 
@@ -378,6 +396,9 @@ export function makeBlogPostPage(section = null) {
                   sizes="(min-width: 1024px) 900px, 100vw"
                 />
               </div>
+            )}
+            {imageCredit && (
+              <p className="-mt-8 mb-10 text-xs text-neutral font-mono">Image: {decodeEntities(imageCredit)}</p>
             )}
 
             {toc.length >= 3 && (

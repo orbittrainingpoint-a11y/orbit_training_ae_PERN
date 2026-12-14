@@ -1,13 +1,19 @@
+import { decodeEntities } from './safeHtml';
+
 // Contextual internal links between articles, and from course pages to the guides about them.
-// Matching uses titles only (the list API carries no bodies): distinctive shared words score,
-// common words don't. Deterministic, so the same page always links the same articles.
+// Matching uses titles plus the links between posts (the list API carries no bodies):
+// distinctive shared words score, common words don't. Deterministic, so the same page always links the same articles.
 
 const STOP = new Set(('a an and are as at be best by can do does dubai for from guide how in into is it its '
   + 'of on or our the their this to top uae vs what when where which who why will with you your 2024 2025 '
   + '2026 2027 new tips course courses training learn learning beginners complete explained important factors '
-  + 'consider reasons essential role ways things should need know').split(' '));
+  + 'consider reasons essential role ways things should need know '
+  // Headline filler that says nothing about the topic ("What Changes", "Starts Now", "What It Means").
+  + 'changes change changed starts now actually means really work works works can\'t cannot get getting '
+  + 'whats what\'s does doesn\'t here why next first ultimate guide part revolution revolutionizing introducing').split(' '));
 
-const words = (s) => [...new Set(String(s || '').toLowerCase().replace(/&amp;/g, ' ')
+// Entities are decoded first: "Dubai&#x27;s" must not yield a rare shared word "x27".
+const words = (s) => [...new Set(decodeEntities(String(s || '')).toLowerCase().replace(/['’]s\b/g, '')
   .split(/[^a-z0-9+#.]+/).map((w) => w.replace(/\.$/, '')).filter((w) => w.length > 2 && !STOP.has(w)))];
 
 export const postPath = (p) => (p.section ? `/${p.section}/${p.slug}` : `/blog/${p.slug}`);
@@ -15,26 +21,36 @@ export const postPath = (p) => (p.section ? `/${p.section}/${p.slug}` : `/blog/$
 // Off-topic general news is not a good related read.
 const LINKABLE = (p) => !['news', 'technology'].includes(p.section);
 
+// Slugs of the /blog and section posts an article body links to.
+const linkedSlugs = (html) => new Set([...String(html || '').matchAll(/href="(?:https:\/\/orbittraining\.ae)?\/(?:blog|software|computer_and_ai)\/([a-z0-9-]+)\/?["#]/g)].map((m) => m[1]));
+
 // Shared words are weighted by rarity (IDF): two posts that both say "Revit" are related,
-// two that both say "career" are not.
+// two that both say "career" are not. An editorial link between the two posts, either way
+// (the list API gives each post's outgoing `links`), counts as a strong match on its own.
 export function relatedPosts(post, all, limit = 4) {
+  const outgoing = post.bodyHtml ? linkedSlugs(post.bodyHtml) : new Set(post.links || []);
   const pool = (all || []).filter((p) => LINKABLE(p));
   const df = new Map();
   for (const p of pool) for (const w of words(p.title)) df.set(w, (df.get(w) || 0) + 1);
   const idf = (w) => Math.log((pool.length + 1) / ((df.get(w) || 0) + 1));
   const mine = words(post.title);
   if (!mine.length) return [];
-  return pool
+  const scored = pool
     .filter((p) => p.slug !== post.slug)
     .map((p) => {
       const theirs = new Set(words(p.title));
-      const score = mine.filter((w) => theirs.has(w)).reduce((n, w) => n + idf(w), 0);
-      return { p, score: score + (p.section ? 0 : 0.1) };
+      const shared = mine.filter((w) => theirs.has(w));
+      const linked = (outgoing.has(p.slug) ? 3 : 0) + ((p.links || []).includes(post.slug) ? 3 : 0);
+      const score = shared.reduce((n, w) => n + idf(w), 0) + linked + (p.section ? 0 : 0.1);
+      // One rare word in common ("Extended" Support vs "Extended" Reality) can be a coincidence:
+      // such matches only fill in when a post has fewer than two stronger ones.
+      return { p, score, strong: shared.length >= 2 || linked > 0 };
     })
     .filter((x) => x.score >= 3)
-    .sort((a, b) => b.score - a.score || String(b.p.publishedAt).localeCompare(String(a.p.publishedAt)))
-    .slice(0, limit)
-    .map((x) => x.p);
+    .sort((a, b) => b.score - a.score || String(b.p.publishedAt).localeCompare(String(a.p.publishedAt)));
+  const strong = scored.filter((x) => x.strong).slice(0, limit);
+  const weak = strong.length >= 2 ? [] : scored.filter((x) => !x.strong).slice(0, 2 - strong.length);
+  return [...strong, ...weak].map((x) => x.p);
 }
 
 // "Revit MEP Training Course in Dubai" -> "revit mep"

@@ -10,6 +10,9 @@ const router = express.Router();
 // courses list route; the list is used for cards/sitemaps, not full content.
 // ?section=<name> lists one WordPress news section; ?section=all lists everything (sitemaps,
 // admin). Default is the main blog only, so syndicated news never floods /blog.
+const linkedPostSlugs = (html) => [...new Set([...String(html || '')
+  .matchAll(/href="(?:https:\/\/orbittraining\.ae)?\/(?:blog|software|computer_and_ai)\/([a-z0-9-]+)\/?["#]/g)].map((m) => m[1]))];
+
 router.get('/', optionalAuth, async (req, res) => {
   const showAll = req.query.all === '1' && req.user;
   const { section } = req.query;
@@ -28,10 +31,12 @@ router.get('/', optionalAuth, async (req, res) => {
       section: true,
       updatedAt: true,
       featuredImage: true,
+      bodyHtml: true,
     },
     orderBy: { publishedAt: 'desc' },
   });
-  res.json(posts);
+  // The body stays out of the list; only the posts it links to (for "Related Articles").
+  res.json(posts.map(({ bodyHtml, ...p }) => ({ ...p, links: linkedPostSlugs(bodyHtml) })));
 });
 
 // GET /api/blog-posts/id/:id — admin detail fetch (the admin edit screen loads by the
