@@ -115,6 +115,8 @@ const COUNTS = [
 ];
 // Statements about how employers treat a KHDA-approved certificate, with nothing to back them.
 const IMPLIED = [
+  [/KHDA-approved, meaning it.s recogni[sz]ed by contracting firms, consultancies, and developers across the UAE/g, 'KHDA-approved'],
+  [/BIM compliance requirements recogni[sz]ed by UAE employers/g, 'BIM compliance requirements'],
   [/,? and KHDA recognition is the standard UAE employers use to verify training credentials/g, ''],
   [/ ?Employers in the UAE, particularly in IT and engineering roles, treat KHDA-approved certificates as[^.<]*\./g, ''],
   [/ ?Employers treat KHDA-approved certificates as evidence of structured, assessed training rather than self-study\./g, ''],
