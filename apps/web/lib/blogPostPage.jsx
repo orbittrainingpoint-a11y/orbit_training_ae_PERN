@@ -201,7 +201,7 @@ function withHeadingIds(html) {
 
 function formatDate(value) {
   if (!value) return null;
-  return new Date(value).toLocaleDateString('en-AE', { year: 'numeric', month: 'long', day: 'numeric' });
+  return new Date(value).toLocaleDateString('en-AE', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Dubai' });
 }
 
 export function makeBlogPostPage(section = null) {
