@@ -24,6 +24,8 @@ const PUBLIC_BASE = process.env.PUBLIC_UPLOAD_BASE_URL || 'http://localhost:4000
 const log = (...a) => console.log(APPLY ? '' : '[dry]', ...a);
 
 const postPath = (p) => (p.section ? `/${p.section}/${p.slug}` : `/blog/${p.slug}`);
+// Titles and alt texts are plain text: the writers' HTML encodes apostrophes and ampersands.
+const plain = (t) => t.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 async function main() {
@@ -48,15 +50,14 @@ async function main() {
       log('media +', fileName);
       if (APPLY) {
         fs.copyFileSync(src, path.join(UPLOAD_DIR, fileName));
-        media = await prisma.media.create({ data: { url, altText: p.image.alt, width: p.image.width, height: p.image.height } });
+        media = await prisma.media.create({ data: { url, altText: plain(p.image.alt), width: p.image.width, height: p.image.height } });
       }
     }
 
     // ---- Post --------------------------------------------------------------------------------
     const existing = await prisma.blogPost.findUnique({ where: { slug: p.slug } });
     const data = {
-      // Titles are plain text: the writers' HTML encodes apostrophes and ampersands.
-      title: p.title.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'),
+      title: plain(p.title),
       excerpt: p.excerpt,
       bodyHtml: p.bodyHtml,
       metaTitle: p.metaTitle,
