@@ -312,13 +312,13 @@ export interface CourseListItemLike {
  * (courseSchema above) is not eligible for it on its own. This is meant to run on
  * the /courses listing page, alongside breadcrumbSchema.
  */
-export function courseListSchema(courses: CourseListItemLike[]): ItemList {
+export function courseListSchema(courses: CourseListItemLike[], pathPrefix = '/courses'): ItemList {
   return {
     '@type': 'ItemList',
     itemListElement: courses.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      url: `${SITE_URL}/courses/${c.slug}`,
+      url: `${SITE_URL}${pathPrefix}/${c.slug}`,
       name: c.name,
     })),
   };

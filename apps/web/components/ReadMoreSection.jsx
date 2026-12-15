@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 // `text` overrides the English UI strings (used by the Arabic course pages).
-const EN_TEXT = { eyebrow: 'In depth', suffix: ' Detailed Description', more: 'Read More', less: 'Read Less' };
+const EN_TEXT = { fig: 'FIG.05 — IN DEPTH', eyebrow: 'In depth', suffix: ' Detailed Description', more: 'Read More', less: 'Read Less' };
 
 export default function ReadMoreSection({ label, html, text = EN_TEXT }) {
   // Folded by default for the visible UI — but this is purely a visual CSS clamp
@@ -16,7 +16,7 @@ export default function ReadMoreSection({ label, html, text = EN_TEXT }) {
   return (
     <section className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-8">
       <div>
-        <div className="lbl">FIG.05 — IN DEPTH</div>
+        <div className="lbl">{text.fig || EN_TEXT.fig}</div>
         <span className="eyebrow">{text.eyebrow}</span>
         <h2 className="mt-5 text-xl lg:text-2xl font-semibold leading-snug">
           <span className="text-accent">{label}</span>{text.suffix}

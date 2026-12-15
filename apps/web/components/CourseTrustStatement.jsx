@@ -22,7 +22,7 @@ export default async function CourseTrustStatement({ courseLabel }) {
         <div>
           <p className="mb-1.5 font-semibold text-base">Certified Training You Can Trust</p>
           <p className="text-neutral text-sm leading-relaxed">
-            Orbit Training Center is a <strong className="text-foreground">KHDA Certified Training Center</strong>, licensed by
+            Orbit Training Center is a <strong className="text-foreground">KHDA-approved training center</strong>, licensed by
             Dubai&apos;s Knowledge and Human Development Authority. We are also an{' '}
             <strong className="text-foreground">Autodesk Certified Training Partner</strong>, offering official Autodesk
             Certification exams through Certiport for our Autodesk software courses, alongside other vendor-recognized

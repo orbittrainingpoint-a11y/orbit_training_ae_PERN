@@ -9,7 +9,7 @@ function CheckBadge() {
 
 export default function TrustBar() {
   const items = [
-    'KHDA Certified Training Center',
+    'KHDA-Approved Training Center',
     'Autodesk Certified Training Partner (via Certiport)',
   ];
 

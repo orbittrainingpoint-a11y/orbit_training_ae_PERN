@@ -293,7 +293,7 @@ export default async function ArabicCoursePage({ params }) {
         <ReadMoreSection
           label={t.name}
           html={[t.fullDescription1, t.fullDescription2].filter(Boolean).join('\n')}
-          text={{ eyebrow: 'تفاصيل الدورة', suffix: ' — وصف تفصيلي', more: 'اقرأ المزيد', less: 'عرض أقل' }}
+          text={{ fig: 'الشكل 05 — بالتفصيل', eyebrow: 'تفاصيل الدورة', suffix: ' — وصف تفصيلي', more: 'اقرأ المزيد', less: 'عرض أقل' }}
         />
 
         {faqs.length > 0 && (

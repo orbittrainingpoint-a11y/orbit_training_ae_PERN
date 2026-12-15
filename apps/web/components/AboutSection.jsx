@@ -4,7 +4,7 @@ import Link from 'next/link';
 const STATS = [
   { value: '130+', label: 'Courses' },
   { value: '5,000+', label: 'Professionals trained' },
-  { value: 'KHDA', label: 'Certified' },
+  { value: 'KHDA', label: 'Approved' },
 ];
 
 export default function AboutSection() {

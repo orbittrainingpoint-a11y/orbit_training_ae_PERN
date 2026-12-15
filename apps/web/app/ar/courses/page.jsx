@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { IBM_Plex_Sans_Arabic } from 'next/font/google';
 import { getCourses, getCourseTranslations } from '../../../lib/api';
-import { buildJsonLd, breadcrumbSchema, pageOpenGraph } from '../../../lib/seo';
+import { buildJsonLd, breadcrumbSchema, courseListSchema, pageOpenGraph } from '../../../lib/seo';
 import JsonLd from '../../../components/JsonLd';
 import { CATEGORY_AR } from '../../../lib/arabic';
 import { hoursRange, GOOGLE_REVIEWS_URL } from '../../../components/OrbitFacts';
@@ -51,6 +51,8 @@ export default async function ArabicCoursesHub() {
       { name: 'الرئيسية', path: '/' },
       { name: 'الدورات باللغة العربية', path: '/ar/courses' },
     ]),
+    // Same Course-list ItemList as the English hub, pointing at the Arabic pages.
+    (rows || []).length >= 3 && courseListSchema(rows.map((r) => ({ name: r.name, slug: r.slug })), '/ar/courses'),
   ]);
 
   return (

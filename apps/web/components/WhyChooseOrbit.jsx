@@ -1,6 +1,6 @@
 const ITEMS = [
   {
-    title: 'KHDA Certified Center',
+    title: 'KHDA-Approved Center',
     body: 'Licensed by Dubai’s Knowledge and Human Development Authority, so every certificate you earn is officially recognized.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5">
