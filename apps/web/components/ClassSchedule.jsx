@@ -1,3 +1,5 @@
+import { getBusinessInfo } from '../lib/business';
+
 const ROWS = [
   { day: 'Monday', timing: '10:00 AM – 09:00 PM', type: 'Batches', hours: '2 Hours Session' },
   { day: 'Wednesday', timing: '12:00 PM – 09:00 PM', type: 'One to one', hours: '2 Hours Session' },
@@ -7,7 +9,8 @@ const ROWS = [
   { day: 'Sunday', timing: '10:00 AM – 09:00 PM', type: 'One to one', hours: '2 Hours Session' },
 ];
 
-export default function ClassSchedule({ title }) {
+export default async function ClassSchedule({ title }) {
+  const biz = await getBusinessInfo();
   return (
     <section className="text-center">
       <div className="lbl text-left">FIG.04 — CLASS SCHEDULE</div>
@@ -37,6 +40,12 @@ export default function ClassSchedule({ title }) {
           </tbody>
         </table>
       </div>
+      {/* Class times start later than the doors open; say so, or the two read as a contradiction. */}
+      {biz.opens && biz.closes && (
+        <p className="mt-4 text-sm text-neutral">
+          These are class times. The centre itself is open every day from {biz.opens} to {biz.closes}.
+        </p>
+      )}
     </section>
   );
 }

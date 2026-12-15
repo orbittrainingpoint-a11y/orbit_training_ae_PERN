@@ -42,7 +42,7 @@ const DIFFERENTIATORS = [
   },
   {
     title: 'KHDA-approved certification',
-    body: 'Every completed program is backed by a KHDA-approved certificate — the accreditation standard recognized by employers across the UAE.',
+    body: 'Every completed program is backed by a KHDA-approved certificate from Orbit Training Center.',
   },
   {
     title: 'Flexible scheduling & group rates',
@@ -170,7 +170,7 @@ const CORPORATE_FAQS = [
   {
     id: 'corp-3',
     question: 'Do you provide a certificate our HR department can verify?',
-    answer: 'Every corporate program concludes with a KHDA-approved certificate for each participant, listing the course content covered and hours completed — the same documentation format used across our individual course enrollments, recognized by UAE employers.',
+    answer: 'Every corporate program concludes with a KHDA-approved certificate for each participant, listing the course content covered and hours completed — the same documentation format used across our individual course enrollments.',
   },
   {
     id: 'corp-4',
