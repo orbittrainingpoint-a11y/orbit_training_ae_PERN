@@ -56,6 +56,13 @@ export async function generateMetadata({ params }) {
         }
         : {}),
     },
+    // The root layout's twitter image is the homepage hero; a course shows its own banner.
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: course.metaDescription || toPlainText(course.webDescription) || undefined,
+      ...(course.ogImage ? { images: [course.ogImage.url] } : {}),
+    },
     openGraph: pageOpenGraph({
       url: `/courses/${course.slug}`,
       images: course.ogImage
@@ -74,11 +81,15 @@ export async function generateMetadata({ params }) {
 // Google AI Overviews / Gemini / ChatGPT quote first. Built only from the course's own
 // fields, so every page states its own facts rather than shared marketing copy.
 function courseSummary(course) {
-  const hours = (course.hours || '').match(/\d+/)?.[0];
-  const modules = (course.modules || '').match(/\d+/)?.[0];
+  // Only when the hero field really is an hours / modules figure ("40 Hours Training",
+  // "120–200 Hours"): hubs use these fields for other things ("7 Specialisations",
+  // "3-Month & 6-Month Tracks"), which must not turn into "a 7-hour programme".
+  const hoursM = (course.hours || '').match(/^\s*(\d+(?:\s*[–-]\s*\d+)?)\s*(?:hours?|hrs?)\b/i);
+  const hours = hoursM ? hoursM[1].replace(/\s*[–-]\s*/, '–') : null;
+  const modules = (course.modules || '').match(/^\s*(\d+)\s*(?:training\s+|hands-on\s+)?modules?\b/i)?.[1];
   const cert = course.certificateType ? course.certificateType.replace(/\.$/, '') : 'a KHDA-approved certificate';
   const parts = [
-    `The ${courseDisplayName(course.name)} at Orbit Training Center is ${hours ? `a ${hours}-hour` : 'an'} instructor-led programme`,
+    `The ${courseDisplayName(course.name)} at Orbit Training Center is ${hours ? `a ${hours}${hours.includes('–') ? ' hour' : '-hour'}` : 'an'} instructor-led programme`,
     modules ? ` covering ${modules} hands-on modules` : '',
     '. Classes run in person at our Dubai centre or live online, on weekdays or weekends',
     `, and learners who complete the course receive ${/^(a|an|the)\b/i.test(cert) ? cert : `a ${cert}`}.`,

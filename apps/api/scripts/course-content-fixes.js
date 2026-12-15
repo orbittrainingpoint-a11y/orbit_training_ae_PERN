@@ -76,6 +76,33 @@ const FIXES = [
 
   // --- markdown left in HTML ----------------------------------------------------
   { slug: 'figma-ui-ux-course-in-dubai', find: /\*\*([^*<>\n]{1,80})\*\*/g, replace: '<strong>$1</strong>' },
+  // --- second pass: items from the Grok course audit (15 Dec) -------------------
+  {
+    slug: 'solar-technician-training-course',
+    find: 'Delivered by Nishan Kumar — a Networking and Solar trainer with 15 years of experience who has trained over 1,000 professionals at Orbit',
+    replace: 'Delivered by <a href="/trainers/shabeer-ismail">Shabeer Ismail</a> — a networking and solar trainer with over 15 years of experience who has trained more than 1,000 professionals at Orbit',
+  },
+  { slug: 'rhino-course-in-dubai', find: 'Kathikayan Balamurugan', replace: 'Karthikayan Balamurugan' },
+  { slug: 'adobe-xd-course-in-dubai', find: 'so that you can can create', replace: 'so that you can create' },
+  { slug: 'search-engine-optimization-training', find: 'even if you dont have', replace: "even if you don't have" },
+  { slug: 'esri-arcgis-course', find: "Dubai's GIS positions></li>", replace: "Dubai's GIS positions</li>" },
+  {
+    slug: 'vue-js-course-in-dubai',
+    find: 'you have the globally accredited Vue.js Development certification which creates opportunities for employment not only in Dubai, but everywhere in the world.',
+    replace: 'you receive a KHDA-approved certificate in Vue.js Development, which supports job applications in Dubai and beyond.',
+  },
+  { slug: 'social-media-marketing-course', find: 'an internationally accredited certificate', replace: 'a KHDA-approved certificate' },
+  { slug: 'social-media-marketing-course', find: 'an accredited international certificate', replace: 'a KHDA-approved certificate' },
+  {
+    slug: 'autocad-civil-3d-training-course-in-dubai',
+    find: 'and is KHDA-certified, giving your completion certificate standing with',
+    replace: 'and completion earns a KHDA-approved certificate, which gives it standing with',
+  },
+  {
+    slug: 'revit-courses',
+    find: 'links directly to the full course page for detailed curriculum, pricing, and enrolment.',
+    replace: 'links directly to the full course page for detailed curriculum and enrolment.',
+  },
 ];
 
 const TEXT_FIELDS = [
@@ -102,7 +129,7 @@ function applyOne(text, fix) {
     'creo-parametric-course': 'satayam-jangid', 'photoshop-course-in-dubai': 'nishank-kumar',
     'ccna-course-in-dubai': 'shabeer-ismail', 'cctv-training-in-dubai': 'shabeer-ismail',
     'ccna-200-301-exam-preparation-course-dubai': 'shabeer-ismail',
-    'tekla-structure-training-in-dubai': 'nishank-kumar', '3ds-max-training-course-in-dubai': 'karthikayan-balamurugan',
+    'tekla-structure-training-in-dubai': 'nishank-kumar', 'solar-technician-training-course': 'shabeer-ismail', '3ds-max-training-course-in-dubai': 'karthikayan-balamurugan',
   };
 
   const slugs = [...new Set(FIXES.map((f) => f.slug))];

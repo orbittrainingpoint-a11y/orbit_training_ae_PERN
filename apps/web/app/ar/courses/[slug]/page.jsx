@@ -50,6 +50,12 @@ export async function generateMetadata({ params }) {
     description: t.metaDescription || t.webDescription || undefined,
     keywords: t.metaKeywords || undefined,
     alternates: { canonical: `/ar/courses/${slug}`, languages: languageAlternates(slug) },
+    twitter: {
+      card: 'summary_large_image',
+      title: t.metaTitle || `${t.name} – Orbit Training`,
+      description: t.metaDescription || t.webDescription || undefined,
+      ...(course.ogImage ? { images: [course.ogImage.url] } : {}),
+    },
     openGraph: pageOpenGraph({
       url: `/ar/courses/${slug}`,
       locale: 'ar_AE',
@@ -62,8 +68,9 @@ export async function generateMetadata({ params }) {
 
 // Arabic answer-first summary built from the translation's own facts (see the English page).
 function arabicSummary(t) {
-  const hours = (t.hours || '').match(/[\d٠-٩]+/)?.[0];
-  const modules = (t.modules || '').match(/[\d٠-٩]+/)?.[0];
+  // Only real hours / modules figures (see the English page).
+  const hours = /ساع|hour/i.test(t.hours || '') ? (t.hours || '').match(/[\d٠-٩]+/)?.[0] : null;
+  const modules = /وحد|module/i.test(t.modules || '') ? (t.modules || '').match(/[\d٠-٩]+/)?.[0] : null;
   const cert = t.certificateType ? t.certificateType.replace(/[.。]$/, '') : 'شهادة معتمدة من هيئة المعرفة والتنمية البشرية (KHDA)';
   return [
     `${t.name} من مركز أوربت للتدريب هي برنامج تدريبي عملي بإشراف مدرب محترف`,
