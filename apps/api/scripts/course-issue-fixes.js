@@ -10,6 +10,11 @@
 const { EN_ONE, META, META_AR, SECTIONS, LINKS, TRAINERS, POSTS } = require('./course-issue-fixes.data');
 
 const APPLY = process.argv.includes('--apply');
+// Superseded by course-action-plan.js: running this again would put the old descriptions and sections back.
+if (APPLY && !process.argv.includes('--force')) {
+  console.error('Already applied and superseded by course-action-plan.js. Nothing changed.');
+  process.exit(1);
+}
 const FILE = process.argv.includes('--file') ? process.argv[process.argv.indexOf('--file') + 1] : null;
 
 const R = '(?:internationally|globally)[ -]recogni[sz]ed';
