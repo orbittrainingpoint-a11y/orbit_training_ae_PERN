@@ -21,7 +21,8 @@
     "ISO 19650-1:2018 (iso.org)",
     "https://www.iso.org/standard/68078.html"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على النمذجة المعمارية والإنشائية والكهروميكانيكية"
  },
  "revit-architecture-training-course-dubai": {
   "name": "Revit Architecture",
@@ -48,7 +49,8 @@
     "Autodesk Certification (autodesk.com)",
     "https://www.autodesk.com/certification/overview"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على نمذجة المباني ثلاثية الأبعاد وإعداد المخططات"
  },
  "autocad-training-course-in-dubai-4": {
   "name": "AutoCAD",
@@ -71,7 +73,8 @@
     "Autodesk Certification (autodesk.com)",
     "https://www.autodesk.com/certification/overview"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على الرسم ثنائي الأبعاد والنمذجة ثلاثية الأبعاد"
  },
  "revit-facade-design-training-course-in-dubai": {
   "name": "Revit Facade Design",
@@ -90,7 +93,8 @@
     "Dubai Civil Defence",
     "https://www.dcd.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على الحوائط الستائرية والتكسيات وتفاصيل الواجهات"
  },
  "autodesk-forma-course-in-dubai": {
   "name": "Autodesk Forma",
@@ -151,7 +155,8 @@
     "Dynamo BIM (official site)",
     "https://dynamobim.org/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على البرمجة المرئية وأتمتة ريفيت"
  },
  "bim-360-construction-cloud-course-in-dubai": {
   "name": "BIM 360",
@@ -196,7 +201,8 @@
     "ISO 19650-1:2018 (iso.org)",
     "https://www.iso.org/standard/68078.html"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على سير عمل BIM والتنسيق وكشف التعارضات"
  },
  "bentley-microstation-course-in-dubai": {
   "name": "Bentley MicroStation",
@@ -234,7 +240,8 @@
     "Dubai Municipality",
     "https://www.dm.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تحليل المباني والتصميم الإنشائي"
  },
  "staad-pro-course": {
   "name": "STAAD Pro",
@@ -254,7 +261,8 @@
     "Dubai Municipality",
     "https://www.dm.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على التحليل والتصميم الإنشائي ثلاثي الأبعاد"
  },
  "revit-structure-training-in-dubai": {
   "name": "Revit Structure",
@@ -276,7 +284,8 @@
     "Dubai Municipality",
     "https://www.dm.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على النمذجة الإنشائية وتفاصيل حديد التسليح"
  },
  "structural-bridge-design-course-in-dubai": {
   "name": "Structural Bridge Design",
@@ -310,7 +319,8 @@
     "Trimble Tekla Structures",
     "https://www.tekla.com/products/tekla-structures"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تفاصيل المنشآت الفولاذية والخرسانية"
  },
  "sap2000-course": {
   "name": "SAP2000",
@@ -375,7 +385,8 @@
     "Dubai Electricity & Water Authority (DEWA)",
     "https://www.dewa.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على نمذجة التكييف والكهرباء والسباكة"
  },
  "autocad-electrical-course": {
   "name": "AutoCAD Electrical",
@@ -396,7 +407,8 @@
     "Dubai Electricity & Water Authority (DEWA)",
     "https://www.dewa.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على مخططات التوصيل ولوحات التحكم الكهربائية"
  },
  "autocad-mep-course-in-dubai": {
   "name": "AutoCAD MEP",
@@ -448,7 +460,8 @@
     "Roads and Transport Authority (RTA)",
     "https://www.rta.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على نمذجة الأسطح والمحاور وممرات الطرق"
  },
  "esri-arcgis-course": {
   "name": "ArcGIS",
@@ -463,7 +476,8 @@
     "Esri ArcGIS Pro",
     "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على إعداد الخرائط وتحليل البيانات المكانية"
  },
  "revit-infrastructure-course-in-dubai-2": {
   "name": "Infrastructure BIM",
@@ -477,7 +491,8 @@
     "Autodesk Civil 3D",
     "https://www.autodesk.com/products/civil-3d/overview"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على نمذجة الطرق والصرف والمرافق"
  },
  "revit-infrastructure-training-course-in-dubai": {
   "name": "Revit Infrastructure",
@@ -578,7 +593,8 @@
     "Chaos: V-Ray",
     "https://www.chaos.com/vray"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على النمذجة ثلاثية الأبعاد والإضاءة والإخراج"
  },
  "interior-design-training-course-in-dubai": {
   "name": "Interior Design",
@@ -599,7 +615,8 @@
     "SketchUp",
     "https://www.sketchup.com/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تخطيط المساحات والخامات والإضاءة"
  },
  "interior-design-certified-diploma-course-dubai": {
   "name": "Interior Design Diploma",
@@ -666,7 +683,8 @@
     "Rhino (official site)",
     "https://www.rhino3d.com/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على أسطح NURBS والنمذجة ثلاثية الأبعاد"
  },
  "allplan-course-in-dubai": {
   "name": "Allplan",
@@ -723,7 +741,8 @@
     "Vectorworks (official site)",
     "https://www.vectorworks.net/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على الرسم ثنائي الأبعاد والنمذجة ثلاثية الأبعاد وBIM"
  },
  "vray-training-course-in-dubai": {
   "name": "V-Ray",
@@ -783,7 +802,8 @@
     "RICS (Royal Institution of Chartered Surveyors)",
     "https://www.rics.org/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على القياس وحصر الكميات وإعداد جداول الكميات BOQ"
  },
  "quantity-estimation-course": {
   "name": "Quantity Estimation",
@@ -798,7 +818,8 @@
     "Dubai Municipality",
     "https://www.dm.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على حساب كميات الخرسانة والمباني والتشطيبات"
  },
  "primavera-course-in-dubai-2": {
   "name": "Primavera P6",
@@ -820,7 +841,8 @@
     "Project Management Institute (PMI)",
     "https://www.pmi.org/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تخطيط المشاريع وجدولتها"
  },
  "cost-x-training-course-in-dubai": {
   "name": "CostX",
@@ -834,7 +856,8 @@
     "RIB CostX",
     "https://www.rib-software.com/en/rib-costx"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على حصر الكميات من المخططات ثنائية الأبعاد ونماذج BIM"
  },
  "planswift-course": {
   "name": "PlanSwift",
@@ -848,7 +871,8 @@
     "PlanSwift (official site)",
     "https://www.planswift.com/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على الحصر الرقمي وتقدير التكاليف"
  },
  "microsoft-project-course": {
   "name": "MS Project",
@@ -884,7 +908,8 @@
     "ISO/ASTM 52900:2021, additive manufacturing (iso.org)",
     "https://www.iso.org/standard/74514.html"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على التصميم ثلاثي الأبعاد والتقطيع والطباعة"
  },
  "solidworks-course-dubai": {
   "name": "SolidWorks",
@@ -903,7 +928,8 @@
     "Dassault Systèmes SOLIDWORKS",
     "https://www.solidworks.com/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على نمذجة القطع والتجميعات والرسومات الهندسية"
  },
  "autodesk-inventor-course": {
   "name": "Autodesk Inventor",
@@ -975,7 +1001,8 @@
     "Autodesk Fusion",
     "https://www.autodesk.com/products/fusion-360/overview"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على التصميم البارامتري والأسطح والتشكيل المعدني"
  },
  "solar-professional-course": {
   "name": "Solar PV",
@@ -995,7 +1022,8 @@
     "International Electrotechnical Commission (IEC)",
     "https://www.iec.ch/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تصميم الأنظمة المتصلة بالشبكة والمستقلة والهجينة"
  },
  "solar-technician-training-course": {
   "name": "Solar Technician",
@@ -1009,7 +1037,8 @@
     "Shams Dubai solar programme (DEWA)",
     "https://www.dewa.gov.ae/en/consumer/solar-community/shams-dubai"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على التوصيلات والعاكسات وأنظمة البطاريات"
  },
  "pvsyst-course-in-dubai": {
   "name": "PVsyst",
@@ -1049,7 +1078,8 @@
     "Cisco CCNA 200-301 exam page",
     "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على التوجيه والتبديل وشبكات IP"
  },
  "cctv-training-in-dubai": {
   "name": "CCTV",
@@ -1064,7 +1094,8 @@
     "Security Industry Regulatory Agency (SIRA)",
     "https://www.sira.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تركيب الكاميرات والتمديدات والصيانة"
  },
  "fortinet-fortigate-firewall-course-in-dubai": {
   "name": "Fortinet FortiGate",
@@ -1086,7 +1117,8 @@
     "Fortinet certification programme",
     "https://www.fortinet.com/training/certification"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على سياسات جدار الحماية وملفات الأمان وشبكات VPN"
  },
  "ccnp-course-in-dubai": {
   "name": "CCNP",
@@ -1291,7 +1323,8 @@
     "Microsoft Learn: Power BI documentation",
     "https://learn.microsoft.com/en-us/power-bi/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على لوحات المعلومات ولغة DAX وتقارير البيانات"
  },
  "data-analytics-training-course": {
   "name": "Data Analytics",
@@ -1307,7 +1340,8 @@
     "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
     "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على الإحصاء وPython وSQL وTableau"
  },
  "ai-prompt-engineering-course": {
   "name": "AI Prompt Engineering",
@@ -1329,7 +1363,8 @@
     "UAE National AI programme (ai.gov.ae)",
     "https://ai.gov.ae/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على صياغة الأوامر وسير العمل بالذكاء الاصطناعي"
  },
  "microsoft-office-advance-course": {
   "name": "Microsoft Office",
@@ -1343,7 +1378,8 @@
     "Microsoft 365 help and training",
     "https://support.microsoft.com/en-us/microsoft-365"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على Word وExcel وPowerPoint"
  },
  "chat-gpt-course-in-dubai": {
   "name": "ChatGPT",
@@ -1405,7 +1441,8 @@
     "W3C Web Content Accessibility Guidelines (WCAG)",
     "https://www.w3.org/WAI/standards-guidelines/wcag/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على HTML وCSS وJavaScript وPHP وMySQL"
  },
  "python-course-in-dubai": {
   "name": "Python",
@@ -1426,7 +1463,8 @@
     "Python tutorial (python.org)",
     "https://docs.python.org/3/tutorial/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على البرمجة من الأساسيات إلى المشاريع العملية"
  },
  "fintech-development-course-in-dubai": {
   "name": "Fintech Development",
@@ -1461,7 +1499,8 @@
     "Unity documentation",
     "https://docs.unity.com/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على Unity وUnreal وC# وBlueprints"
  },
  "vibe-coding-course": {
   "name": "Vibe Coding",
@@ -1475,7 +1514,8 @@
     "GitHub Copilot documentation",
     "https://docs.github.com/en/copilot"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على GitHub Copilot وCursor والبرمجة بمساعدة الذكاء الاصطناعي"
  },
  "python-flask-web-development": {
   "name": "Flask",
@@ -1503,7 +1543,8 @@
     "MongoDB: MERN stack",
     "https://www.mongodb.com/resources/languages/mern-stack"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على MongoDB وExpress وReact وNode.js"
  },
  "wordpress-development-training": {
   "name": "WordPress Development",
@@ -1517,7 +1558,8 @@
     "WordPress developer resources",
     "https://developer.wordpress.org/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على القوالب وElementor وWooCommerce"
  },
  "c-course": {
   "name": "C++",
@@ -1657,7 +1699,8 @@
     "Odoo developer documentation",
     "https://www.odoo.com/documentation/latest/developer.html"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على وحدات Python والنماذج والواجهات"
  },
  "webflow-development-course-in-dubai": {
   "name": "Webflow Development",
@@ -1705,7 +1748,8 @@
     "Adobe Creative Cloud",
     "https://www.adobe.com/creativecloud.html"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على Photoshop وIllustrator وInDesign"
  },
  "video-editing-course": {
   "name": "Video Editing",
@@ -1727,7 +1771,8 @@
     "Adobe Help: What's new in Premiere",
     "https://helpx.adobe.com/premiere-pro/using/whats-new.html"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على القص وتصحيح الألوان وتحرير الصوت"
  },
  "blender-3d-animation-course-training-in-dubai": {
   "name": "Blender",
@@ -1741,7 +1786,8 @@
     "Blender (official site)",
     "https://www.blender.org/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على النمذجة ثلاثية الأبعاد والنحت الرقمي والإكساء"
  },
  "coreldraw-course": {
   "name": "CorelDRAW",
@@ -1797,7 +1843,8 @@
     "Figma Help Center",
     "https://help.figma.com/hc/en-us"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تصميم الواجهات والمكونات والنماذج الأولية"
  },
  "adobe-indesign-course-in-dubai": {
   "name": "Adobe InDesign",
@@ -1825,7 +1872,8 @@
     "Adobe After Effects",
     "https://www.adobe.com/products/aftereffects.html"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على الموشن جرافيك وتحريك النصوص"
  },
  "sketch-ui-ux-course": {
   "name": "Sketch UI/UX",
@@ -1867,7 +1915,8 @@
     "Canva Design School",
     "https://www.canva.com/design-school/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تصاميم وسائل التواصل والعروض التقديمية"
  },
  "illustrator-course-in-dubai": {
   "name": "Adobe Illustrator",
@@ -1927,7 +1976,8 @@
     "Meta Blueprint",
     "https://www.facebook.com/business/learn"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على المحتوى والحملات والإعلانات المدفوعة"
  },
  "digital-marketing-course": {
   "name": "Digital Marketing",
@@ -1947,7 +1997,8 @@
     "Google Search Central: SEO Starter Guide",
     "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على تحسين محركات البحث وإعلانات جوجل والتحليلات"
  },
  "search-engine-optimization-training": {
   "name": "SEO",
@@ -1980,7 +2031,8 @@
     "Google Merchant Center Help",
     "https://support.google.com/merchants/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على المتاجر الإلكترونية وصفحات المنتجات والإعلانات"
  },
  "ai-marketing-course-in-dubai": {
   "name": "AI Marketing",
@@ -1994,7 +2046,8 @@
     "Google Skillshop",
     "https://skillshop.withgoogle.com/"
    ]
-  ]
+  ],
+  "arTagline": "تدريب عملي احترافي على المحتوى والتحليلات وروبوتات الدردشة بالذكاء الاصطناعي"
  },
  "social-media-optimization-course": {
   "name": "Social Media Optimization",

@@ -11,7 +11,7 @@ import LeadForm from '../../../../components/LeadForm';
 import LeadCaptureModal from '../../../../components/LeadCaptureModal';
 import ReadMoreSection from '../../../../components/ReadMoreSection';
 import CoursePath from '../../../../components/CoursePath';
-import { coursePath } from '../../../../lib/courseIntro';
+import { coursePage, coursePath } from '../../../../lib/courseIntro';
 import { getBusinessInfo, whatsappHref } from '../../../../lib/business';
 import { CATEGORY_AR, trainerAr } from '../../../../lib/arabic';
 import { decodeEntities, toParagraphs, toPlainText } from '../../../../lib/safeHtml';
@@ -163,7 +163,10 @@ export default async function ArabicCoursePage({ params }) {
               <Link href={`/courses/${slug}`} hrefLang="en" lang="en" className="hover:text-accent transition-colors">English</Link>
             </nav>
             <span className="eyebrow">انضم إلى ورش العمل المجانية</span>
-            <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.3] max-w-2xl mx-auto lg:mx-0">{t.name}</h1>
+            <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.3] max-w-2xl mx-auto lg:mx-0">{t.name.replace(/\s+في دبي\s*$/, '')}</h1>
+            {coursePage(slug).arTagline && (
+              <p className="mt-3 text-accent text-lg sm:text-xl font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed">{coursePage(slug).arTagline}</p>
+            )}
             <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0 leading-loose">{arabicSummary(t, trainers)}</p>
             {t.heroDescription && (
               <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0 leading-loose">{toPlainText(t.heroDescription)}</p>
