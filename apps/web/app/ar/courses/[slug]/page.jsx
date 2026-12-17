@@ -10,6 +10,8 @@ import FaqAccordion from '../../../../components/FaqAccordion';
 import LeadForm from '../../../../components/LeadForm';
 import LeadCaptureModal from '../../../../components/LeadCaptureModal';
 import ReadMoreSection from '../../../../components/ReadMoreSection';
+import CoursePath from '../../../../components/CoursePath';
+import { coursePath } from '../../../../lib/courseIntro';
 import { getBusinessInfo, whatsappHref } from '../../../../lib/business';
 import { CATEGORY_AR, trainerAr } from '../../../../lib/arabic';
 import { decodeEntities, toParagraphs, toPlainText } from '../../../../lib/safeHtml';
@@ -67,16 +69,18 @@ export async function generateMetadata({ params }) {
 }
 
 // Arabic answer-first summary built from the translation's own facts (see the English page).
-function arabicSummary(t) {
+function arabicSummary(t, trainers) {
   // Only real hours / modules figures (see the English page).
-  const hours = /ساع|hour/i.test(t.hours || '') ? (t.hours || '').match(/[\d٠-٩]+/)?.[0] : null;
+  const hours = /ساع|hour/i.test(t.hours || '') ? (t.hours || '').match(/[\d٠-٩]+(?:\s*[–-]\s*[\d٠-٩]+)?/)?.[0] : null;
   const modules = /وحد|module/i.test(t.modules || '') ? (t.modules || '').match(/[\d٠-٩]+/)?.[0] : null;
   const cert = t.certificateType ? t.certificateType.replace(/[.。]$/, '') : 'شهادة معتمدة من هيئة المعرفة والتنمية البشرية (KHDA)';
+  const names = trainers.map((tr) => tr.nameAr).join(' و');
   return [
-    `${t.name} من مركز أوربت للتدريب هي برنامج تدريبي عملي بإشراف مدرب محترف`,
+    `${t.name}${/دبي/.test(t.name) ? '' : ' في دبي'} من مركز أوربت للتدريب هي برنامج تدريبي عملي بإشراف مدرب محترف`,
     hours ? ` مدته ${hours} ساعة` : '',
     modules ? ` ويضم ${modules} وحدة تدريبية` : '',
-    '. تُقدَّم الدروس حضورياً في مركزنا في دبي أو أونلاين بشكل مباشر، في أيام الأسبوع أو عطلة نهاية الأسبوع',
+    names ? `، يقدّمه ${names}` : '',
+    '. تُقدَّم الدروس حضورياً في مركزنا في البرشاء 1 بدبي أو أونلاين بشكل مباشر، في أيام الأسبوع أو عطلة نهاية الأسبوع',
     `، ويحصل المتدرب بعد إتمام الدورة على ${cert}.`,
   ].join('');
 }
@@ -160,7 +164,7 @@ export default async function ArabicCoursePage({ params }) {
             </nav>
             <span className="eyebrow">انضم إلى ورش العمل المجانية</span>
             <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.3] max-w-2xl mx-auto lg:mx-0">{t.name}</h1>
-            <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0 leading-loose">{arabicSummary(t)}</p>
+            <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0 leading-loose">{arabicSummary(t, trainers)}</p>
             {t.heroDescription && (
               <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0 leading-loose">{toPlainText(t.heroDescription)}</p>
             )}
@@ -309,6 +313,13 @@ export default async function ArabicCoursePage({ params }) {
             </div>
           </section>
         )}
+
+        <CoursePath
+          path={coursePath(slug, arNames)}
+          base="/ar/courses"
+          title={<>ماذا تتعلم بعد <span className="text-accent">{t.name}</span>؟</>}
+          text={{ next: 'الخطوة التالية', before: 'يُفضَّل البدء بها' }}
+        />
 
         {related.length > 0 && (
           <section>

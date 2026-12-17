@@ -1,0 +1,1974 @@
+{
+ "revit-bim-training-course": {
+  "name": "Revit BIM",
+  "h1": "Revit BIM Course in Dubai: Hands-On Revit BIM Training",
+  "suits": "engineers, architects and MEP professionals who want to work as BIM Coordinators on UAE projects",
+  "next": [
+   "navisworks-course",
+   "dynamo-course"
+  ],
+  "before": [
+   "revit-courses",
+   "revit-architecture-training-course-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Revit",
+    "https://www.autodesk.com/products/revit/overview"
+   ],
+   [
+    "ISO 19650-1:2018 (iso.org)",
+    "https://www.iso.org/standard/68078.html"
+   ]
+  ]
+ },
+ "revit-architecture-training-course-dubai": {
+  "name": "Revit Architecture",
+  "h1": "Revit Architecture Course in Dubai",
+  "suits": "architects and civil engineers",
+  "next": [
+   "revit-bim-training-course",
+   "enscape-render-course",
+   "lumion-training-course-in-dubai",
+   "revit-facade-design-training-course-in-dubai"
+  ],
+  "before": [
+   "autocad-training-course-in-dubai-4",
+   "revit-courses",
+   "autodesk-forma-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Revit for Architecture",
+    "https://www.autodesk.com/products/revit/architecture"
+   ],
+   [
+    "Autodesk Certification (autodesk.com)",
+    "https://www.autodesk.com/certification/overview"
+   ]
+  ]
+ },
+ "autocad-training-course-in-dubai-4": {
+  "name": "AutoCAD",
+  "h1": "AutoCAD Course in Dubai: AutoCAD Training with Real Projects",
+  "suits": "architecture, civil, structural, MEP, interior design, and infrastructure professionals",
+  "next": [
+   "revit-architecture-training-course-dubai",
+   "autocad-civil-3d-training-course-in-dubai",
+   "autocad-mep-course-in-dubai",
+   "autocad-electrical-course",
+   "3ds-max-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk AutoCAD",
+    "https://www.autodesk.com/products/autocad/overview"
+   ],
+   [
+    "Autodesk Certification (autodesk.com)",
+    "https://www.autodesk.com/certification/overview"
+   ]
+  ]
+ },
+ "revit-facade-design-training-course-in-dubai": {
+  "name": "Revit Facade Design",
+  "h1": "Revit Facade Design Course in Dubai",
+  "suits": "architects and facade engineers",
+  "before": [
+   "revit-architecture-training-course-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Revit for Architecture",
+    "https://www.autodesk.com/products/revit/architecture"
+   ],
+   [
+    "Dubai Civil Defence",
+    "https://www.dcd.gov.ae/"
+   ]
+  ]
+ },
+ "autodesk-forma-course-in-dubai": {
+  "name": "Autodesk Forma",
+  "h1": "Autodesk Forma Course in Dubai",
+  "suits": "architects and urban designers working on early-stage massing",
+  "next": [
+   "revit-architecture-training-course-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Forma",
+    "https://www.autodesk.com/products/forma/overview"
+   ]
+  ]
+ },
+ "navisworks-course": {
+  "name": "Navisworks",
+  "h1": "Navisworks Course in Dubai: Hands-On Navisworks Training",
+  "suits": "BIM coordinators and MEP engineers",
+  "next": [
+   "bim-manager-training-program",
+   "bim-360-construction-cloud-course-in-dubai"
+  ],
+  "before": [
+   "revit-bim-training-course",
+   "revit-mep-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Navisworks",
+    "https://www.autodesk.com/products/navisworks/overview"
+   ],
+   [
+    "ISO 19650-1:2018 (iso.org)",
+    "https://www.iso.org/standard/68078.html"
+   ]
+  ]
+ },
+ "bim-standards-iso-19650-course-in-dubai": {
+  "name": "BIM Standards & ISO 19650",
+  "h1": "BIM Standards & ISO 19650 Course in Dubai",
+  "sources": [
+   [
+    "ISO 19650-1:2018 (iso.org)",
+    "https://www.iso.org/standard/68078.html"
+   ]
+  ]
+ },
+ "dynamo-course": {
+  "name": "Dynamo",
+  "h1": "Dynamo Course in Dubai: Dynamo Training with Real Projects",
+  "sources": [
+   [
+    "Dynamo BIM (official site)",
+    "https://dynamobim.org/"
+   ]
+  ]
+ },
+ "bim-360-construction-cloud-course-in-dubai": {
+  "name": "BIM 360",
+  "h1": "BIM 360 Course in Dubai: BIM 360 Training with Real Projects",
+  "next": [
+   "navisworks-course"
+  ],
+  "sources": [
+   [
+    "Autodesk Construction Cloud",
+    "https://construction.autodesk.com/"
+   ]
+  ]
+ },
+ "revit-courses": {
+  "name": "Revit",
+  "h1": "Revit Course in Dubai: Revit Training with Real Projects",
+  "next": [
+   "revit-architecture-training-course-dubai",
+   "revit-structure-training-in-dubai",
+   "revit-mep-training-course-in-dubai",
+   "revit-bim-training-course"
+  ],
+  "sources": [
+   [
+    "Autodesk Revit",
+    "https://www.autodesk.com/products/revit/overview"
+   ]
+  ]
+ },
+ "bim-manager-training-program": {
+  "name": "BIM Manager",
+  "h1": "BIM Manager Course in Dubai: Hands-On BIM Manager Training",
+  "next": [
+   "bim-standards-iso-19650-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "ISO 19650-1:2018 (iso.org)",
+    "https://www.iso.org/standard/68078.html"
+   ]
+  ]
+ },
+ "bentley-microstation-course-in-dubai": {
+  "name": "Bentley MicroStation",
+  "h1": "Bentley MicroStation Course in Dubai",
+  "next": [
+   "openroads-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Bentley MicroStation",
+    "https://www.bentley.com/software/microstation/"
+   ]
+  ]
+ },
+ "etabs-structure-course-training-in-dubai": {
+  "name": "ETABS",
+  "h1": "ETABS Course in Dubai: Hands-On ETABS Training",
+  "suits": "anyone with a civil or structural engineering background — no prior ETABS experience is required",
+  "next": [
+   "safe-structure-course-training-in-dubai",
+   "staad-pro-course",
+   "structural-bridge-design-course-in-dubai"
+  ],
+  "before": [
+   "revit-structure-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "CSI ETABS",
+    "https://www.csiamerica.com/products/etabs"
+   ],
+   [
+    "Dubai Municipality",
+    "https://www.dm.gov.ae/"
+   ]
+  ]
+ },
+ "staad-pro-course": {
+  "name": "STAAD Pro",
+  "h1": "STAAD Pro Course in Dubai: Hands-On STAAD Pro Training",
+  "suits": "civil engineers and structural engineers",
+  "next": [
+   "etabs-structure-course-training-in-dubai",
+   "sap2000-course"
+  ],
+  "sources": [
+   [
+    "Bentley STAAD",
+    "https://www.bentley.com/software/staad/"
+   ],
+   [
+    "Dubai Municipality",
+    "https://www.dm.gov.ae/"
+   ]
+  ]
+ },
+ "revit-structure-training-in-dubai": {
+  "name": "Revit Structure",
+  "h1": "Revit Structure Course in Dubai",
+  "suits": "anyone — no prior experience in Revit is required",
+  "next": [
+   "etabs-structure-course-training-in-dubai"
+  ],
+  "before": [
+   "revit-courses"
+  ],
+  "sources": [
+   [
+    "Autodesk Revit for Structural Engineering",
+    "https://www.autodesk.com/products/revit/structure"
+   ],
+   [
+    "Dubai Municipality",
+    "https://www.dm.gov.ae/"
+   ]
+  ]
+ },
+ "structural-bridge-design-course-in-dubai": {
+  "name": "Structural Bridge Design",
+  "h1": "Structural Bridge Design Course in Dubai",
+  "suits": "structural engineers who need bridge-specific analysis skills beyond general building structural software",
+  "before": [
+   "etabs-structure-course-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "Bentley OpenBridge Designer",
+    "https://www.bentley.com/software/openbridge-designer/"
+   ],
+   [
+    "Roads and Transport Authority (RTA)",
+    "https://www.rta.ae/"
+   ]
+  ]
+ },
+ "tekla-structure-training-in-dubai": {
+  "name": "Tekla Structures",
+  "h1": "Tekla Structures Course in Dubai",
+  "suits": "anyone — no prior Tekla Structures experience is required",
+  "next": [
+   "revit-structure-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "Trimble Tekla Structures",
+    "https://www.tekla.com/products/tekla-structures"
+   ]
+  ]
+ },
+ "sap2000-course": {
+  "name": "SAP2000",
+  "h1": "SAP2000 Course in Dubai: Hands-On SAP2000 Training",
+  "next": [
+   "etabs-structure-course-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "CSI SAP2000",
+    "https://www.csiamerica.com/products/sap2000"
+   ]
+  ]
+ },
+ "robot-structural-analysis-course-in-dubai": {
+  "name": "Robot Structural Analysis",
+  "h1": "Robot Structural Analysis Course in Dubai",
+  "next": [
+   "revit-structure-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Robot Structural Analysis Professional",
+    "https://www.autodesk.com/products/robot-structural-analysis/overview"
+   ]
+  ]
+ },
+ "safe-structure-course-training-in-dubai": {
+  "name": "CSI SAFE",
+  "h1": "CSI SAFE Course in Dubai: Hands-On CSI SAFE Training",
+  "next": [
+   "etabs-structure-course-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "CSI SAFE",
+    "https://www.csiamerica.com/products/safe"
+   ]
+  ]
+ },
+ "revit-mep-training-course-in-dubai": {
+  "name": "Revit MEP",
+  "h1": "Revit MEP Course in Dubai: Hands-On Revit MEP Training",
+  "suits": "anyone — no prior experience with Revit MEP is required to enrol",
+  "next": [
+   "autocad-mep-course-in-dubai",
+   "navisworks-course"
+  ],
+  "before": [
+   "revit-courses"
+  ],
+  "sources": [
+   [
+    "Autodesk Revit for MEP Engineering",
+    "https://www.autodesk.com/products/revit/mep"
+   ],
+   [
+    "Dubai Electricity & Water Authority (DEWA)",
+    "https://www.dewa.gov.ae/"
+   ]
+  ]
+ },
+ "autocad-electrical-course": {
+  "name": "AutoCAD Electrical",
+  "h1": "AutoCAD Electrical Course in Dubai",
+  "next": [
+   "dialux-course-in-dubai"
+  ],
+  "before": [
+   "autocad-training-course-in-dubai-4"
+  ],
+  "sources": [
+   [
+    "AutoCAD Electrical toolset (Autodesk)",
+    "https://www.autodesk.com/products/autocad/included-toolsets/autocad-electrical"
+   ],
+   [
+    "Dubai Electricity & Water Authority (DEWA)",
+    "https://www.dewa.gov.ae/"
+   ]
+  ]
+ },
+ "autocad-mep-course-in-dubai": {
+  "name": "AutoCAD MEP",
+  "h1": "AutoCAD MEP Course in Dubai: Hands-On AutoCAD MEP Training",
+  "next": [
+   "revit-mep-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "AutoCAD MEP toolset (Autodesk)",
+    "https://www.autodesk.com/products/autocad/included-toolsets/autocad-mep"
+   ]
+  ]
+ },
+ "dialux-course-in-dubai": {
+  "name": "DIALux",
+  "h1": "DIALux Course in Dubai: Hands-On DIALux Training",
+  "next": [
+   "revit-mep-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "DIALux (official site)",
+    "https://www.dialux.com/en-GB/"
+   ]
+  ]
+ },
+ "autocad-civil-3d-training-course-in-dubai": {
+  "name": "Civil 3D",
+  "h1": "Civil 3D Course in Dubai: Civil 3D Training with Real Projects",
+  "suits": "civil engineers and surveyors",
+  "next": [
+   "infraworks-course-in-dubai",
+   "autodesk-vehicle-tracking-course-in-dubai",
+   "revit-infrastructure-training-course-in-dubai"
+  ],
+  "before": [
+   "autocad-training-course-in-dubai-4"
+  ],
+  "sources": [
+   [
+    "Autodesk Civil 3D",
+    "https://www.autodesk.com/products/civil-3d/overview"
+   ],
+   [
+    "Roads and Transport Authority (RTA)",
+    "https://www.rta.ae/"
+   ]
+  ]
+ },
+ "esri-arcgis-course": {
+  "name": "ArcGIS",
+  "h1": "ArcGIS Course in Dubai: ArcGIS Training with Real Projects",
+  "suits": "mapping professionals and environmental analysts",
+  "next": [
+   "qgis-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Esri ArcGIS Pro",
+    "https://www.esri.com/en-us/arcgis/products/arcgis-pro/overview"
+   ]
+  ]
+ },
+ "revit-infrastructure-course-in-dubai-2": {
+  "name": "Infrastructure BIM",
+  "h1": "Infrastructure BIM Course in Dubai",
+  "next": [
+   "autocad-civil-3d-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Civil 3D",
+    "https://www.autodesk.com/products/civil-3d/overview"
+   ]
+  ]
+ },
+ "revit-infrastructure-training-course-in-dubai": {
+  "name": "Revit Infrastructure",
+  "h1": "Revit Infrastructure Course in Dubai",
+  "sources": [
+   [
+    "Autodesk Revit",
+    "https://www.autodesk.com/products/revit/overview"
+   ]
+  ]
+ },
+ "openroads-course-in-dubai": {
+  "name": "Bentley OpenRoads",
+  "h1": "Bentley OpenRoads Course in Dubai",
+  "next": [
+   "openflows-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Bentley OpenRoads Designer",
+    "https://www.bentley.com/software/openroads-designer/"
+   ]
+  ]
+ },
+ "openflows-course-in-dubai": {
+  "name": "Bentley OpenFlows",
+  "h1": "Bentley OpenFlows Course in Dubai",
+  "sources": [
+   [
+    "Bentley Systems (official site)",
+    "https://www.bentley.com/"
+   ]
+  ]
+ },
+ "qgis-course-in-dubai": {
+  "name": "QGIS",
+  "h1": "QGIS Course in Dubai: QGIS Training with Real Projects",
+  "next": [
+   "esri-arcgis-course"
+  ],
+  "sources": [
+   [
+    "QGIS (official site)",
+    "https://qgis.org/"
+   ]
+  ]
+ },
+ "autodesk-vehicle-tracking-course-in-dubai": {
+  "name": "Vehicle Tracking",
+  "h1": "Vehicle Tracking Course in Dubai",
+  "next": [
+   "autocad-civil-3d-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Vehicle Tracking",
+    "https://www.autodesk.com/products/vehicle-tracking/overview"
+   ]
+  ]
+ },
+ "infraworks-course-in-dubai": {
+  "name": "Autodesk InfraWorks",
+  "h1": "Autodesk InfraWorks Course in Dubai",
+  "next": [
+   "autocad-civil-3d-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk InfraWorks",
+    "https://www.autodesk.com/products/infraworks/overview"
+   ]
+  ]
+ },
+ "3ds-max-training-course-in-dubai": {
+  "name": "3ds Max",
+  "h1": "3ds Max Course in Dubai: Hands-On 3ds Max Training",
+  "suits": "anyone — no prior experience in 3ds Max is required to enroll",
+  "next": [
+   "vray-training-course-in-dubai"
+  ],
+  "before": [
+   "autocad-training-course-in-dubai-4",
+   "interior-design-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk 3ds Max",
+    "https://www.autodesk.com/products/3ds-max/overview"
+   ],
+   [
+    "Chaos: V-Ray",
+    "https://www.chaos.com/vray"
+   ]
+  ]
+ },
+ "interior-design-training-course-in-dubai": {
+  "name": "Interior Design",
+  "h1": "Interior Design Course in Dubai",
+  "next": [
+   "3ds-max-training-course-in-dubai",
+   "sketchup-training-course-in-dubai",
+   "interior-design-certified-diploma-course-dubai",
+   "autocad-training-course-in-dubai-4"
+  ],
+  "sources": [
+   [
+    "Dubai Municipality",
+    "https://www.dm.gov.ae/"
+   ],
+   [
+    "SketchUp",
+    "https://www.sketchup.com/"
+   ]
+  ]
+ },
+ "interior-design-certified-diploma-course-dubai": {
+  "name": "Interior Design Diploma",
+  "h1": "Interior Design Diploma Course in Dubai",
+  "suits": "anyone who wants to become a professional interior designer — not just learn one piece of software",
+  "next": [
+   "3ds-max-training-course-in-dubai",
+   "lumion-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Dubai Municipality",
+    "https://www.dm.gov.ae/"
+   ],
+   [
+    "Autodesk AutoCAD",
+    "https://www.autodesk.com/products/autocad/overview"
+   ]
+  ]
+ },
+ "lumion-training-course-in-dubai": {
+  "name": "Lumion",
+  "h1": "Lumion Course in Dubai: Hands-On Lumion Training",
+  "suits": "architects and interior designers",
+  "next": [
+   "twinmotion-course-in-dubai"
+  ],
+  "before": [
+   "revit-architecture-training-course-dubai",
+   "sketchup-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Lumion",
+    "https://lumion.com/"
+   ]
+  ]
+ },
+ "grasshopper-course-in-dubai": {
+  "name": "Grasshopper",
+  "h1": "Grasshopper Course in Dubai: Hands-On Grasshopper Training",
+  "next": [
+   "rhino-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Grasshopper in Rhino (official site)",
+    "https://www.rhino3d.com/features/grasshopper/"
+   ]
+  ]
+ },
+ "rhino-course-in-dubai": {
+  "name": "Rhino",
+  "h1": "Rhino Course in Dubai: Rhino Training with Real Projects",
+  "next": [
+   "grasshopper-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Rhino (official site)",
+    "https://www.rhino3d.com/"
+   ]
+  ]
+ },
+ "allplan-course-in-dubai": {
+  "name": "Allplan",
+  "h1": "Allplan Course in Dubai: Allplan Training with Real Projects",
+  "next": [
+   "revit-structure-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "Allplan (official site)",
+    "https://www.allplan.com/"
+   ]
+  ]
+ },
+ "sketchup-training-course-in-dubai": {
+  "name": "SketchUp",
+  "h1": "SketchUp Course in Dubai: Hands-On SketchUp Training",
+  "next": [
+   "lumion-training-course-in-dubai",
+   "vray-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "SketchUp (official site)",
+    "https://www.sketchup.com/"
+   ]
+  ]
+ },
+ "enscape-render-course": {
+  "name": "Enscape",
+  "h1": "Enscape Course in Dubai: Enscape Training with Real Projects",
+  "next": [
+   "lumion-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Chaos Enscape",
+    "https://www.chaos.com/enscape"
+   ]
+  ]
+ },
+ "vectorworks-course": {
+  "name": "Vectorworks",
+  "h1": "Vectorworks Course in Dubai: Hands-On Vectorworks Training",
+  "next": [
+   "sketchup-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Vectorworks (official site)",
+    "https://www.vectorworks.net/"
+   ]
+  ]
+ },
+ "vray-training-course-in-dubai": {
+  "name": "V-Ray",
+  "h1": "V-Ray Course in Dubai: V-Ray Training with Real Projects",
+  "next": [
+   "3ds-max-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Chaos V-Ray",
+    "https://www.chaos.com/vray"
+   ]
+  ]
+ },
+ "archicad-course": {
+  "name": "ArchiCAD",
+  "h1": "ArchiCAD Course in Dubai: ArchiCAD Training with Real Projects",
+  "next": [
+   "revit-architecture-training-course-dubai"
+  ],
+  "sources": [
+   [
+    "Graphisoft Archicad",
+    "https://www.graphisoft.com/solutions/archicad/"
+   ]
+  ]
+ },
+ "twinmotion-course-in-dubai": {
+  "name": "Twinmotion",
+  "h1": "Twinmotion Course in Dubai: Hands-On Twinmotion Training",
+  "next": [
+   "enscape-render-course"
+  ],
+  "sources": [
+   [
+    "Twinmotion (official site)",
+    "https://www.twinmotion.com/"
+   ]
+  ]
+ },
+ "quantity-surveying-course": {
+  "name": "Quantity Surveying",
+  "h1": "Quantity Surveying Course in Dubai",
+  "suits": "anyone working in or entering the construction sector — no prior QS experience is required",
+  "next": [
+   "quantity-estimation-course",
+   "cost-x-training-course-in-dubai",
+   "planswift-course",
+   "primavera-course-in-dubai-2"
+  ],
+  "sources": [
+   [
+    "RICS (Royal Institution of Chartered Surveyors)",
+    "https://www.rics.org/"
+   ]
+  ]
+ },
+ "quantity-estimation-course": {
+  "name": "Quantity Estimation",
+  "h1": "Quantity Estimation Course in Dubai",
+  "suits": "construction professionals and beginners alike",
+  "next": [
+   "quantity-surveying-course"
+  ],
+  "sources": [
+   [
+    "Dubai Municipality",
+    "https://www.dm.gov.ae/"
+   ]
+  ]
+ },
+ "primavera-course-in-dubai-2": {
+  "name": "Primavera P6",
+  "h1": "Primavera P6 Course in Dubai: Hands-On Primavera P6 Training",
+  "suits": "planning engineers and project managers",
+  "next": [
+   "microsoft-project-course"
+  ],
+  "before": [
+   "quantity-surveying-course"
+  ],
+  "sources": [
+   [
+    "Oracle Primavera P6",
+    "https://www.oracle.com/construction-engineering/primavera-p6/"
+   ],
+   [
+    "Project Management Institute (PMI)",
+    "https://www.pmi.org/"
+   ]
+  ]
+ },
+ "cost-x-training-course-in-dubai": {
+  "name": "CostX",
+  "h1": "CostX Course in Dubai: CostX Training with Real Projects",
+  "next": [
+   "planswift-course"
+  ],
+  "sources": [
+   [
+    "RIB CostX",
+    "https://www.rib-software.com/en/rib-costx"
+   ]
+  ]
+ },
+ "planswift-course": {
+  "name": "PlanSwift",
+  "h1": "PlanSwift Course in Dubai: Hands-On PlanSwift Training",
+  "next": [
+   "cost-x-training-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "PlanSwift (official site)",
+    "https://www.planswift.com/"
+   ]
+  ]
+ },
+ "microsoft-project-course": {
+  "name": "MS Project",
+  "h1": "MS Project Course in Dubai: Hands-On MS Project Training",
+  "next": [
+   "primavera-course-in-dubai-2"
+  ],
+  "sources": [
+   [
+    "Microsoft Project",
+    "https://www.microsoft.com/en-us/microsoft-365/project/project-management-software"
+   ]
+  ]
+ },
+ "3d-printing-course": {
+  "name": "3D Printing",
+  "h1": "3D Printing Course in Dubai: Hands-On 3D Printing Training",
+  "suits": "beginners, engineers, architects, product designers, and students",
+  "next": [
+   "fusion-360-training-course-in-dubai"
+  ],
+  "before": [
+   "solidworks-course-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Fusion",
+    "https://www.autodesk.com/products/fusion-360/overview"
+   ],
+   [
+    "ISO/ASTM 52900:2021, additive manufacturing (iso.org)",
+    "https://www.iso.org/standard/74514.html"
+   ]
+  ]
+ },
+ "solidworks-course-dubai": {
+  "name": "SolidWorks",
+  "h1": "SolidWorks Course in Dubai: Hands-On SolidWorks Training",
+  "suits": "mechanical engineers and product designers",
+  "next": [
+   "fusion-360-training-course-in-dubai",
+   "3d-printing-course"
+  ],
+  "before": [
+   "autodesk-inventor-course"
+  ],
+  "sources": [
+   [
+    "Dassault Systèmes SOLIDWORKS",
+    "https://www.solidworks.com/"
+   ]
+  ]
+ },
+ "autodesk-inventor-course": {
+  "name": "Autodesk Inventor",
+  "h1": "Autodesk Inventor Course in Dubai",
+  "next": [
+   "autodesk-vault-plm-course-in-dubai",
+   "solidworks-course-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Inventor",
+    "https://www.autodesk.com/products/inventor/overview"
+   ]
+  ]
+ },
+ "creo-parametric-course": {
+  "name": "Creo Parametric",
+  "h1": "Creo Parametric Course in Dubai",
+  "next": [
+   "catia-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "PTC Creo Parametric",
+    "https://www.ptc.com/en/products/creo/parametric"
+   ]
+  ]
+ },
+ "autodesk-vault-plm-course-in-dubai": {
+  "name": "Autodesk Vault",
+  "h1": "Autodesk Vault Course in Dubai",
+  "next": [
+   "autodesk-inventor-course"
+  ],
+  "sources": [
+   [
+    "Autodesk Vault",
+    "https://www.autodesk.com/products/vault/overview"
+   ]
+  ]
+ },
+ "catia-course-in-dubai": {
+  "name": "CATIA",
+  "h1": "CATIA Course in Dubai: CATIA Training with Real Projects",
+  "next": [
+   "creo-parametric-course"
+  ],
+  "sources": [
+   [
+    "Dassault Systèmes CATIA",
+    "https://www.3ds.com/products/catia"
+   ]
+  ]
+ },
+ "fusion-360-training-course-in-dubai": {
+  "name": "Fusion 360",
+  "h1": "Fusion 360 Course in Dubai: Hands-On Fusion 360 Training",
+  "next": [
+   "solidworks-course-dubai",
+   "3d-printing-course"
+  ],
+  "sources": [
+   [
+    "Autodesk Fusion",
+    "https://www.autodesk.com/products/fusion-360/overview"
+   ]
+  ]
+ },
+ "solar-professional-course": {
+  "name": "Solar PV",
+  "h1": "Solar PV Course in Dubai: Hands-On Solar PV Training",
+  "next": [
+   "solar-technician-training-course",
+   "pvsyst-course-in-dubai",
+   "autocad-electrical-course"
+  ],
+  "sources": [
+   [
+    "Shams Dubai solar programme (DEWA)",
+    "https://www.dewa.gov.ae/en/consumer/solar-community/shams-dubai"
+   ],
+   [
+    "International Electrotechnical Commission (IEC)",
+    "https://www.iec.ch/"
+   ]
+  ]
+ },
+ "solar-technician-training-course": {
+  "name": "Solar Technician",
+  "h1": "Solar Technician Course in Dubai",
+  "next": [
+   "solar-professional-course"
+  ],
+  "sources": [
+   [
+    "Shams Dubai solar programme (DEWA)",
+    "https://www.dewa.gov.ae/en/consumer/solar-community/shams-dubai"
+   ]
+  ]
+ },
+ "pvsyst-course-in-dubai": {
+  "name": "PVsyst",
+  "h1": "PVsyst Course in Dubai: PVsyst Training with Real Projects",
+  "next": [
+   "solar-professional-course"
+  ],
+  "sources": [
+   [
+    "PVsyst (official site)",
+    "https://www.pvsyst.com/"
+   ]
+  ]
+ },
+ "ccna-course-in-dubai": {
+  "name": "CCNA",
+  "h1": "CCNA Course in Dubai: CCNA Training from Beginner to Advanced",
+  "suits": "IT professionals and fresh graduates",
+  "next": [
+   "ccna-200-301-exam-preparation-course-dubai",
+   "ccnp-course-in-dubai",
+   "fortinet-fortigate-firewall-course-in-dubai"
+  ],
+  "before": [
+   "essential-networking-course",
+   "cisco-certification-training",
+   "comptia-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Cisco CCNA certification",
+    "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html"
+   ],
+   [
+    "Cisco CCNA 200-301 exam page",
+    "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html"
+   ]
+  ]
+ },
+ "cctv-training-in-dubai": {
+  "name": "CCTV",
+  "h1": "CCTV Course in Dubai: CCTV Training from Beginner to Advanced",
+  "suits": "aspiring security technicians and IT professionals",
+  "next": [
+   "essential-networking-course"
+  ],
+  "sources": [
+   [
+    "Security Industry Regulatory Agency (SIRA)",
+    "https://www.sira.gov.ae/"
+   ]
+  ]
+ },
+ "fortinet-fortigate-firewall-course-in-dubai": {
+  "name": "Fortinet FortiGate",
+  "h1": "Fortinet FortiGate Course in Dubai",
+  "suits": "beginners with no firewall experience and IT professionals moving into network security",
+  "next": [
+   "comptia-course-in-dubai"
+  ],
+  "before": [
+   "ccna-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Fortinet Training Institute",
+    "https://training.fortinet.com/"
+   ],
+   [
+    "Fortinet certification programme",
+    "https://www.fortinet.com/training/certification"
+   ]
+  ]
+ },
+ "ccnp-course-in-dubai": {
+  "name": "CCNP",
+  "h1": "CCNP Course in Dubai: CCNP Training with Real Projects",
+  "next": [
+   "ccnp-encor-350-401-preparation-course-dubai"
+  ],
+  "sources": [
+   [
+    "Cisco CCNP Enterprise certification",
+    "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html"
+   ]
+  ]
+ },
+ "cisco-certification-training": {
+  "name": "Cisco Certification",
+  "h1": "Cisco Certification Course in Dubai",
+  "next": [
+   "ccna-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Cisco certifications",
+    "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html"
+   ]
+  ]
+ },
+ "oracle-database-course": {
+  "name": "Oracle Database",
+  "h1": "Oracle Database Course in Dubai",
+  "next": [
+   "oracle-server-course"
+  ],
+  "sources": [
+   [
+    "Oracle Database",
+    "https://www.oracle.com/database/"
+   ]
+  ]
+ },
+ "linux-server-course-in-dubai": {
+  "name": "Linux Server",
+  "h1": "Linux Server Course in Dubai: Hands-On Linux Server Training",
+  "next": [
+   "vps-server-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Ubuntu Server documentation",
+    "https://documentation.ubuntu.com/server/"
+   ]
+  ]
+ },
+ "aws-server-course-in-dubai": {
+  "name": "AWS Server",
+  "h1": "AWS Server Course in Dubai: Hands-On AWS Server Training",
+  "next": [
+   "azure-server-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Amazon EC2 documentation (AWS)",
+    "https://docs.aws.amazon.com/ec2/"
+   ]
+  ]
+ },
+ "essential-networking-course": {
+  "name": "Essential Networking",
+  "h1": "Essential Networking Course in Dubai",
+  "next": [
+   "ccna-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Cisco CCNA certification",
+    "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html"
+   ]
+  ]
+ },
+ "oracle-server-course": {
+  "name": "Oracle Server",
+  "h1": "Oracle Server Course in Dubai: Hands-On Oracle Server Training",
+  "next": [
+   "oracle-database-course"
+  ],
+  "sources": [
+   [
+    "Oracle Database documentation",
+    "https://docs.oracle.com/en/database/oracle/oracle-database/index.html"
+   ]
+  ]
+ },
+ "azure-server-course-in-dubai": {
+  "name": "Azure Server",
+  "h1": "Azure Server Course in Dubai: Hands-On Azure Server Training",
+  "next": [
+   "aws-server-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Microsoft Certified: Azure Administrator Associate (AZ-104)",
+    "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/"
+   ]
+  ]
+ },
+ "comptia-course-in-dubai": {
+  "name": "CompTIA",
+  "h1": "CompTIA Course in Dubai: CompTIA Training with Real Projects",
+  "next": [
+   "ccna-course-in-dubai",
+   "windows-server-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "CompTIA certifications",
+    "https://www.comptia.org/en-us/certifications/"
+   ]
+  ]
+ },
+ "windows-server-course-in-dubai": {
+  "name": "Windows Server",
+  "h1": "Windows Server Course in Dubai",
+  "next": [
+   "linux-server-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Windows Server documentation (Microsoft Learn)",
+    "https://learn.microsoft.com/en-us/windows-server/"
+   ]
+  ]
+ },
+ "ccna-200-301-exam-preparation-course-dubai": {
+  "name": "CCNA 200-301 Exam Prep",
+  "h1": "CCNA 200-301 Exam Prep Course in Dubai",
+  "next": [
+   "ccnp-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Cisco CCNA 200-301 exam page",
+    "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html"
+   ]
+  ]
+ },
+ "ccnp-encor-350-401-preparation-course-dubai": {
+  "name": "CCNP ENCOR",
+  "h1": "CCNP ENCOR Course in Dubai: Hands-On CCNP ENCOR Training",
+  "next": [
+   "ccnp-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Cisco ENCOR 350-401 exam page",
+    "https://www.cisco.com/site/us/en/learn/training-certifications/exams/encor.html"
+   ]
+  ]
+ },
+ "vps-server-course-in-dubai": {
+  "name": "VPS Server",
+  "h1": "VPS Server Course in Dubai: Hands-On VPS Server Training",
+  "next": [
+   "aws-server-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Ubuntu Server documentation",
+    "https://documentation.ubuntu.com/server/"
+   ]
+  ]
+ },
+ "power-bi-course": {
+  "name": "Power BI",
+  "h1": "Power BI Course in Dubai: Power BI Training with Real Projects",
+  "suits": "data analysts and reporting specialists",
+  "next": [
+   "data-analytics-training-course"
+  ],
+  "before": [
+   "advance-excel-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
+    "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
+   ],
+   [
+    "Microsoft Learn: Power BI documentation",
+    "https://learn.microsoft.com/en-us/power-bi/"
+   ]
+  ]
+ },
+ "data-analytics-training-course": {
+  "name": "Data Analytics",
+  "h1": "Data Analytics Course in Dubai",
+  "suits": "anyone — no data or programming background is required to start",
+  "next": [
+   "python-course-in-dubai",
+   "power-bi-course"
+  ],
+  "sources": [
+   [
+    "Microsoft Certified: Power BI Data Analyst Associate (PL-300)",
+    "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/"
+   ]
+  ]
+ },
+ "ai-prompt-engineering-course": {
+  "name": "AI Prompt Engineering",
+  "h1": "AI Prompt Engineering Course in Dubai",
+  "suits": "complete beginners to AI tools and marketing, customer service and operations professionals",
+  "next": [
+   "ai-llm-course-in-dubai"
+  ],
+  "before": [
+   "chat-gpt-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "OpenAI: Prompt engineering guide",
+    "https://platform.openai.com/docs/guides/prompt-engineering"
+   ],
+   [
+    "UAE National AI programme (ai.gov.ae)",
+    "https://ai.gov.ae/"
+   ]
+  ]
+ },
+ "microsoft-office-advance-course": {
+  "name": "Microsoft Office",
+  "h1": "Microsoft Office Course in Dubai",
+  "next": [
+   "advance-excel-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Microsoft 365 help and training",
+    "https://support.microsoft.com/en-us/microsoft-365"
+   ]
+  ]
+ },
+ "chat-gpt-course-in-dubai": {
+  "name": "ChatGPT",
+  "h1": "ChatGPT Course in Dubai: Hands-On ChatGPT Training",
+  "next": [
+   "ai-prompt-engineering-course"
+  ],
+  "sources": [
+   [
+    "OpenAI Help Center: ChatGPT",
+    "https://help.openai.com/en/collections/3742473-chatgpt"
+   ]
+  ]
+ },
+ "ai-llm-course-in-dubai": {
+  "name": "AI LLM",
+  "h1": "AI LLM Course in Dubai: AI LLM Training with Real Projects",
+  "next": [
+   "python-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "OpenAI API documentation",
+    "https://platform.openai.com/docs/overview"
+   ]
+  ]
+ },
+ "advance-excel-course-in-dubai": {
+  "name": "Advanced Excel",
+  "h1": "Advanced Excel Course in Dubai",
+  "next": [
+   "power-bi-course"
+  ],
+  "sources": [
+   [
+    "Microsoft Excel help and learning",
+    "https://support.microsoft.com/en-us/excel"
+   ]
+  ]
+ },
+ "website-development-course": {
+  "name": "Website Development",
+  "h1": "Website Development Course in Dubai",
+  "suits": "fresh graduates and career changers",
+  "next": [
+   "wordpress-development-training",
+   "html-web-development-course"
+  ],
+  "sources": [
+   [
+    "MDN Web Docs: Learn web development",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+   ],
+   [
+    "W3C Web Content Accessibility Guidelines (WCAG)",
+    "https://www.w3.org/WAI/standards-guidelines/wcag/"
+   ]
+  ]
+ },
+ "python-course-in-dubai": {
+  "name": "Python",
+  "h1": "Python Course in Dubai: Hands-On Python Training",
+  "suits": "fresh graduates and working professionals",
+  "next": [
+   "python-django-web-development",
+   "python-flask-web-development",
+   "data-analytics-training-course"
+  ],
+  "sources": [
+   [
+    "Python Software Foundation",
+    "https://www.python.org/"
+   ],
+   [
+    "Python tutorial (python.org)",
+    "https://docs.python.org/3/tutorial/"
+   ]
+  ]
+ },
+ "fintech-development-course-in-dubai": {
+  "name": "Fintech Development",
+  "h1": "Fintech Development Course in Dubai",
+  "suits": "software developers and IT specialists and finance professionals moving into technology",
+  "next": [
+   "python-course-in-dubai",
+   "swift-banking-operations-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Central Bank of the UAE",
+    "https://www.centralbank.ae/en/"
+   ],
+   [
+    "DIFC",
+    "https://www.difc.ae/"
+   ]
+  ]
+ },
+ "game-development-course-in-dubai": {
+  "name": "Game Development",
+  "h1": "Game Development Course in Dubai",
+  "next": [
+   "c-course",
+   "blender-3d-animation-course-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "Unity documentation",
+    "https://docs.unity.com/"
+   ]
+  ]
+ },
+ "vibe-coding-course": {
+  "name": "Vibe Coding",
+  "h1": "Vibe Coding Course in Dubai: Hands-On Vibe Coding Training",
+  "next": [
+   "ai-web-development-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "GitHub Copilot documentation",
+    "https://docs.github.com/en/copilot"
+   ]
+  ]
+ },
+ "python-flask-web-development": {
+  "name": "Flask",
+  "h1": "Flask Course in Dubai: Hands-On Flask Training",
+  "next": [
+   "python-django-web-development"
+  ],
+  "sources": [
+   [
+    "Flask documentation",
+    "https://flask.palletsprojects.com/"
+   ]
+  ]
+ },
+ "mern-stack-course-in-dubai": {
+  "name": "MERN Stack",
+  "h1": "MERN Stack Course in Dubai: Hands-On MERN Stack Training",
+  "next": [
+   "react-js-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "MongoDB: MERN stack",
+    "https://www.mongodb.com/resources/languages/mern-stack"
+   ]
+  ]
+ },
+ "wordpress-development-training": {
+  "name": "WordPress Development",
+  "h1": "WordPress Development Course in Dubai",
+  "next": [
+   "webflow-development-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "WordPress developer resources",
+    "https://developer.wordpress.org/"
+   ]
+  ]
+ },
+ "c-course": {
+  "name": "C++",
+  "h1": "C++ Course in Dubai: C++ Training from Beginner to Advanced",
+  "next": [
+   "game-development-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Standard C++ Foundation",
+    "https://isocpp.org/"
+   ]
+  ]
+ },
+ "php-laravel-course-in-dubai": {
+  "name": "PHP Laravel",
+  "h1": "PHP Laravel Course in Dubai: Hands-On PHP Laravel Training",
+  "next": [
+   "wordpress-development-training"
+  ],
+  "sources": [
+   [
+    "Laravel documentation",
+    "https://laravel.com/docs"
+   ]
+  ]
+ },
+ "javascript-course": {
+  "name": "JavaScript",
+  "h1": "JavaScript Course in Dubai: Hands-On JavaScript Training",
+  "next": [
+   "react-js-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "MDN Web Docs: JavaScript",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+   ]
+  ]
+ },
+ "node-js-course-in-dubai": {
+  "name": "Node.js",
+  "h1": "Node.js Course in Dubai: Hands-On Node.js Training",
+  "next": [
+   "mern-stack-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Node.js (official site)",
+    "https://nodejs.org/en"
+   ]
+  ]
+ },
+ "vue-js-course-in-dubai": {
+  "name": "Vue.js",
+  "h1": "Vue.js Course in Dubai: Vue.js Training with Real Projects",
+  "next": [
+   "javascript-course"
+  ],
+  "sources": [
+   [
+    "Vue.js guide",
+    "https://vuejs.org/guide/introduction.html"
+   ]
+  ]
+ },
+ "framer-development-course-in-dubai": {
+  "name": "Framer Development",
+  "h1": "Framer Development Course in Dubai",
+  "next": [
+   "webflow-development-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Framer (official site)",
+    "https://www.framer.com/"
+   ]
+  ]
+ },
+ "ai-web-development-course-in-dubai": {
+  "name": "AI Web Development",
+  "h1": "AI Web Development Course in Dubai",
+  "next": [
+   "vibe-coding-course"
+  ],
+  "sources": [
+   [
+    "MDN Web Docs: Learn web development",
+    "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+   ]
+  ]
+ },
+ "react-js-course-in-dubai": {
+  "name": "React.js",
+  "h1": "React.js Course in Dubai: Hands-On React.js Training",
+  "next": [
+   "node-js-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "React documentation",
+    "https://react.dev/"
+   ]
+  ]
+ },
+ "html-web-development-course": {
+  "name": "HTML & CSS",
+  "h1": "HTML & CSS Course in Dubai: Hands-On HTML & CSS Training",
+  "next": [
+   "javascript-course"
+  ],
+  "sources": [
+   [
+    "MDN Web Docs: HTML",
+    "https://developer.mozilla.org/en-US/docs/Web/HTML"
+   ]
+  ]
+ },
+ "odoo-development-course-in-dubai": {
+  "name": "Odoo Development",
+  "h1": "Odoo Development Course in Dubai",
+  "next": [
+   "odoo-accounting-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Odoo developer documentation",
+    "https://www.odoo.com/documentation/latest/developer.html"
+   ]
+  ]
+ },
+ "webflow-development-course-in-dubai": {
+  "name": "Webflow Development",
+  "h1": "Webflow Development Course in Dubai",
+  "next": [
+   "framer-development-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Webflow University",
+    "https://university.webflow.com/"
+   ]
+  ]
+ },
+ "python-django-web-development": {
+  "name": "Django",
+  "h1": "Django Course in Dubai: Django Training with Real Projects",
+  "next": [
+   "python-flask-web-development"
+  ],
+  "sources": [
+   [
+    "Django documentation",
+    "https://docs.djangoproject.com/en/stable/"
+   ]
+  ]
+ },
+ "graphic-design-training-in-dubai": {
+  "name": "Graphic Design",
+  "h1": "Graphic Design Course in Dubai",
+  "suits": "beginners and marketing professionals",
+  "next": [
+   "photoshop-course-in-dubai",
+   "illustrator-course-in-dubai",
+   "adobe-indesign-course-in-dubai"
+  ],
+  "before": [
+   "canva-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Adobe Creative Cloud",
+    "https://www.adobe.com/creativecloud.html"
+   ]
+  ]
+ },
+ "video-editing-course": {
+  "name": "Video Editing",
+  "h1": "Video Editing Course in Dubai: Hands-On Video Editing Training",
+  "suits": "both complete beginners and professionals looking to upgrade their skills",
+  "next": [
+   "premiere-pro-course-in-dubai"
+  ],
+  "before": [
+   "camtasia-course"
+  ],
+  "sources": [
+   [
+    "Adobe Premiere",
+    "https://www.adobe.com/products/premiere.html"
+   ],
+   [
+    "Adobe Help: What's new in Premiere",
+    "https://helpx.adobe.com/premiere-pro/using/whats-new.html"
+   ]
+  ]
+ },
+ "blender-3d-animation-course-training-in-dubai": {
+  "name": "Blender",
+  "h1": "Blender Course in Dubai: Hands-On Blender Training",
+  "next": [
+   "autodesk-maya-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Blender (official site)",
+    "https://www.blender.org/"
+   ]
+  ]
+ },
+ "coreldraw-course": {
+  "name": "CorelDRAW",
+  "h1": "CorelDRAW Course in Dubai: Hands-On CorelDRAW Training",
+  "next": [
+   "illustrator-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "CorelDRAW (official site)",
+    "https://www.coreldraw.com/en/"
+   ]
+  ]
+ },
+ "adobe-xd-course-in-dubai": {
+  "name": "Adobe XD",
+  "h1": "Adobe XD Course in Dubai: Adobe XD Training with Real Projects",
+  "next": [
+   "figma-ui-ux-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Adobe XD help",
+    "https://helpx.adobe.com/support/xd.html"
+   ]
+  ]
+ },
+ "camtasia-course": {
+  "name": "Camtasia",
+  "h1": "Camtasia Course in Dubai: Hands-On Camtasia Training",
+  "next": [
+   "video-editing-course"
+  ],
+  "sources": [
+   [
+    "TechSmith Camtasia",
+    "https://www.techsmith.com/camtasia/"
+   ]
+  ]
+ },
+ "figma-ui-ux-course-in-dubai": {
+  "name": "Figma UI/UX",
+  "h1": "Figma UI/UX Course in Dubai: Hands-On Figma UI/UX Training",
+  "next": [
+   "adobe-xd-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Figma Help Center",
+    "https://help.figma.com/hc/en-us"
+   ]
+  ]
+ },
+ "adobe-indesign-course-in-dubai": {
+  "name": "Adobe InDesign",
+  "h1": "Adobe InDesign Course in Dubai",
+  "next": [
+   "illustrator-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Adobe InDesign",
+    "https://www.adobe.com/products/indesign.html"
+   ]
+  ]
+ },
+ "after-effects-course": {
+  "name": "After Effects",
+  "h1": "After Effects Course in Dubai: Hands-On After Effects Training",
+  "next": [
+   "premiere-pro-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Adobe After Effects",
+    "https://www.adobe.com/products/aftereffects.html"
+   ]
+  ]
+ },
+ "sketch-ui-ux-course": {
+  "name": "Sketch UI/UX",
+  "h1": "Sketch UI/UX Course in Dubai: Hands-On Sketch UI/UX Training",
+  "next": [
+   "figma-ui-ux-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Sketch (official site)",
+    "https://www.sketch.com/"
+   ]
+  ]
+ },
+ "autodesk-maya-course-in-dubai": {
+  "name": "Autodesk Maya",
+  "h1": "Autodesk Maya Course in Dubai: Hands-On Autodesk Maya Training",
+  "next": [
+   "blender-3d-animation-course-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "Autodesk Maya",
+    "https://www.autodesk.com/products/maya/overview"
+   ]
+  ]
+ },
+ "canva-course-in-dubai": {
+  "name": "Canva",
+  "h1": "Canva Course in Dubai: Canva Training with Real Projects",
+  "next": [
+   "graphic-design-training-in-dubai"
+  ],
+  "sources": [
+   [
+    "Canva Design School",
+    "https://www.canva.com/design-school/"
+   ]
+  ]
+ },
+ "illustrator-course-in-dubai": {
+  "name": "Adobe Illustrator",
+  "h1": "Adobe Illustrator Course in Dubai",
+  "next": [
+   "photoshop-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Adobe Illustrator",
+    "https://www.adobe.com/products/illustrator.html"
+   ]
+  ]
+ },
+ "photoshop-course-in-dubai": {
+  "name": "Adobe Photoshop",
+  "h1": "Adobe Photoshop Course in Dubai",
+  "next": [
+   "illustrator-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Adobe Photoshop",
+    "https://www.adobe.com/products/photoshop.html"
+   ]
+  ]
+ },
+ "premiere-pro-course-in-dubai": {
+  "name": "Premiere Pro",
+  "h1": "Premiere Pro Course in Dubai: Hands-On Premiere Pro Training",
+  "next": [
+   "after-effects-course"
+  ],
+  "sources": [
+   [
+    "Adobe Premiere",
+    "https://www.adobe.com/products/premiere.html"
+   ]
+  ]
+ },
+ "social-media-marketing-course": {
+  "name": "Social Media Marketing",
+  "h1": "Social Media Marketing Course in Dubai",
+  "next": [
+   "social-media-optimization-course",
+   "canva-course-in-dubai"
+  ],
+  "before": [
+   "digital-marketing-course"
+  ],
+  "sources": [
+   [
+    "Meta Blueprint",
+    "https://www.facebook.com/business/learn"
+   ]
+  ]
+ },
+ "digital-marketing-course": {
+  "name": "Digital Marketing",
+  "h1": "Digital Marketing Course in Dubai",
+  "next": [
+   "search-engine-optimization-training",
+   "social-media-marketing-course",
+   "ai-marketing-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Google Skillshop",
+    "https://skillshop.withgoogle.com/"
+   ],
+   [
+    "Google Search Central: SEO Starter Guide",
+    "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+   ]
+  ]
+ },
+ "search-engine-optimization-training": {
+  "name": "SEO",
+  "h1": "SEO Course in Dubai: SEO Training from Beginner to Advanced",
+  "suits": "beginners with no SEO or technical background",
+  "next": [
+   "digital-marketing-course"
+  ],
+  "sources": [
+   [
+    "Google Search Central: SEO Starter Guide",
+    "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+   ],
+   [
+    "Bing Webmaster Guidelines",
+    "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a"
+   ]
+  ]
+ },
+ "e-commerce-marketing": {
+  "name": "E-commerce Marketing",
+  "h1": "E-commerce Marketing Course in Dubai",
+  "next": [
+   "digital-marketing-course"
+  ],
+  "sources": [
+   [
+    "Google Merchant Center Help",
+    "https://support.google.com/merchants/"
+   ]
+  ]
+ },
+ "ai-marketing-course-in-dubai": {
+  "name": "AI Marketing",
+  "h1": "AI Marketing Course in Dubai: Hands-On AI Marketing Training",
+  "next": [
+   "digital-marketing-course"
+  ],
+  "sources": [
+   [
+    "Google Skillshop",
+    "https://skillshop.withgoogle.com/"
+   ]
+  ]
+ },
+ "social-media-optimization-course": {
+  "name": "Social Media Optimization",
+  "h1": "Social Media Optimization Course in Dubai",
+  "next": [
+   "social-media-marketing-course"
+  ],
+  "sources": [
+   [
+    "Meta Blueprint",
+    "https://www.facebook.com/business/learn"
+   ]
+  ]
+ },
+ "accounting-course-in-dubai": {
+  "name": "Accounting",
+  "h1": "Accounting Course in Dubai: Hands-On Accounting Training",
+  "suits": "beginners who want a first accounting role and accountants and bookkeepers sharpening their skills",
+  "next": [
+   "tally-accounting-course-in-dubai",
+   "quickbooks-accounting-course-in-dubai",
+   "odoo-accounting-course-in-dubai",
+   "advance-excel-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "UAE Federal Tax Authority",
+    "https://tax.gov.ae/en/default.aspx"
+   ],
+   [
+    "Tally Solutions",
+    "https://tallysolutions.com/"
+   ]
+  ]
+ },
+ "tally-accounting-course-in-dubai": {
+  "name": "Tally Accounting",
+  "h1": "Tally Accounting Course in Dubai",
+  "next": [
+   "accounting-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Tally Solutions",
+    "https://tallysolutions.com/"
+   ]
+  ]
+ },
+ "odoo-accounting-course-in-dubai": {
+  "name": "Odoo Accounting",
+  "h1": "Odoo Accounting Course in Dubai",
+  "next": [
+   "microsoft-dynamics-course"
+  ],
+  "sources": [
+   [
+    "Odoo Accounting",
+    "https://www.odoo.com/app/accounting"
+   ]
+  ]
+ },
+ "microsoft-dynamics-course": {
+  "name": "Microsoft Dynamics",
+  "h1": "Microsoft Dynamics Course in Dubai",
+  "next": [
+   "odoo-accounting-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Microsoft Dynamics 365",
+    "https://www.microsoft.com/en-us/dynamics-365"
+   ]
+  ]
+ },
+ "quickbooks-accounting-course-in-dubai": {
+  "name": "QuickBooks Accounting",
+  "h1": "QuickBooks Accounting Course in Dubai",
+  "next": [
+   "accounting-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Intuit, the maker of QuickBooks",
+    "https://www.intuit.com/"
+   ]
+  ]
+ },
+ "swift-banking-operations-course-in-dubai": {
+  "name": "SWIFT Banking",
+  "h1": "SWIFT Banking Course in Dubai: Hands-On SWIFT Banking Training",
+  "next": [
+   "accounting-course-in-dubai",
+   "fintech-development-course-in-dubai"
+  ],
+  "sources": [
+   [
+    "Swift (official site)",
+    "https://www.swift.com/"
+   ]
+  ]
+ }
+}

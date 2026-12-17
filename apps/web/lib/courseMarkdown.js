@@ -1,4 +1,5 @@
 import { courseDisplayName } from './courseDisplay';
+import { courseIntro } from './courseIntro';
 
 // Minimal, dependency-free HTML -> Markdown normalizer for the fullDescription1/2
 // fields (the only course fields stored as rich HTML — everything else is plain
@@ -43,7 +44,7 @@ export function htmlToMarkdown(html) {
 export function buildCourseMarkdown(course, siteUrl) {
   const lines = [];
   const name = courseDisplayName(course.name);
-  const summary = course.metaDescription || course.heroDescription || '';
+  const summary = courseIntro(course);
 
   lines.push(`# ${name}`);
   lines.push('');

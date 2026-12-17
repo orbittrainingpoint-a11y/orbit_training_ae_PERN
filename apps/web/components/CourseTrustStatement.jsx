@@ -13,10 +13,21 @@ import { getBusinessInfo, whatsappHref } from '../lib/business';
 // listed. The page links to them rather than quoting reviews it cannot verify.
 const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps/search/?api=1&query=Orbit+Training+Center+Al+Barsha+Dubai';
 
-export default async function CourseTrustStatement({ courseLabel }) {
+export default async function CourseTrustStatement({ courseLabel, studyLabel }) {
   const biz = await getBusinessInfo();
   return (
-    <div className="container-boxed pb-16 lg:pb-20">
+    <div className="container-boxed pb-16 lg:pb-20 space-y-6">
+      {studyLabel && (
+        <section className="surface-card px-6 py-5">
+          <h2 className="mb-1.5 font-semibold text-lg">Where to Study {studyLabel} in Dubai</h2>
+          <p className="text-neutral text-sm leading-relaxed">
+            Orbit Training Center, {biz.street}, {biz.locality}, Dubai, near Insurance Market Metro Station. Learners in
+            Abu Dhabi, Sharjah and the other emirates can join the same classes live online. Call{' '}
+            <a href={`tel:${biz.phone}`} className="text-accent hover:underline">{biz.phoneDisplay}</a> or email{' '}
+            <a href={`mailto:${biz.email}`} className="text-accent hover:underline">{biz.email}</a>.
+          </p>
+        </section>
+      )}
       <div className="surface-card flex gap-4 px-6 py-5">
         <span className="icon-tile mt-0.5"><ShieldIcon /></span>
         <div>

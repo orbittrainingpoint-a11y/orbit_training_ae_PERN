@@ -3,7 +3,10 @@ import Link from 'next/link';
 import { getBlogPosts, getCourse, getCourses } from '../../../../lib/api';
 import { guidesForCourse, postPath } from '../../../../lib/relatedPosts';
 
-import { courseDisplayName, courseWithWord } from '../../../../lib/courseDisplay';
+import { categoryHref, courseDisplayName, courseWithWord } from '../../../../lib/courseDisplay';
+import {
+  courseHeading, courseIntro, coursePage, coursePath, courseShortName,
+} from '../../../../lib/courseIntro';
 import { decodeEntities, toParagraphs, toPlainText } from '../../../../lib/safeHtml';
 import {
   buildJsonLd, breadcrumbSchema, courseSchema, faqSchema, pageOpenGraph,
@@ -19,6 +22,7 @@ import LeadCaptureModal from '../../../../components/LeadCaptureModal';
 import TrainerCard from '../../../../components/TrainerCard';
 import ClassSchedule from '../../../../components/ClassSchedule';
 import ReadMoreSection from '../../../../components/ReadMoreSection';
+import CoursePath from '../../../../components/CoursePath';
 import CourseTrustStatement from '../../../../components/CourseTrustStatement';
 
 export const revalidate = 3600;
@@ -77,26 +81,6 @@ export async function generateMetadata({ params }) {
   };
 }
 
-// A direct, factual first paragraph ("X is a N-hour … course in Dubai …") — the passage
-// Google AI Overviews / Gemini / ChatGPT quote first. Built only from the course's own
-// fields, so every page states its own facts rather than shared marketing copy.
-function courseSummary(course) {
-  // Only when the hero field really is an hours / modules figure ("40 Hours Training",
-  // "120–200 Hours"): hubs use these fields for other things ("7 Specialisations",
-  // "3-Month & 6-Month Tracks"), which must not turn into "a 7-hour programme".
-  const hoursM = (course.hours || '').match(/^\s*(\d+(?:\s*[–-]\s*\d+)?)\s*(?:hours?|hrs?)\b/i);
-  const hours = hoursM ? hoursM[1].replace(/\s*[–-]\s*/, '–') : null;
-  const modules = (course.modules || '').match(/^\s*(\d+)\s*(?:training\s+|hands-on\s+)?modules?\b/i)?.[1];
-  const cert = course.certificateType ? course.certificateType.replace(/\.$/, '') : 'a KHDA-approved certificate';
-  const parts = [
-    `The ${courseDisplayName(course.name)} at Orbit Training Center is ${hours ? `a ${hours}${hours.includes('–') ? ' hour' : '-hour'}` : 'an'} instructor-led programme`,
-    modules ? ` covering ${modules} hands-on modules` : '',
-    '. Classes run in person at our Dubai centre or live online, on weekdays or weekends',
-    `, and learners who complete the course receive ${/^(a|an|the)\b/i.test(cert) ? cert : `a ${cert}`}.`,
-  ];
-  return parts.join('');
-}
-
 function CheckIcon() {
   return (
     <svg viewBox="0 0 20 20" fill="none" className="w-5 h-5 text-accent shrink-0 mt-0.5">
@@ -120,12 +104,15 @@ export default async function CoursePage({ params }) {
   const course = await getCourse(slug);
   if (!course) notFound();
 
+  // One list feeds both the visible breadcrumb and its schema, so they cannot disagree.
+  const crumbs = [
+    { name: 'Home', path: '/' },
+    { name: 'Courses', path: '/courses' },
+    ...(course.category?.slug ? [{ name: course.category.name, path: categoryHref(course.category.slug) }] : []),
+    { name: course.name, path: `/courses/${course.slug}` },
+  ];
   const jsonLd = buildJsonLd([
-    breadcrumbSchema([
-      { name: 'Home', path: '/' },
-      { name: 'Courses', path: '/courses' },
-      { name: course.name, path: `/courses/${course.slug}` },
-    ]),
+    breadcrumbSchema(crumbs),
     // Always emitted — never silently dropped for a missing optional field,
     // unlike the old site's two documented gaps on courses with empty fields.
     courseSchema(course),
@@ -135,6 +122,9 @@ export default async function CoursePage({ params }) {
   const guides = guidesForCourse(course, await getBlogPosts('all').catch(() => []));
   const webParagraphs = toParagraphs(course.webDescription);
   const hero = toPlainText(course.heroDescription);
+  const titles = Object.fromEntries((await getCourses().catch(() => []) || []).map((c) => [c.slug, courseWithWord(c.name)]));
+  const path = coursePath(course.slug, titles);
+  const { sources = [] } = coursePage(course.slug);
 
   return (
     <main className="pb-16">
@@ -151,6 +141,15 @@ export default async function CoursePage({ params }) {
         />
         <div className="container-boxed relative py-10 lg:py-20 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-10">
           <div className="text-center lg:text-left">
+            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-neutral mb-6">
+              {crumbs.slice(0, -1).map((c) => (
+                <span key={c.path} className="flex items-center gap-2">
+                  <Link href={c.path} className="hover:text-accent transition-colors">{c.name}</Link>
+                  <span className="text-secondary" aria-hidden="true">/</span>
+                </span>
+              ))}
+              <span aria-current="page">{course.name}</span>
+            </nav>
             <span className="eyebrow">
               <ChipIcon />
               Join Our Free Workshop Programs
@@ -166,8 +165,8 @@ export default async function CoursePage({ params }) {
                 النسخة العربية
               </a>
             )}
-            <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] max-w-2xl mx-auto lg:mx-0">{courseDisplayName(course.name)}</h1>
-            <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">{courseSummary(course)}</p>
+            <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] max-w-2xl mx-auto lg:mx-0">{courseHeading(course)}</h1>
+            <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">{courseIntro(course)}</p>
             {hero && (
               <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0">{hero}</p>
             )}
@@ -305,6 +304,8 @@ export default async function CoursePage({ params }) {
           </section>
         )}
 
+        <CoursePath path={path} title={<>What to Learn After the <span className="text-accent">{courseWithWord(course.name)}</span></>} />
+
         {guides.length > 0 && (
           <section>
             <h2 className="text-2xl lg:text-3xl font-semibold mb-6">
@@ -323,9 +324,22 @@ export default async function CoursePage({ params }) {
         )}
 
         <RelatedCourses courses={course.relatedCourses} title={`Courses Related to ${courseWithWord(course.name)}`} />
+
+        {sources.length > 0 && (
+          <section>
+            <h2 className="text-xl font-semibold mb-4">Official Sources</h2>
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {sources.map(([label, url]) => (
+                <li key={url}>
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">{label}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
 
-      <CourseTrustStatement courseLabel={courseWithWord(course.name)} />
+      <CourseTrustStatement courseLabel={courseWithWord(course.name)} studyLabel={courseShortName(course)} />
     </main>
   );
 }
