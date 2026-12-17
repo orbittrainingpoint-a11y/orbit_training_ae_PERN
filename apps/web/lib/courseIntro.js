@@ -1,15 +1,18 @@
 import pages from './coursePages.json';
 import { courseDisplayName } from './courseDisplay';
 
-// Per-course page copy: short name, H1, who the course suits, the learning path and the
+// Per-course page copy: short name, H1, the line under it, who the course suits, the learning path and the
 // official sources. Every course published later falls back to its CMS name.
 export const coursePage = (slug) => pages[slug] || {};
-
-export const courseHeading = (course) => coursePage(course.slug).h1 || courseDisplayName(course.name);
 
 // "AutoCAD" — for phrases that add their own noun ("Our AutoCAD course in Dubai").
 export const courseShortName = (course) => coursePage(course.slug).name
   || (course.name || '').trim().replace(/\s+(training\s+)?(courses?|training|program)(\s+in\s+dubai)?$/i, '');
+
+export const courseHeading = (course) => coursePage(course.slug).h1
+  || (/preparation|exam|tuition|diploma/i.test(course.name || '') ? courseDisplayName(course.name) : `${courseShortName(course)} Training Course`);
+
+export const courseTagline = (course) => coursePage(course.slug).tagline || '';
 
 // Only when the hero field really is an hours / modules figure ("40 Hours Training",
 // "120–200 Hours"): hubs use these fields for other things ("7 Specialisations",

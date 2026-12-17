@@ -1,7 +1,8 @@
 {
  "revit-bim-training-course": {
   "name": "Revit BIM",
-  "h1": "Revit BIM Course in Dubai: Hands-On Revit BIM Training",
+  "h1": "Revit BIM Training Course",
+  "tagline": "Professional hands-on training in architecture, structure and MEP modelling",
   "suits": "engineers, architects and MEP professionals who want to work as BIM Coordinators on UAE projects",
   "next": [
    "navisworks-course",
@@ -24,7 +25,8 @@
  },
  "revit-architecture-training-course-dubai": {
   "name": "Revit Architecture",
-  "h1": "Revit Architecture Course in Dubai",
+  "h1": "Revit Architecture Training Course",
+  "tagline": "Professional hands-on training in 3D building modelling and documentation",
   "suits": "architects and civil engineers",
   "next": [
    "revit-bim-training-course",
@@ -50,7 +52,8 @@
  },
  "autocad-training-course-in-dubai-4": {
   "name": "AutoCAD",
-  "h1": "AutoCAD Course in Dubai: AutoCAD Training with Real Projects",
+  "h1": "AutoCAD Training Course",
+  "tagline": "Professional hands-on training in 2D drafting and 3D modelling",
   "suits": "architecture, civil, structural, MEP, interior design, and infrastructure professionals",
   "next": [
    "revit-architecture-training-course-dubai",
@@ -72,7 +75,8 @@
  },
  "revit-facade-design-training-course-in-dubai": {
   "name": "Revit Facade Design",
-  "h1": "Revit Facade Design Course in Dubai",
+  "h1": "Revit Facade Design Training Course",
+  "tagline": "Professional hands-on training in curtain walls, cladding and facade details",
   "suits": "architects and facade engineers",
   "before": [
    "revit-architecture-training-course-dubai"
@@ -90,7 +94,8 @@
  },
  "autodesk-forma-course-in-dubai": {
   "name": "Autodesk Forma",
-  "h1": "Autodesk Forma Course in Dubai",
+  "h1": "Autodesk Forma Training Course",
+  "tagline": "Professional hands-on training in site massing, sunlight and wind analysis",
   "suits": "architects and urban designers working on early-stage massing",
   "next": [
    "revit-architecture-training-course-dubai"
@@ -104,7 +109,8 @@
  },
  "navisworks-course": {
   "name": "Navisworks",
-  "h1": "Navisworks Course in Dubai: Hands-On Navisworks Training",
+  "h1": "Navisworks Training Course",
+  "tagline": "Professional hands-on training in clash detection and 4D construction simulation",
   "suits": "BIM coordinators and MEP engineers",
   "next": [
    "bim-manager-training-program",
@@ -127,7 +133,8 @@
  },
  "bim-standards-iso-19650-course-in-dubai": {
   "name": "BIM Standards & ISO 19650",
-  "h1": "BIM Standards & ISO 19650 Course in Dubai",
+  "h1": "BIM Standards & ISO 19650 Training Course",
+  "tagline": "Professional hands-on training in common data environments and BIM compliance",
   "sources": [
    [
     "ISO 19650-1:2018 (iso.org)",
@@ -137,7 +144,8 @@
  },
  "dynamo-course": {
   "name": "Dynamo",
-  "h1": "Dynamo Course in Dubai: Dynamo Training with Real Projects",
+  "h1": "Dynamo Training Course",
+  "tagline": "Professional hands-on training in visual programming and Revit automation",
   "sources": [
    [
     "Dynamo BIM (official site)",
@@ -147,7 +155,8 @@
  },
  "bim-360-construction-cloud-course-in-dubai": {
   "name": "BIM 360",
-  "h1": "BIM 360 Course in Dubai: BIM 360 Training with Real Projects",
+  "h1": "BIM 360 Training Course",
+  "tagline": "Professional hands-on training in document control and model coordination",
   "next": [
    "navisworks-course"
   ],
@@ -160,7 +169,8 @@
  },
  "revit-courses": {
   "name": "Revit",
-  "h1": "Revit Course in Dubai: Revit Training with Real Projects",
+  "h1": "Revit Training Courses",
+  "tagline": "Professional hands-on training in architecture, structure, MEP and infrastructure",
   "next": [
    "revit-architecture-training-course-dubai",
    "revit-structure-training-in-dubai",
@@ -176,7 +186,8 @@
  },
  "bim-manager-training-program": {
   "name": "BIM Manager",
-  "h1": "BIM Manager Course in Dubai: Hands-On BIM Manager Training",
+  "h1": "BIM Manager Training Course",
+  "tagline": "Professional hands-on training in BIM workflows, coordination and clash detection",
   "next": [
    "bim-standards-iso-19650-course-in-dubai"
   ],
@@ -189,7 +200,8 @@
  },
  "bentley-microstation-course-in-dubai": {
   "name": "Bentley MicroStation",
-  "h1": "Bentley MicroStation Course in Dubai",
+  "h1": "Bentley MicroStation Training Course",
+  "tagline": "Professional hands-on training in 2D drafting and 3D modelling",
   "next": [
    "openroads-course-in-dubai"
   ],
@@ -202,7 +214,8 @@
  },
  "etabs-structure-course-training-in-dubai": {
   "name": "ETABS",
-  "h1": "ETABS Course in Dubai: Hands-On ETABS Training",
+  "h1": "ETABS Training Course",
+  "tagline": "Professional hands-on training in building analysis and structural design",
   "suits": "anyone with a civil or structural engineering background — no prior ETABS experience is required",
   "next": [
    "safe-structure-course-training-in-dubai",
@@ -225,7 +238,8 @@
  },
  "staad-pro-course": {
   "name": "STAAD Pro",
-  "h1": "STAAD Pro Course in Dubai: Hands-On STAAD Pro Training",
+  "h1": "STAAD Pro Training Course",
+  "tagline": "Professional hands-on training in 3D structural analysis and design",
   "suits": "civil engineers and structural engineers",
   "next": [
    "etabs-structure-course-training-in-dubai",
@@ -244,7 +258,8 @@
  },
  "revit-structure-training-in-dubai": {
   "name": "Revit Structure",
-  "h1": "Revit Structure Course in Dubai",
+  "h1": "Revit Structure Training Course",
+  "tagline": "Professional hands-on training in structural modelling and rebar detailing",
   "suits": "anyone — no prior experience in Revit is required",
   "next": [
    "etabs-structure-course-training-in-dubai"
@@ -265,7 +280,8 @@
  },
  "structural-bridge-design-course-in-dubai": {
   "name": "Structural Bridge Design",
-  "h1": "Structural Bridge Design Course in Dubai",
+  "h1": "Structural Bridge Design Training Course",
+  "tagline": "Professional hands-on training in bridge modelling, load analysis and design checks",
   "suits": "structural engineers who need bridge-specific analysis skills beyond general building structural software",
   "before": [
    "etabs-structure-course-training-in-dubai"
@@ -283,7 +299,8 @@
  },
  "tekla-structure-training-in-dubai": {
   "name": "Tekla Structures",
-  "h1": "Tekla Structures Course in Dubai",
+  "h1": "Tekla Structures Training Course",
+  "tagline": "Professional hands-on training in steel and concrete detailing",
   "suits": "anyone — no prior Tekla Structures experience is required",
   "next": [
    "revit-structure-training-in-dubai"
@@ -297,7 +314,8 @@
  },
  "sap2000-course": {
   "name": "SAP2000",
-  "h1": "SAP2000 Course in Dubai: Hands-On SAP2000 Training",
+  "h1": "SAP2000 Training Course",
+  "tagline": "Professional hands-on training in structural modelling and analysis",
   "next": [
    "etabs-structure-course-training-in-dubai"
   ],
@@ -310,7 +328,8 @@
  },
  "robot-structural-analysis-course-in-dubai": {
   "name": "Robot Structural Analysis",
-  "h1": "Robot Structural Analysis Course in Dubai",
+  "h1": "Robot Structural Analysis Training Course",
+  "tagline": "Professional hands-on training in load cases, analysis and design checks",
   "next": [
    "revit-structure-training-in-dubai"
   ],
@@ -323,7 +342,8 @@
  },
  "safe-structure-course-training-in-dubai": {
   "name": "CSI SAFE",
-  "h1": "CSI SAFE Course in Dubai: Hands-On CSI SAFE Training",
+  "h1": "CSI SAFE Training Course",
+  "tagline": "Professional hands-on training in slab and foundation design",
   "next": [
    "etabs-structure-course-training-in-dubai"
   ],
@@ -336,7 +356,8 @@
  },
  "revit-mep-training-course-in-dubai": {
   "name": "Revit MEP",
-  "h1": "Revit MEP Course in Dubai: Hands-On Revit MEP Training",
+  "h1": "Revit MEP Training Course",
+  "tagline": "Professional hands-on training in HVAC, electrical and plumbing modelling",
   "suits": "anyone — no prior experience with Revit MEP is required to enrol",
   "next": [
    "autocad-mep-course-in-dubai",
@@ -358,7 +379,8 @@
  },
  "autocad-electrical-course": {
   "name": "AutoCAD Electrical",
-  "h1": "AutoCAD Electrical Course in Dubai",
+  "h1": "AutoCAD Electrical Training Course",
+  "tagline": "Professional hands-on training in wiring diagrams and panel layouts",
   "next": [
    "dialux-course-in-dubai"
   ],
@@ -378,7 +400,8 @@
  },
  "autocad-mep-course-in-dubai": {
   "name": "AutoCAD MEP",
-  "h1": "AutoCAD MEP Course in Dubai: Hands-On AutoCAD MEP Training",
+  "h1": "AutoCAD MEP Training Course",
+  "tagline": "Professional hands-on training in HVAC, piping and electrical drawings",
   "next": [
    "revit-mep-training-course-in-dubai"
   ],
@@ -391,7 +414,8 @@
  },
  "dialux-course-in-dubai": {
   "name": "DIALux",
-  "h1": "DIALux Course in Dubai: Hands-On DIALux Training",
+  "h1": "DIALux Training Course",
+  "tagline": "Professional hands-on training in indoor and outdoor lighting design",
   "next": [
    "revit-mep-training-course-in-dubai"
   ],
@@ -404,7 +428,8 @@
  },
  "autocad-civil-3d-training-course-in-dubai": {
   "name": "Civil 3D",
-  "h1": "Civil 3D Course in Dubai: Civil 3D Training with Real Projects",
+  "h1": "Civil 3D Training Course",
+  "tagline": "Professional hands-on training in surfaces, alignments and road corridors",
   "suits": "civil engineers and surveyors",
   "next": [
    "infraworks-course-in-dubai",
@@ -427,7 +452,8 @@
  },
  "esri-arcgis-course": {
   "name": "ArcGIS",
-  "h1": "ArcGIS Course in Dubai: ArcGIS Training with Real Projects",
+  "h1": "ArcGIS Training Course",
+  "tagline": "Professional hands-on training in mapping and spatial data analysis",
   "suits": "mapping professionals and environmental analysts",
   "next": [
    "qgis-course-in-dubai"
@@ -441,7 +467,8 @@
  },
  "revit-infrastructure-course-in-dubai-2": {
   "name": "Infrastructure BIM",
-  "h1": "Infrastructure BIM Course in Dubai",
+  "h1": "Infrastructure BIM Training Course",
+  "tagline": "Professional hands-on training in road, drainage and utility modelling",
   "next": [
    "autocad-civil-3d-training-course-in-dubai"
   ],
@@ -454,7 +481,8 @@
  },
  "revit-infrastructure-training-course-in-dubai": {
   "name": "Revit Infrastructure",
-  "h1": "Revit Infrastructure Course in Dubai",
+  "h1": "Revit Infrastructure Training Course",
+  "tagline": "Professional hands-on training in road, bridge and drainage modelling",
   "sources": [
    [
     "Autodesk Revit",
@@ -464,7 +492,8 @@
  },
  "openroads-course-in-dubai": {
   "name": "Bentley OpenRoads",
-  "h1": "Bentley OpenRoads Course in Dubai",
+  "h1": "Bentley OpenRoads Training Course",
+  "tagline": "Professional hands-on training in road alignment and corridor design",
   "next": [
    "openflows-course-in-dubai"
   ],
@@ -477,7 +506,8 @@
  },
  "openflows-course-in-dubai": {
   "name": "Bentley OpenFlows",
-  "h1": "Bentley OpenFlows Course in Dubai",
+  "h1": "Bentley OpenFlows Training Course",
+  "tagline": "Professional hands-on training in water, wastewater and stormwater networks",
   "sources": [
    [
     "Bentley Systems (official site)",
@@ -487,7 +517,8 @@
  },
  "qgis-course-in-dubai": {
   "name": "QGIS",
-  "h1": "QGIS Course in Dubai: QGIS Training with Real Projects",
+  "h1": "QGIS Training Course",
+  "tagline": "Professional hands-on training in mapping, spatial data and terrain analysis",
   "next": [
    "esri-arcgis-course"
   ],
@@ -500,7 +531,8 @@
  },
  "autodesk-vehicle-tracking-course-in-dubai": {
   "name": "Vehicle Tracking",
-  "h1": "Vehicle Tracking Course in Dubai",
+  "h1": "Vehicle Tracking Training Course",
+  "tagline": "Professional hands-on training in swept paths, parking and fire access",
   "next": [
    "autocad-civil-3d-training-course-in-dubai"
   ],
@@ -513,7 +545,8 @@
  },
  "infraworks-course-in-dubai": {
   "name": "Autodesk InfraWorks",
-  "h1": "Autodesk InfraWorks Course in Dubai",
+  "h1": "Autodesk InfraWorks Training Course",
+  "tagline": "Professional hands-on training in conceptual road and infrastructure design",
   "next": [
    "autocad-civil-3d-training-course-in-dubai"
   ],
@@ -526,7 +559,8 @@
  },
  "3ds-max-training-course-in-dubai": {
   "name": "3ds Max",
-  "h1": "3ds Max Course in Dubai: Hands-On 3ds Max Training",
+  "h1": "3ds Max Training Course",
+  "tagline": "Professional hands-on training in 3D modelling, lighting and rendering",
   "suits": "anyone — no prior experience in 3ds Max is required to enroll",
   "next": [
    "vray-training-course-in-dubai"
@@ -548,7 +582,8 @@
  },
  "interior-design-training-course-in-dubai": {
   "name": "Interior Design",
-  "h1": "Interior Design Course in Dubai",
+  "h1": "Interior Design Training Course",
+  "tagline": "Professional hands-on training in space planning, materials and lighting",
   "next": [
    "3ds-max-training-course-in-dubai",
    "sketchup-training-course-in-dubai",
@@ -568,7 +603,8 @@
  },
  "interior-design-certified-diploma-course-dubai": {
   "name": "Interior Design Diploma",
-  "h1": "Interior Design Diploma Course in Dubai",
+  "h1": "Interior Design Diploma Course",
+  "tagline": "Professional hands-on training in design theory, AutoCAD drawings and 3D presentation",
   "suits": "anyone who wants to become a professional interior designer — not just learn one piece of software",
   "next": [
    "3ds-max-training-course-in-dubai",
@@ -587,7 +623,8 @@
  },
  "lumion-training-course-in-dubai": {
   "name": "Lumion",
-  "h1": "Lumion Course in Dubai: Hands-On Lumion Training",
+  "h1": "Lumion Training Course",
+  "tagline": "Professional hands-on training in architectural rendering and animation",
   "suits": "architects and interior designers",
   "next": [
    "twinmotion-course-in-dubai"
@@ -605,7 +642,8 @@
  },
  "grasshopper-course-in-dubai": {
   "name": "Grasshopper",
-  "h1": "Grasshopper Course in Dubai: Hands-On Grasshopper Training",
+  "h1": "Grasshopper Training Course",
+  "tagline": "Professional hands-on training in parametric and computational design",
   "next": [
    "rhino-course-in-dubai"
   ],
@@ -618,7 +656,8 @@
  },
  "rhino-course-in-dubai": {
   "name": "Rhino",
-  "h1": "Rhino Course in Dubai: Rhino Training with Real Projects",
+  "h1": "Rhino Training Course",
+  "tagline": "Professional hands-on training in NURBS surfaces and 3D modelling",
   "next": [
    "grasshopper-course-in-dubai"
   ],
@@ -631,7 +670,8 @@
  },
  "allplan-course-in-dubai": {
   "name": "Allplan",
-  "h1": "Allplan Course in Dubai: Allplan Training with Real Projects",
+  "h1": "Allplan Training Course",
+  "tagline": "Professional hands-on training in 2D drafting and 3D building modelling",
   "next": [
    "revit-structure-training-in-dubai"
   ],
@@ -644,7 +684,8 @@
  },
  "sketchup-training-course-in-dubai": {
   "name": "SketchUp",
-  "h1": "SketchUp Course in Dubai: Hands-On SketchUp Training",
+  "h1": "SketchUp Training Course",
+  "tagline": "Professional hands-on training in 3D modelling for architecture and interiors",
   "next": [
    "lumion-training-course-in-dubai",
    "vray-training-course-in-dubai"
@@ -658,7 +699,8 @@
  },
  "enscape-render-course": {
   "name": "Enscape",
-  "h1": "Enscape Course in Dubai: Enscape Training with Real Projects",
+  "h1": "Enscape Training Course",
+  "tagline": "Professional hands-on training in real-time architectural rendering",
   "next": [
    "lumion-training-course-in-dubai"
   ],
@@ -671,7 +713,8 @@
  },
  "vectorworks-course": {
   "name": "Vectorworks",
-  "h1": "Vectorworks Course in Dubai: Hands-On Vectorworks Training",
+  "h1": "Vectorworks Training Course",
+  "tagline": "Professional hands-on training in 2D drafting, 3D modelling and BIM",
   "next": [
    "sketchup-training-course-in-dubai"
   ],
@@ -684,7 +727,8 @@
  },
  "vray-training-course-in-dubai": {
   "name": "V-Ray",
-  "h1": "V-Ray Course in Dubai: V-Ray Training with Real Projects",
+  "h1": "V-Ray Training Course",
+  "tagline": "Professional hands-on training in materials, lighting and photorealistic rendering",
   "next": [
    "3ds-max-training-course-in-dubai"
   ],
@@ -697,7 +741,8 @@
  },
  "archicad-course": {
   "name": "ArchiCAD",
-  "h1": "ArchiCAD Course in Dubai: ArchiCAD Training with Real Projects",
+  "h1": "ArchiCAD Training Course",
+  "tagline": "Professional hands-on training in BIM modelling and architectural documentation",
   "next": [
    "revit-architecture-training-course-dubai"
   ],
@@ -710,7 +755,8 @@
  },
  "twinmotion-course-in-dubai": {
   "name": "Twinmotion",
-  "h1": "Twinmotion Course in Dubai: Hands-On Twinmotion Training",
+  "h1": "Twinmotion Training Course",
+  "tagline": "Professional hands-on training in real-time rendering and walkthroughs",
   "next": [
    "enscape-render-course"
   ],
@@ -723,7 +769,8 @@
  },
  "quantity-surveying-course": {
   "name": "Quantity Surveying",
-  "h1": "Quantity Surveying Course in Dubai",
+  "h1": "Quantity Surveying Training Course",
+  "tagline": "Professional hands-on training in measurement, takeoff and BOQ preparation",
   "suits": "anyone working in or entering the construction sector — no prior QS experience is required",
   "next": [
    "quantity-estimation-course",
@@ -740,7 +787,8 @@
  },
  "quantity-estimation-course": {
   "name": "Quantity Estimation",
-  "h1": "Quantity Estimation Course in Dubai",
+  "h1": "Quantity Estimation Training Course",
+  "tagline": "Professional hands-on training in concrete, masonry and finishes quantities",
   "suits": "construction professionals and beginners alike",
   "next": [
    "quantity-surveying-course"
@@ -754,7 +802,8 @@
  },
  "primavera-course-in-dubai-2": {
   "name": "Primavera P6",
-  "h1": "Primavera P6 Course in Dubai: Hands-On Primavera P6 Training",
+  "h1": "Primavera P6 Training Course",
+  "tagline": "Professional hands-on training in project planning and scheduling",
   "suits": "planning engineers and project managers",
   "next": [
    "microsoft-project-course"
@@ -775,7 +824,8 @@
  },
  "cost-x-training-course-in-dubai": {
   "name": "CostX",
-  "h1": "CostX Course in Dubai: CostX Training with Real Projects",
+  "h1": "CostX Training Course",
+  "tagline": "Professional hands-on training in 2D and BIM quantity takeoff",
   "next": [
    "planswift-course"
   ],
@@ -788,7 +838,8 @@
  },
  "planswift-course": {
   "name": "PlanSwift",
-  "h1": "PlanSwift Course in Dubai: Hands-On PlanSwift Training",
+  "h1": "PlanSwift Training Course",
+  "tagline": "Professional hands-on training in digital takeoff and estimating",
   "next": [
    "cost-x-training-course-in-dubai"
   ],
@@ -801,7 +852,8 @@
  },
  "microsoft-project-course": {
   "name": "MS Project",
-  "h1": "MS Project Course in Dubai: Hands-On MS Project Training",
+  "h1": "MS Project Training Course",
+  "tagline": "Professional hands-on training in project planning, Gantt charts and resources",
   "next": [
    "primavera-course-in-dubai-2"
   ],
@@ -814,7 +866,8 @@
  },
  "3d-printing-course": {
   "name": "3D Printing",
-  "h1": "3D Printing Course in Dubai: Hands-On 3D Printing Training",
+  "h1": "3D Printing Training Course",
+  "tagline": "Professional hands-on training in 3D design, slicing and printing",
   "suits": "beginners, engineers, architects, product designers, and students",
   "next": [
    "fusion-360-training-course-in-dubai"
@@ -835,7 +888,8 @@
  },
  "solidworks-course-dubai": {
   "name": "SolidWorks",
-  "h1": "SolidWorks Course in Dubai: Hands-On SolidWorks Training",
+  "h1": "SolidWorks Training Course",
+  "tagline": "Professional hands-on training in part modelling, assemblies and drawings",
   "suits": "mechanical engineers and product designers",
   "next": [
    "fusion-360-training-course-in-dubai",
@@ -853,7 +907,8 @@
  },
  "autodesk-inventor-course": {
   "name": "Autodesk Inventor",
-  "h1": "Autodesk Inventor Course in Dubai",
+  "h1": "Autodesk Inventor Training Course",
+  "tagline": "Professional hands-on training in part modelling, assemblies and drawings",
   "next": [
    "autodesk-vault-plm-course-in-dubai",
    "solidworks-course-dubai"
@@ -867,7 +922,8 @@
  },
  "creo-parametric-course": {
   "name": "Creo Parametric",
-  "h1": "Creo Parametric Course in Dubai",
+  "h1": "Creo Parametric Training Course",
+  "tagline": "Professional hands-on training in parametric parts and assemblies",
   "next": [
    "catia-course-in-dubai"
   ],
@@ -880,7 +936,8 @@
  },
  "autodesk-vault-plm-course-in-dubai": {
   "name": "Autodesk Vault",
-  "h1": "Autodesk Vault Course in Dubai",
+  "h1": "Autodesk Vault Training Course",
+  "tagline": "Professional hands-on training in product data and revision control",
   "next": [
    "autodesk-inventor-course"
   ],
@@ -893,7 +950,8 @@
  },
  "catia-course-in-dubai": {
   "name": "CATIA",
-  "h1": "CATIA Course in Dubai: CATIA Training with Real Projects",
+  "h1": "CATIA Training Course",
+  "tagline": "Professional hands-on training in part, assembly and surface design",
   "next": [
    "creo-parametric-course"
   ],
@@ -906,7 +964,8 @@
  },
  "fusion-360-training-course-in-dubai": {
   "name": "Fusion 360",
-  "h1": "Fusion 360 Course in Dubai: Hands-On Fusion 360 Training",
+  "h1": "Fusion 360 Training Course",
+  "tagline": "Professional hands-on training in parametric, surface and sheet metal design",
   "next": [
    "solidworks-course-dubai",
    "3d-printing-course"
@@ -920,7 +979,8 @@
  },
  "solar-professional-course": {
   "name": "Solar PV",
-  "h1": "Solar PV Course in Dubai: Hands-On Solar PV Training",
+  "h1": "Solar PV Training Course",
+  "tagline": "Professional hands-on training in on-grid, off-grid and hybrid system design",
   "next": [
    "solar-technician-training-course",
    "pvsyst-course-in-dubai",
@@ -939,7 +999,8 @@
  },
  "solar-technician-training-course": {
   "name": "Solar Technician",
-  "h1": "Solar Technician Course in Dubai",
+  "h1": "Solar Technician Training Course",
+  "tagline": "Professional hands-on training in solar wiring, inverters and battery systems",
   "next": [
    "solar-professional-course"
   ],
@@ -952,7 +1013,8 @@
  },
  "pvsyst-course-in-dubai": {
   "name": "PVsyst",
-  "h1": "PVsyst Course in Dubai: PVsyst Training with Real Projects",
+  "h1": "PVsyst Training Course",
+  "tagline": "Professional hands-on training in solar system simulation and energy yield",
   "next": [
    "solar-professional-course"
   ],
@@ -965,7 +1027,8 @@
  },
  "ccna-course-in-dubai": {
   "name": "CCNA",
-  "h1": "CCNA Course in Dubai: CCNA Training from Beginner to Advanced",
+  "h1": "CCNA Training Course",
+  "tagline": "Professional hands-on training in routing, switching and IP networking",
   "suits": "IT professionals and fresh graduates",
   "next": [
    "ccna-200-301-exam-preparation-course-dubai",
@@ -990,7 +1053,8 @@
  },
  "cctv-training-in-dubai": {
   "name": "CCTV",
-  "h1": "CCTV Course in Dubai: CCTV Training from Beginner to Advanced",
+  "h1": "CCTV Training Course",
+  "tagline": "Professional hands-on training in camera installation, cabling and maintenance",
   "suits": "aspiring security technicians and IT professionals",
   "next": [
    "essential-networking-course"
@@ -1004,7 +1068,8 @@
  },
  "fortinet-fortigate-firewall-course-in-dubai": {
   "name": "Fortinet FortiGate",
-  "h1": "Fortinet FortiGate Course in Dubai",
+  "h1": "Fortinet FortiGate Training Course",
+  "tagline": "Professional hands-on training in firewall policies, security profiles and VPNs",
   "suits": "beginners with no firewall experience and IT professionals moving into network security",
   "next": [
    "comptia-course-in-dubai"
@@ -1025,7 +1090,8 @@
  },
  "ccnp-course-in-dubai": {
   "name": "CCNP",
-  "h1": "CCNP Course in Dubai: CCNP Training with Real Projects",
+  "h1": "CCNP Training Course",
+  "tagline": "Professional hands-on training in enterprise routing, switching and SD-WAN",
   "next": [
    "ccnp-encor-350-401-preparation-course-dubai"
   ],
@@ -1038,7 +1104,8 @@
  },
  "cisco-certification-training": {
   "name": "Cisco Certification",
-  "h1": "Cisco Certification Course in Dubai",
+  "h1": "Cisco Certification Training Course",
+  "tagline": "Professional hands-on training in routers, switches and network troubleshooting",
   "next": [
    "ccna-course-in-dubai"
   ],
@@ -1051,7 +1118,8 @@
  },
  "oracle-database-course": {
   "name": "Oracle Database",
-  "h1": "Oracle Database Course in Dubai",
+  "h1": "Oracle Database Training Course",
+  "tagline": "Professional hands-on training in database setup, users, backup and recovery",
   "next": [
    "oracle-server-course"
   ],
@@ -1064,7 +1132,8 @@
  },
  "linux-server-course-in-dubai": {
   "name": "Linux Server",
-  "h1": "Linux Server Course in Dubai: Hands-On Linux Server Training",
+  "h1": "Linux Server Training Course",
+  "tagline": "Professional hands-on training in command line, users, permissions and security",
   "next": [
    "vps-server-course-in-dubai"
   ],
@@ -1077,7 +1146,8 @@
  },
  "aws-server-course-in-dubai": {
   "name": "AWS Server",
-  "h1": "AWS Server Course in Dubai: Hands-On AWS Server Training",
+  "h1": "AWS Server Training Course",
+  "tagline": "Professional hands-on training in EC2, storage, load balancing and security",
   "next": [
    "azure-server-course-in-dubai"
   ],
@@ -1090,7 +1160,8 @@
  },
  "essential-networking-course": {
   "name": "Essential Networking",
-  "h1": "Essential Networking Course in Dubai",
+  "h1": "Essential Networking Training Course",
+  "tagline": "Professional hands-on training in IP addressing, routers, switches and LANs",
   "next": [
    "ccna-course-in-dubai"
   ],
@@ -1103,7 +1174,8 @@
  },
  "oracle-server-course": {
   "name": "Oracle Server",
-  "h1": "Oracle Server Course in Dubai: Hands-On Oracle Server Training",
+  "h1": "Oracle Server Training Course",
+  "tagline": "Professional hands-on training in server setup, storage and RMAN backups",
   "next": [
    "oracle-database-course"
   ],
@@ -1116,7 +1188,8 @@
  },
  "azure-server-course-in-dubai": {
   "name": "Azure Server",
-  "h1": "Azure Server Course in Dubai: Hands-On Azure Server Training",
+  "h1": "Azure Server Training Course",
+  "tagline": "Professional hands-on training in Azure SQL deployment, security and tuning",
   "next": [
    "aws-server-course-in-dubai"
   ],
@@ -1129,7 +1202,8 @@
  },
  "comptia-course-in-dubai": {
   "name": "CompTIA",
-  "h1": "CompTIA Course in Dubai: CompTIA Training with Real Projects",
+  "h1": "CompTIA Training Course",
+  "tagline": "Professional hands-on training in hardware, networking and security basics",
   "next": [
    "ccna-course-in-dubai",
    "windows-server-course-in-dubai"
@@ -1143,7 +1217,8 @@
  },
  "windows-server-course-in-dubai": {
   "name": "Windows Server",
-  "h1": "Windows Server Course in Dubai",
+  "h1": "Windows Server Training Course",
+  "tagline": "Professional hands-on training in Active Directory, DNS, DHCP and Group Policy",
   "next": [
    "linux-server-course-in-dubai"
   ],
@@ -1156,7 +1231,8 @@
  },
  "ccna-200-301-exam-preparation-course-dubai": {
   "name": "CCNA 200-301 Exam Prep",
-  "h1": "CCNA 200-301 Exam Prep Course in Dubai",
+  "h1": "CCNA 200-301 Exam Preparation Course",
+  "tagline": "Professional hands-on training with labs and timed practice tests",
   "next": [
    "ccnp-course-in-dubai"
   ],
@@ -1169,7 +1245,8 @@
  },
  "ccnp-encor-350-401-preparation-course-dubai": {
   "name": "CCNP ENCOR",
-  "h1": "CCNP ENCOR Course in Dubai: Hands-On CCNP ENCOR Training",
+  "h1": "CCNP ENCOR 350-401 Exam Preparation Course",
+  "tagline": "Professional hands-on training with labs and timed practice tests",
   "next": [
    "ccnp-course-in-dubai"
   ],
@@ -1182,7 +1259,8 @@
  },
  "vps-server-course-in-dubai": {
   "name": "VPS Server",
-  "h1": "VPS Server Course in Dubai: Hands-On VPS Server Training",
+  "h1": "VPS Server Training Course",
+  "tagline": "Professional hands-on training in server setup, security and web hosting",
   "next": [
    "aws-server-course-in-dubai"
   ],
@@ -1195,7 +1273,8 @@
  },
  "power-bi-course": {
   "name": "Power BI",
-  "h1": "Power BI Course in Dubai: Power BI Training with Real Projects",
+  "h1": "Power BI Training Course",
+  "tagline": "Professional hands-on training in dashboards, DAX and data reporting",
   "suits": "data analysts and reporting specialists",
   "next": [
    "data-analytics-training-course"
@@ -1216,7 +1295,8 @@
  },
  "data-analytics-training-course": {
   "name": "Data Analytics",
-  "h1": "Data Analytics Course in Dubai",
+  "h1": "Data Analytics Training Course",
+  "tagline": "Professional hands-on training in statistics, Python, SQL and Tableau",
   "suits": "anyone — no data or programming background is required to start",
   "next": [
    "python-course-in-dubai",
@@ -1231,7 +1311,8 @@
  },
  "ai-prompt-engineering-course": {
   "name": "AI Prompt Engineering",
-  "h1": "AI Prompt Engineering Course in Dubai",
+  "h1": "AI Prompt Engineering Training Course",
+  "tagline": "Professional hands-on training in prompt design and AI workflows",
   "suits": "complete beginners to AI tools and marketing, customer service and operations professionals",
   "next": [
    "ai-llm-course-in-dubai"
@@ -1252,7 +1333,8 @@
  },
  "microsoft-office-advance-course": {
   "name": "Microsoft Office",
-  "h1": "Microsoft Office Course in Dubai",
+  "h1": "Microsoft Office Training Course",
+  "tagline": "Professional hands-on training in Word, Excel and PowerPoint",
   "next": [
    "advance-excel-course-in-dubai"
   ],
@@ -1265,7 +1347,8 @@
  },
  "chat-gpt-course-in-dubai": {
   "name": "ChatGPT",
-  "h1": "ChatGPT Course in Dubai: Hands-On ChatGPT Training",
+  "h1": "ChatGPT Training Course",
+  "tagline": "Professional hands-on training in prompts, text generation and chatbots",
   "next": [
    "ai-prompt-engineering-course"
   ],
@@ -1278,7 +1361,8 @@
  },
  "ai-llm-course-in-dubai": {
   "name": "AI LLM",
-  "h1": "AI LLM Course in Dubai: AI LLM Training with Real Projects",
+  "h1": "AI LLM Training Course",
+  "tagline": "Professional hands-on training in large language models and AI workflows",
   "next": [
    "python-course-in-dubai"
   ],
@@ -1291,7 +1375,8 @@
  },
  "advance-excel-course-in-dubai": {
   "name": "Advanced Excel",
-  "h1": "Advanced Excel Course in Dubai",
+  "h1": "Advanced Excel Training Course",
+  "tagline": "Professional hands-on training in formulas, PivotTables and dashboards",
   "next": [
    "power-bi-course"
   ],
@@ -1304,7 +1389,8 @@
  },
  "website-development-course": {
   "name": "Website Development",
-  "h1": "Website Development Course in Dubai",
+  "h1": "Website Development Training Course",
+  "tagline": "Professional hands-on training in HTML, CSS, JavaScript, PHP and MySQL",
   "suits": "fresh graduates and career changers",
   "next": [
    "wordpress-development-training",
@@ -1323,7 +1409,8 @@
  },
  "python-course-in-dubai": {
   "name": "Python",
-  "h1": "Python Course in Dubai: Hands-On Python Training",
+  "h1": "Python Training Course",
+  "tagline": "Professional hands-on training in programming from basics to real projects",
   "suits": "fresh graduates and working professionals",
   "next": [
    "python-django-web-development",
@@ -1343,7 +1430,8 @@
  },
  "fintech-development-course-in-dubai": {
   "name": "Fintech Development",
-  "h1": "Fintech Development Course in Dubai",
+  "h1": "Fintech Development Training Course",
+  "tagline": "Professional hands-on training in payment systems, blockchain and digital banking",
   "suits": "software developers and IT specialists and finance professionals moving into technology",
   "next": [
    "python-course-in-dubai",
@@ -1362,7 +1450,8 @@
  },
  "game-development-course-in-dubai": {
   "name": "Game Development",
-  "h1": "Game Development Course in Dubai",
+  "h1": "Game Development Training Course",
+  "tagline": "Professional hands-on training in Unity, Unreal, C# and Blueprints",
   "next": [
    "c-course",
    "blender-3d-animation-course-training-in-dubai"
@@ -1376,7 +1465,8 @@
  },
  "vibe-coding-course": {
   "name": "Vibe Coding",
-  "h1": "Vibe Coding Course in Dubai: Hands-On Vibe Coding Training",
+  "h1": "Vibe Coding Training Course",
+  "tagline": "Professional hands-on training in GitHub Copilot, Cursor and AI-assisted coding",
   "next": [
    "ai-web-development-course-in-dubai"
   ],
@@ -1389,7 +1479,8 @@
  },
  "python-flask-web-development": {
   "name": "Flask",
-  "h1": "Flask Course in Dubai: Hands-On Flask Training",
+  "h1": "Flask Training Course",
+  "tagline": "Professional hands-on training in Python web apps, templates and databases",
   "next": [
    "python-django-web-development"
   ],
@@ -1402,7 +1493,8 @@
  },
  "mern-stack-course-in-dubai": {
   "name": "MERN Stack",
-  "h1": "MERN Stack Course in Dubai: Hands-On MERN Stack Training",
+  "h1": "MERN Stack Training Course",
+  "tagline": "Professional hands-on training in MongoDB, Express, React and Node.js",
   "next": [
    "react-js-course-in-dubai"
   ],
@@ -1415,7 +1507,8 @@
  },
  "wordpress-development-training": {
   "name": "WordPress Development",
-  "h1": "WordPress Development Course in Dubai",
+  "h1": "WordPress Development Training Course",
+  "tagline": "Professional hands-on training in themes, Elementor and WooCommerce",
   "next": [
    "webflow-development-course-in-dubai"
   ],
@@ -1428,7 +1521,8 @@
  },
  "c-course": {
   "name": "C++",
-  "h1": "C++ Course in Dubai: C++ Training from Beginner to Advanced",
+  "h1": "C++ Training Course",
+  "tagline": "Professional hands-on training in programming fundamentals and object-oriented design",
   "next": [
    "game-development-course-in-dubai"
   ],
@@ -1441,7 +1535,8 @@
  },
  "php-laravel-course-in-dubai": {
   "name": "PHP Laravel",
-  "h1": "PHP Laravel Course in Dubai: Hands-On PHP Laravel Training",
+  "h1": "PHP Laravel Training Course",
+  "tagline": "Professional hands-on training in MVC web apps, Blade and Eloquent",
   "next": [
    "wordpress-development-training"
   ],
@@ -1454,7 +1549,8 @@
  },
  "javascript-course": {
   "name": "JavaScript",
-  "h1": "JavaScript Course in Dubai: Hands-On JavaScript Training",
+  "h1": "JavaScript Training Course",
+  "tagline": "Professional hands-on training in ES6+, DOM and REST APIs",
   "next": [
    "react-js-course-in-dubai"
   ],
@@ -1467,7 +1563,8 @@
  },
  "node-js-course-in-dubai": {
   "name": "Node.js",
-  "h1": "Node.js Course in Dubai: Hands-On Node.js Training",
+  "h1": "Node.js Training Course",
+  "tagline": "Professional hands-on training in REST APIs, Express and databases",
   "next": [
    "mern-stack-course-in-dubai"
   ],
@@ -1480,7 +1577,8 @@
  },
  "vue-js-course-in-dubai": {
   "name": "Vue.js",
-  "h1": "Vue.js Course in Dubai: Vue.js Training with Real Projects",
+  "h1": "Vue.js Training Course",
+  "tagline": "Professional hands-on training in components, forms and web app development",
   "next": [
    "javascript-course"
   ],
@@ -1493,7 +1591,8 @@
  },
  "framer-development-course-in-dubai": {
   "name": "Framer Development",
-  "h1": "Framer Development Course in Dubai",
+  "h1": "Framer Development Training Course",
+  "tagline": "Professional hands-on training in responsive layouts, components and animation",
   "next": [
    "webflow-development-course-in-dubai"
   ],
@@ -1506,7 +1605,8 @@
  },
  "ai-web-development-course-in-dubai": {
   "name": "AI Web Development",
-  "h1": "AI Web Development Course in Dubai",
+  "h1": "AI Web Development Training Course",
+  "tagline": "Professional hands-on training in HTML, CSS, JavaScript and AI code generation",
   "next": [
    "vibe-coding-course"
   ],
@@ -1519,7 +1619,8 @@
  },
  "react-js-course-in-dubai": {
   "name": "React.js",
-  "h1": "React.js Course in Dubai: Hands-On React.js Training",
+  "h1": "React.js Training Course",
+  "tagline": "Professional hands-on training in components, hooks and single-page apps",
   "next": [
    "node-js-course-in-dubai"
   ],
@@ -1532,7 +1633,8 @@
  },
  "html-web-development-course": {
   "name": "HTML & CSS",
-  "h1": "HTML & CSS Course in Dubai: Hands-On HTML & CSS Training",
+  "h1": "HTML & CSS Training Course",
+  "tagline": "Professional hands-on training in responsive layouts, Flexbox, Grid and Tailwind",
   "next": [
    "javascript-course"
   ],
@@ -1545,7 +1647,8 @@
  },
  "odoo-development-course-in-dubai": {
   "name": "Odoo Development",
-  "h1": "Odoo Development Course in Dubai",
+  "h1": "Odoo Development Training Course",
+  "tagline": "Professional hands-on training in Python modules, models and interfaces",
   "next": [
    "odoo-accounting-course-in-dubai"
   ],
@@ -1558,7 +1661,8 @@
  },
  "webflow-development-course-in-dubai": {
   "name": "Webflow Development",
-  "h1": "Webflow Development Course in Dubai",
+  "h1": "Webflow Development Training Course",
+  "tagline": "Professional hands-on training in responsive layouts and animation without code",
   "next": [
    "framer-development-course-in-dubai"
   ],
@@ -1571,7 +1675,8 @@
  },
  "python-django-web-development": {
   "name": "Django",
-  "h1": "Django Course in Dubai: Django Training with Real Projects",
+  "h1": "Django Training Course",
+  "tagline": "Professional hands-on training in Python web apps, models and forms",
   "next": [
    "python-flask-web-development"
   ],
@@ -1584,7 +1689,8 @@
  },
  "graphic-design-training-in-dubai": {
   "name": "Graphic Design",
-  "h1": "Graphic Design Course in Dubai",
+  "h1": "Graphic Design Training Course",
+  "tagline": "Professional hands-on training in Photoshop, Illustrator and InDesign",
   "suits": "beginners and marketing professionals",
   "next": [
    "photoshop-course-in-dubai",
@@ -1603,7 +1709,8 @@
  },
  "video-editing-course": {
   "name": "Video Editing",
-  "h1": "Video Editing Course in Dubai: Hands-On Video Editing Training",
+  "h1": "Video Editing Training Course",
+  "tagline": "Professional hands-on training in cutting, colour grading and audio",
   "suits": "both complete beginners and professionals looking to upgrade their skills",
   "next": [
    "premiere-pro-course-in-dubai"
@@ -1624,7 +1731,8 @@
  },
  "blender-3d-animation-course-training-in-dubai": {
   "name": "Blender",
-  "h1": "Blender Course in Dubai: Hands-On Blender Training",
+  "h1": "Blender Training Course",
+  "tagline": "Professional hands-on training in 3D modelling, sculpting and texturing",
   "next": [
    "autodesk-maya-course-in-dubai"
   ],
@@ -1637,7 +1745,8 @@
  },
  "coreldraw-course": {
   "name": "CorelDRAW",
-  "h1": "CorelDRAW Course in Dubai: Hands-On CorelDRAW Training",
+  "h1": "CorelDRAW Training Course",
+  "tagline": "Professional hands-on training in vector drawing, typography and logo design",
   "next": [
    "illustrator-course-in-dubai"
   ],
@@ -1650,7 +1759,8 @@
  },
  "adobe-xd-course-in-dubai": {
   "name": "Adobe XD",
-  "h1": "Adobe XD Course in Dubai: Adobe XD Training with Real Projects",
+  "h1": "Adobe XD Training Course",
+  "tagline": "Professional hands-on training in wireframes, prototypes and UI design",
   "next": [
    "figma-ui-ux-course-in-dubai"
   ],
@@ -1663,7 +1773,8 @@
  },
  "camtasia-course": {
   "name": "Camtasia",
-  "h1": "Camtasia Course in Dubai: Hands-On Camtasia Training",
+  "h1": "Camtasia Training Course",
+  "tagline": "Professional hands-on training in screen recording and video editing",
   "next": [
    "video-editing-course"
   ],
@@ -1676,7 +1787,8 @@
  },
  "figma-ui-ux-course-in-dubai": {
   "name": "Figma UI/UX",
-  "h1": "Figma UI/UX Course in Dubai: Hands-On Figma UI/UX Training",
+  "h1": "Figma UI/UX Training Course",
+  "tagline": "Professional hands-on training in interface design, components and prototyping",
   "next": [
    "adobe-xd-course-in-dubai"
   ],
@@ -1689,7 +1801,8 @@
  },
  "adobe-indesign-course-in-dubai": {
   "name": "Adobe InDesign",
-  "h1": "Adobe InDesign Course in Dubai",
+  "h1": "Adobe InDesign Training Course",
+  "tagline": "Professional hands-on training in page layout for print and digital",
   "next": [
    "illustrator-course-in-dubai"
   ],
@@ -1702,7 +1815,8 @@
  },
  "after-effects-course": {
   "name": "After Effects",
-  "h1": "After Effects Course in Dubai: Hands-On After Effects Training",
+  "h1": "After Effects Training Course",
+  "tagline": "Professional hands-on training in motion graphics and text animation",
   "next": [
    "premiere-pro-course-in-dubai"
   ],
@@ -1715,7 +1829,8 @@
  },
  "sketch-ui-ux-course": {
   "name": "Sketch UI/UX",
-  "h1": "Sketch UI/UX Course in Dubai: Hands-On Sketch UI/UX Training",
+  "h1": "Sketch UI/UX Training Course",
+  "tagline": "Professional hands-on training in wireframes, interfaces and prototypes",
   "next": [
    "figma-ui-ux-course-in-dubai"
   ],
@@ -1728,7 +1843,8 @@
  },
  "autodesk-maya-course-in-dubai": {
   "name": "Autodesk Maya",
-  "h1": "Autodesk Maya Course in Dubai: Hands-On Autodesk Maya Training",
+  "h1": "Autodesk Maya Training Course",
+  "tagline": "Professional hands-on training in 3D modelling, rigging and animation",
   "next": [
    "blender-3d-animation-course-training-in-dubai"
   ],
@@ -1741,7 +1857,8 @@
  },
  "canva-course-in-dubai": {
   "name": "Canva",
-  "h1": "Canva Course in Dubai: Canva Training with Real Projects",
+  "h1": "Canva Training Course",
+  "tagline": "Professional hands-on training in social media graphics and presentations",
   "next": [
    "graphic-design-training-in-dubai"
   ],
@@ -1754,7 +1871,8 @@
  },
  "illustrator-course-in-dubai": {
   "name": "Adobe Illustrator",
-  "h1": "Adobe Illustrator Course in Dubai",
+  "h1": "Adobe Illustrator Training Course",
+  "tagline": "Professional hands-on training in vector drawing, logos and brand design",
   "next": [
    "photoshop-course-in-dubai"
   ],
@@ -1767,7 +1885,8 @@
  },
  "photoshop-course-in-dubai": {
   "name": "Adobe Photoshop",
-  "h1": "Adobe Photoshop Course in Dubai",
+  "h1": "Adobe Photoshop Training Course",
+  "tagline": "Professional hands-on training in photo editing, retouching and compositing",
   "next": [
    "illustrator-course-in-dubai"
   ],
@@ -1780,7 +1899,8 @@
  },
  "premiere-pro-course-in-dubai": {
   "name": "Premiere Pro",
-  "h1": "Premiere Pro Course in Dubai: Hands-On Premiere Pro Training",
+  "h1": "Premiere Pro Training Course",
+  "tagline": "Professional hands-on training in video editing and colour grading",
   "next": [
    "after-effects-course"
   ],
@@ -1793,7 +1913,8 @@
  },
  "social-media-marketing-course": {
   "name": "Social Media Marketing",
-  "h1": "Social Media Marketing Course in Dubai",
+  "h1": "Social Media Marketing Training Course",
+  "tagline": "Professional hands-on training in content, campaigns and paid ads",
   "next": [
    "social-media-optimization-course",
    "canva-course-in-dubai"
@@ -1810,7 +1931,8 @@
  },
  "digital-marketing-course": {
   "name": "Digital Marketing",
-  "h1": "Digital Marketing Course in Dubai",
+  "h1": "Digital Marketing Training Course",
+  "tagline": "Professional hands-on training in SEO, Google Ads and analytics",
   "next": [
    "search-engine-optimization-training",
    "social-media-marketing-course",
@@ -1829,7 +1951,8 @@
  },
  "search-engine-optimization-training": {
   "name": "SEO",
-  "h1": "SEO Course in Dubai: SEO Training from Beginner to Advanced",
+  "h1": "SEO Training Course",
+  "tagline": "Professional hands-on training in keyword research, on-page and technical SEO",
   "suits": "beginners with no SEO or technical background",
   "next": [
    "digital-marketing-course"
@@ -1847,7 +1970,8 @@
  },
  "e-commerce-marketing": {
   "name": "E-commerce Marketing",
-  "h1": "E-commerce Marketing Course in Dubai",
+  "h1": "E-commerce Marketing Training Course",
+  "tagline": "Professional hands-on training in online stores, product pages and ads",
   "next": [
    "digital-marketing-course"
   ],
@@ -1860,7 +1984,8 @@
  },
  "ai-marketing-course-in-dubai": {
   "name": "AI Marketing",
-  "h1": "AI Marketing Course in Dubai: Hands-On AI Marketing Training",
+  "h1": "AI Marketing Training Course",
+  "tagline": "Professional hands-on training in AI content, analytics and chatbots",
   "next": [
    "digital-marketing-course"
   ],
@@ -1873,7 +1998,8 @@
  },
  "social-media-optimization-course": {
   "name": "Social Media Optimization",
-  "h1": "Social Media Optimization Course in Dubai",
+  "h1": "Social Media Optimization Training Course",
+  "tagline": "Professional hands-on training in profiles, content and audience growth",
   "next": [
    "social-media-marketing-course"
   ],
@@ -1886,7 +2012,8 @@
  },
  "accounting-course-in-dubai": {
   "name": "Accounting",
-  "h1": "Accounting Course in Dubai: Hands-On Accounting Training",
+  "h1": "Accounting Training Course",
+  "tagline": "Professional hands-on training in bookkeeping, ledgers and financial statements",
   "suits": "beginners who want a first accounting role and accountants and bookkeepers sharpening their skills",
   "next": [
    "tally-accounting-course-in-dubai",
@@ -1907,7 +2034,8 @@
  },
  "tally-accounting-course-in-dubai": {
   "name": "Tally Accounting",
-  "h1": "Tally Accounting Course in Dubai",
+  "h1": "Tally Accounting Training Course",
+  "tagline": "Professional hands-on training in ledgers, receivables and payables",
   "next": [
    "accounting-course-in-dubai"
   ],
@@ -1920,7 +2048,8 @@
  },
  "odoo-accounting-course-in-dubai": {
   "name": "Odoo Accounting",
-  "h1": "Odoo Accounting Course in Dubai",
+  "h1": "Odoo Accounting Training Course",
+  "tagline": "Professional hands-on training in invoicing, bills and payments",
   "next": [
    "microsoft-dynamics-course"
   ],
@@ -1933,7 +2062,8 @@
  },
  "microsoft-dynamics-course": {
   "name": "Microsoft Dynamics",
-  "h1": "Microsoft Dynamics Course in Dubai",
+  "h1": "Microsoft Dynamics Training Course",
+  "tagline": "Professional hands-on training in CRM, sales and customer service tools",
   "next": [
    "odoo-accounting-course-in-dubai"
   ],
@@ -1946,7 +2076,8 @@
  },
  "quickbooks-accounting-course-in-dubai": {
   "name": "QuickBooks Accounting",
-  "h1": "QuickBooks Accounting Course in Dubai",
+  "h1": "QuickBooks Accounting Training Course",
+  "tagline": "Professional hands-on training in ledgers, payables and payroll",
   "next": [
    "accounting-course-in-dubai"
   ],
@@ -1959,7 +2090,8 @@
  },
  "swift-banking-operations-course-in-dubai": {
   "name": "SWIFT Banking",
-  "h1": "SWIFT Banking Course in Dubai: Hands-On SWIFT Banking Training",
+  "h1": "SWIFT Banking Training Course",
+  "tagline": "Professional hands-on training in payment messages and trade finance",
   "next": [
    "accounting-course-in-dubai",
    "fintech-development-course-in-dubai"

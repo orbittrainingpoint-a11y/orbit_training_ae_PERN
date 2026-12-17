@@ -5,7 +5,7 @@ import { guidesForCourse, postPath } from '../../../../lib/relatedPosts';
 
 import { categoryHref, courseDisplayName, courseWithWord } from '../../../../lib/courseDisplay';
 import {
-  courseHeading, courseIntro, coursePage, coursePath, courseShortName,
+  courseHeading, courseIntro, coursePage, coursePath, courseShortName, courseTagline,
 } from '../../../../lib/courseIntro';
 import { decodeEntities, toParagraphs, toPlainText } from '../../../../lib/safeHtml';
 import {
@@ -170,6 +170,9 @@ export default async function CoursePage({ params }) {
               </a>
             )}
             <h1 className="mt-6 text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] max-w-2xl mx-auto lg:mx-0">{courseHeading(course)}</h1>
+            {courseTagline(course) && (
+              <p className="mt-3 text-accent text-lg sm:text-xl font-medium max-w-2xl mx-auto lg:mx-0">{courseTagline(course)}</p>
+            )}
             <p className="mt-5 text-neutral text-lg max-w-xl mx-auto lg:mx-0">{courseIntro(course)}</p>
             {hero && (
               <p className="mt-4 text-neutral max-w-xl mx-auto lg:mx-0">{hero}</p>
