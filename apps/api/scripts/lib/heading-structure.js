@@ -120,9 +120,15 @@ function restructure(html, loc, name) {
     // The pay note belongs with the careers text, not after the course links.
     if (key === 'related') { tail += `\n${body.replace(PAY, (x) => { pay = x.trim(); return ''; })}`; continue; }
     const k = key === 'how' ? 'what' : key;
-    if (k !== 'other' && by[k]) { by[k].bodies.push(body); by[k].titles.push([key, title]); continue; }
+    if (k === 'other') {
+      const short = SHORT.reduce((t, [r, v]) => t.replace(r, v), title);
+      const same = groups.find((g) => g.k === 'other' && g.short === short);
+      if (same) same.bodies.push(body); else groups.push({ k, short, titles: [[key, title]], bodies: [body] });
+      continue;
+    }
+    if (by[k]) { by[k].bodies.push(body); by[k].titles.push([key, title]); continue; }
     const g = { k, titles: [[key, title]], bodies: [body] };
-    if (k !== 'other') by[k] = g; groups.push(g);
+    by[k] = g; groups.push(g);
   }
   if (pay && by.careers) by.careers.bodies.push(pay);
   const rank = (g) => { const i = ORDER.indexOf(g.k); return i < 0 ? ORDER.indexOf('other') : i; };
@@ -131,7 +137,7 @@ function restructure(html, loc, name) {
   for (const g of sorted) {
     const body = dedupe(g.bodies.join('\n'), seen); if (!strip(body)) continue;
     let h;
-    if (g.k === 'other') h = SHORT.reduce((t, [r, v]) => t.replace(r, v), g.titles[0][1]);
+    if (g.k === 'other') h = g.short;
     else if (g.k === 'what') {
       h = g.titles.map(([, t]) => t).find((t) => (loc === 'ar' ? /^ما (هو|هي)/ : /^What (Is|Are) /).test(t) && t.length <= 45)
         || (loc === 'ar' ? g.titles[0][1] : LABEL.en.what(name));
