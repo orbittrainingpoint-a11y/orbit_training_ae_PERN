@@ -22,6 +22,7 @@ import LeadCaptureModal from '../../../../components/LeadCaptureModal';
 import TrainerCard from '../../../../components/TrainerCard';
 import ClassSchedule from '../../../../components/ClassSchedule';
 import ReadMoreSection from '../../../../components/ReadMoreSection';
+import { PARENTS, hubOfCourse } from '../../../../lib/courseHubs';
 import CoursePath from '../../../../components/CoursePath';
 import CourseTrustStatement from '../../../../components/CourseTrustStatement';
 
@@ -104,11 +105,14 @@ export default async function CoursePage({ params }) {
   const course = await getCourse(slug);
   if (!course) notFound();
 
+  const topic = hubOfCourse(course.slug);
   // One list feeds both the visible breadcrumb and its schema, so they cannot disagree.
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Courses', path: '/courses' },
-    ...(course.category?.slug ? [{ name: course.category.name, path: categoryHref(course.category.slug) }] : []),
+    ...(topic
+      ? [{ name: PARENTS[topic.parent], path: `/${topic.parent}` }, { name: topic.name, path: topic.path }]
+      : course.category?.slug ? [{ name: course.category.name, path: categoryHref(course.category.slug) }] : []),
     { name: course.name, path: `/courses/${course.slug}` },
   ];
   const jsonLd = buildJsonLd([
@@ -226,7 +230,7 @@ export default async function CoursePage({ params }) {
           <div className="lbl">FIG.01 — OVERVIEW</div>
           <span className="eyebrow">Overview</span>
           <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug">
-            Why Take the <span className="text-accent">{courseWithWord(course.name)}</span> in Dubai?
+            Why Take <span className="text-accent">This Course</span>?
           </h2>
           <div className="mt-5">
             {webParagraphs.map((para, i) => (
@@ -253,7 +257,7 @@ export default async function CoursePage({ params }) {
           <section>
             <div className="lbl">FIG.02 — CURRICULUM</div>
             <h2 className="bg-accent text-background font-semibold text-base rounded-button px-6 py-3.5 mb-6">
-              What Does the {courseWithWord(course.name)} Cover?
+              What You Will Learn in the {courseShortName(course)} Course
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {course.curriculumItems.map((item) => (
@@ -264,7 +268,7 @@ export default async function CoursePage({ params }) {
               ))}
             </ul>
           </section>
-          <CertificateCard courseId={course.id} courseName={course.name} title={`${courseWithWord(course.name)} Certificate`} />
+          <CertificateCard courseId={course.id} courseName={course.name} title="Your Certificate" />
         </div>
       )}
 
@@ -274,7 +278,7 @@ export default async function CoursePage({ params }) {
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="eyebrow">Meet your mentor</span>
             <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
-              Meet Your <span className="text-accent">{courseWithWord(course.name)}</span> Trainer
+              Meet Your <span className="text-accent">Trainer</span>
             </h2>
           </div>
           <div className="space-y-8">
@@ -286,8 +290,8 @@ export default async function CoursePage({ params }) {
       )}
 
       <div className="container-boxed py-16 lg:py-20 border-t border-secondary/20 space-y-16 lg:space-y-20">
-        <ClassSchedule title={`${courseWithWord(course.name)} Class Schedule in Dubai`} />
-        <ReadMoreSection label={courseWithWord(course.name)} html={[course.fullDescription1, course.fullDescription2].filter(Boolean).join('\n')} />
+        <ClassSchedule title="Class Schedule" />
+        <ReadMoreSection label="Course Details" text={{ fig: 'FIG.05 — IN DEPTH', eyebrow: 'In depth', suffix: '', more: 'Read More', less: 'Read Less' }} html={[course.fullDescription1, course.fullDescription2].filter(Boolean).join('\n')} />
 
         {course.faqs?.length > 0 && (
           <section>
@@ -295,7 +299,7 @@ export default async function CoursePage({ params }) {
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="eyebrow">FAQ</span>
               <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
-                Frequently Asked Questions About the <span className="text-accent">{courseWithWord(course.name)}</span>
+                <span className="text-accent">{courseShortName(course)} Course</span> FAQs
               </h2>
             </div>
             <div className="max-w-3xl mx-auto">
@@ -304,12 +308,12 @@ export default async function CoursePage({ params }) {
           </section>
         )}
 
-        <CoursePath path={path} title={<>What to Learn After the <span className="text-accent">{courseWithWord(course.name)}</span></>} />
+        <CoursePath path={path} title={<>What to Learn <span className="text-accent">Next</span></>} />
 
         {guides.length > 0 && (
           <section>
             <h2 className="text-2xl lg:text-3xl font-semibold mb-6">
-              Guides About the <span className="text-accent">{courseWithWord(course.name)}</span>
+              Helpful <span className="text-accent">Guides</span>
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {guides.map((p) => (
@@ -323,7 +327,7 @@ export default async function CoursePage({ params }) {
           </section>
         )}
 
-        <RelatedCourses courses={course.relatedCourses} title={`Courses Related to ${courseWithWord(course.name)}`} />
+        <RelatedCourses courses={course.relatedCourses} title="Related Courses" />
 
         {sources.length > 0 && (
           <section>

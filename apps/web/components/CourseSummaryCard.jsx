@@ -20,7 +20,7 @@ export default function CourseSummaryCard({ course }) {
       )}
 
       <div className="p-6">
-        <h3 className="font-mono font-medium mb-4 text-accent text-xs uppercase tracking-wide">{course.name} at a Glance</h3>
+        <h3 className="font-mono font-medium mb-4 text-accent text-xs uppercase tracking-wide">Course at a Glance</h3>
         <ul className="text-sm text-neutral space-y-3 mb-6">
           {course.category?.name && (
             <li className="flex items-center gap-2.5"><ChevronIcon />{course.category.name}</li>

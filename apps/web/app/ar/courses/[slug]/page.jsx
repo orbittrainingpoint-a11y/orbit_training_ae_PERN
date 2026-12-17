@@ -209,7 +209,7 @@ export default async function ArabicCoursePage({ params }) {
         <section className="container-boxed py-16 lg:py-20">
           <span className="eyebrow">نظرة عامة</span>
           <h2 className="mt-5 text-2xl lg:text-3xl font-semibold leading-snug max-w-3xl">
-            لماذا تختار <span className="text-accent">{t.name}</span>؟
+            لماذا تختار <span className="text-accent">هذه الدورة</span>؟
           </h2>
           <div className="mt-5 max-w-3xl">
             {webParagraphs.map((para, i) => (
@@ -222,7 +222,7 @@ export default async function ArabicCoursePage({ params }) {
 
       {/* At a glance — every value comes from the translation record or applies to all courses */}
       <section className="container-boxed pb-16 lg:pb-20">
-        <h2 className="text-2xl lg:text-3xl font-semibold mb-6">تفاصيل {t.name} في لمحة</h2>
+        <h2 className="text-2xl lg:text-3xl font-semibold mb-6">الدورة في لمحة</h2>
         <div className="surface-card overflow-x-auto max-w-3xl">
           <table className="w-full text-sm text-start">
             <tbody className="divide-y divide-secondary/20">
@@ -268,7 +268,7 @@ export default async function ArabicCoursePage({ params }) {
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="eyebrow">تعرّف على مدربك</span>
             <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
-              تعرّف على مدرب <span className="text-accent">{t.name}</span>
+              تعرّف على <span className="text-accent">مدربك</span>
             </h2>
           </div>
           <div className="space-y-6 max-w-3xl mx-auto">
@@ -295,9 +295,9 @@ export default async function ArabicCoursePage({ params }) {
 
       <div className="container-boxed py-16 lg:py-20 border-t border-secondary/20 space-y-16 lg:space-y-20">
         <ReadMoreSection
-          label={t.name}
+          label="تفاصيل الدورة"
           html={[t.fullDescription1, t.fullDescription2].filter(Boolean).join('\n')}
-          text={{ fig: 'الشكل 05 — بالتفصيل', eyebrow: 'تفاصيل الدورة', suffix: ' — وصف تفصيلي', more: 'اقرأ المزيد', less: 'عرض أقل' }}
+          text={{ fig: 'الشكل 05 — بالتفصيل', eyebrow: 'بالتفصيل', suffix: '', more: 'اقرأ المزيد', less: 'عرض أقل' }}
         />
 
         {faqs.length > 0 && (
@@ -305,7 +305,7 @@ export default async function ArabicCoursePage({ params }) {
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="eyebrow">الأسئلة الشائعة</span>
               <h2 className="mt-5 text-2xl lg:text-3xl font-semibold">
-                الأسئلة الشائعة حول <span className="text-accent">{t.name}</span>
+                <span className="text-accent">الأسئلة الشائعة</span>
               </h2>
             </div>
             <div className="max-w-3xl mx-auto">
@@ -317,13 +317,13 @@ export default async function ArabicCoursePage({ params }) {
         <CoursePath
           path={coursePath(slug, arNames)}
           base="/ar/courses"
-          title={<>ماذا تتعلم بعد <span className="text-accent">{t.name}</span>؟</>}
+          title={<>ماذا تتعلم <span className="text-accent">بعد ذلك</span>؟</>}
           text={{ next: 'الخطوة التالية', before: 'يُفضَّل البدء بها' }}
         />
 
         {related.length > 0 && (
           <section>
-            <h2 className="text-2xl lg:text-3xl font-semibold mb-8">دورات ذات صلة بـ<span className="text-accent">{t.name}</span></h2>
+            <h2 className="text-2xl lg:text-3xl font-semibold mb-8">دورات <span className="text-accent">ذات صلة</span></h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {related.map((r) => (
                 <li key={r.id}>

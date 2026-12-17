@@ -4,6 +4,7 @@ import CourseCard from './CourseCard';
 import PageHero from './PageHero';
 import JsonLd from './JsonLd';
 import { buildJsonLd, breadcrumbSchema, courseListSchema } from '../lib/seo';
+import CourseHubLinks from './CourseHubLinks';
 import OrbitFactsSection from './OrbitFactsSection';
 
 // Renders a dedicated category hub at its own top-level URL (e.g. /engineering-courses),
@@ -44,6 +45,8 @@ export default async function CategoryCoursesPage({ categorySlugs, heroEyebrow, 
             All Courses
           </Link>
         </div>
+
+        <CourseHubLinks parent={path.slice(1)} className="mb-14" />
 
         {groups.map((g) => (
           <section key={g.slug} id={g.slug} className="mb-12 scroll-mt-28">

@@ -1,4 +1,5 @@
 import { buildUrlset } from '../../lib/sitemap';
+import { HUBS } from '../../lib/courseHubs';
 import { getJobs, getTrainers } from '../../lib/api';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3010';
@@ -19,6 +20,7 @@ export async function GET() {
     { loc: `${SITE_URL}/for-corporate`, priority: '0.7', changefreq: 'monthly' },
     { loc: `${SITE_URL}/engineering-courses`, priority: '0.7', changefreq: 'weekly' },
     { loc: `${SITE_URL}/computer-and-it-training`, priority: '0.7', changefreq: 'weekly' },
+    ...HUBS.map((h) => ({ loc: `${SITE_URL}${h.path}`, priority: '0.8', changefreq: 'weekly' })),
     { loc: `${SITE_URL}/trainers`, priority: '0.6', changefreq: 'weekly' },
     { loc: `${SITE_URL}/career`, priority: '0.5', changefreq: 'weekly' },
     { loc: `${SITE_URL}/privacy-policy`, priority: '0.3', changefreq: 'yearly' },

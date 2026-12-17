@@ -1,3 +1,4 @@
+import { HUBS } from '../../lib/courseHubs';
 import { getCourses, getCourseTranslations } from '../../lib/api';
 import { courseDisplayName } from '../../lib/courseDisplay';
 import { fullAddress, getBusinessInfo } from '../../lib/business';
@@ -59,6 +60,9 @@ Address: ${fullAddress(biz)}
 - [Blog](${SITE_URL}/blog): Articles on course topics, industry trends, and career guidance
 - [Career](${SITE_URL}/career): Current openings at Orbit Training Center
 - [Privacy Policy](${SITE_URL}/privacy-policy)
+
+## Course topics
+${HUBS.map((h) => `- [${h.name}](${SITE_URL}${h.path}): comparison, learning path and common questions`).join('\n')}
 
 ${categorySections}
 ${arabicSection(arRows)}

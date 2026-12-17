@@ -1,0 +1,812 @@
+[
+ {
+  "parent": "engineering-courses",
+  "slug": "cad-bim-courses",
+  "name": "CAD, Revit and BIM Courses",
+  "title": "BIM Courses in Dubai | AutoCAD, Revit & Navisworks Training",
+  "meta": "BIM courses in Dubai: AutoCAD, Revit, Navisworks, Dynamo and ISO 19650. Compare hours and trainers, then pick the right order. Free demo class.",
+  "intro": "BIM courses at Orbit Training Center in Dubai cover the full route from 2D drafting to coordinating a whole project model. You can study at our Al Barsha 1 centre or join live online, and each course can be taken on its own.",
+  "choose": [
+   "Choose AutoCAD if you need to read, edit or produce drawings and have never used CAD. It is also the quickest way to check whether you enjoy this work.",
+   "Choose Revit if your office already delivers models. Architects take Revit Architecture, and façade specialists add Revit Facade Design. Revit BIM is for people who combine the work of several disciplines.",
+   "Choose Navisworks, BIM 360 or BIM Manager once you can model. They deal with clash detection, shared files and running the process, so they make little sense as a first course."
+  ],
+  "steps": [
+   {
+    "slug": "autocad-training-course-in-dubai-4",
+    "why": "2D drafting and an introduction to 3D"
+   },
+   {
+    "slug": "revit-architecture-training-course-dubai",
+    "why": "building models, sheets and schedules"
+   },
+   {
+    "slug": "revit-bim-training-course",
+    "why": "working across disciplines"
+   },
+   {
+    "slug": "navisworks-course",
+    "why": "clash detection and coordination"
+   },
+   {
+    "slug": "bim-manager-training-program",
+    "why": "standards, people and process"
+   },
+   {
+    "slug": "bim-standards-iso-19650-course-in-dubai",
+    "why": "information management"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Should I learn AutoCAD or Revit first?",
+    "answer": "If you have never drawn on a computer, start with AutoCAD, because it teaches drawing conventions that Revit assumes you know. If you already read drawings comfortably, you can go straight to Revit."
+   },
+   {
+    "question": "Is BIM the same as Revit?",
+    "answer": "No. BIM is a way of managing building information across a project. Revit is one program used to create the models. Navisworks, BIM 360 and ISO 19650 cover the coordination and management side."
+   },
+   {
+    "question": "Which course suits a BIM coordinator role?",
+    "answer": "Revit BIM followed by Navisworks is a sensible combination, because coordinators need to understand models and also find and report clashes."
+   }
+  ],
+  "courses": [
+   "autocad-training-course-in-dubai-4",
+   "revit-architecture-training-course-dubai",
+   "revit-bim-training-course",
+   "navisworks-course",
+   "bim-manager-training-program",
+   "bim-standards-iso-19650-course-in-dubai",
+   "revit-facade-design-training-course-in-dubai",
+   "autodesk-forma-course-in-dubai",
+   "dynamo-course",
+   "bim-360-construction-cloud-course-in-dubai",
+   "revit-courses",
+   "bentley-microstation-course-in-dubai"
+  ]
+ },
+ {
+  "parent": "engineering-courses",
+  "slug": "structural-design-courses",
+  "name": "Structural Design and Analysis Courses",
+  "title": "Structural Design Courses in Dubai | ETABS, STAAD, SAFE",
+  "meta": "Structural design courses in Dubai: ETABS, STAAD Pro, SAFE, SAP2000, Tekla and Robot. See which program fits buildings, steel or bridges.",
+  "intro": "Structural design courses at Orbit Training Center in Dubai teach the analysis, design and detailing software used by consultants and contractors. Classes run at Al Barsha 1 or live online, and they are most useful if you already know basic structural theory.",
+  "choose": [
+   "For multi-storey concrete buildings, start with ETABS, then add CSI SAFE for slabs and foundations.",
+   "For steel structures and general frames, STAAD Pro is a common choice. SAP2000 handles unusual shapes and more general analysis.",
+   "For modelling and shop drawings, take Revit Structure or Tekla Structures. They produce the model and drawings and do not replace analysis software. Structural Bridge Design is for bridges and moving loads."
+  ],
+  "steps": [
+   {
+    "slug": "etabs-structure-course-training-in-dubai",
+    "why": "analysis and design of buildings"
+   },
+   {
+    "slug": "safe-structure-course-training-in-dubai",
+    "why": "slabs and foundations"
+   },
+   {
+    "slug": "staad-pro-course",
+    "why": "steel and general frames"
+   },
+   {
+    "slug": "structural-bridge-design-course-in-dubai",
+    "why": "decks and moving loads"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "ETABS or STAAD Pro: which should I learn first?",
+    "answer": "Learn ETABS first if you design multi-storey buildings, and STAAD Pro first if you work on steel or industrial structures. If you are job hunting, check which one appears in the adverts you want to answer."
+   },
+   {
+    "question": "Do I need an engineering degree?",
+    "answer": "You do not need to show a degree to join, but you need to understand loads, bending and shear to judge the results. The courses teach the software and its design workflow, not a full structural engineering syllabus."
+   },
+   {
+    "question": "Do these courses approve me to sign designs?",
+    "answer": "No. They teach software skills. Responsibility for signing and submitting designs depends on professional registration with the relevant authority."
+   }
+  ],
+  "courses": [
+   "etabs-structure-course-training-in-dubai",
+   "safe-structure-course-training-in-dubai",
+   "staad-pro-course",
+   "structural-bridge-design-course-in-dubai",
+   "revit-structure-training-in-dubai",
+   "tekla-structure-training-in-dubai",
+   "sap2000-course",
+   "robot-structural-analysis-course-in-dubai"
+  ]
+ },
+ {
+  "parent": "engineering-courses",
+  "slug": "mep-design-courses",
+  "name": "MEP and Electrical Design Courses",
+  "title": "MEP Courses in Dubai | Revit MEP, AutoCAD MEP & DIALux",
+  "meta": "MEP courses in Dubai: Revit MEP, AutoCAD MEP, AutoCAD Electrical and DIALux lighting design. Compare hours and trainers. Free demo class.",
+  "intro": "MEP courses at Orbit Training Center in Dubai teach the design software used for mechanical, electrical and plumbing services. There are four courses, taught at Al Barsha 1 or live online, and the right one depends on whether you deliver drawings, models, control schematics or lighting calculations.",
+  "choose": [
+   "Choose Revit MEP if your projects are delivered as models that must be coordinated with architecture and structure.",
+   "Choose AutoCAD MEP if your team still issues 2D drawings but wants ready-made ducts, pipes and cable trays.",
+   "Choose AutoCAD Electrical for control panels and wiring schematics. Choose DIALux if you need lighting layouts and lux-level calculations."
+  ],
+  "steps": [
+   {
+    "slug": "autocad-mep-course-in-dubai",
+    "why": "2D services drawings"
+   },
+   {
+    "slug": "revit-mep-training-course-in-dubai",
+    "why": "coordinated 3D models"
+   },
+   {
+    "slug": "dialux-course-in-dubai",
+    "why": "lighting design"
+   },
+   {
+    "slug": "autocad-electrical-course",
+    "why": "control schematics and panels"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "What is the difference between Revit MEP and AutoCAD MEP?",
+    "answer": "Revit MEP builds a coordinated 3D model from which drawings are produced. AutoCAD MEP adds building-services tools to a drawing program. Projects that require BIM usually need Revit MEP."
+   },
+   {
+    "question": "Is AutoCAD Electrical for building wiring?",
+    "answer": "It is mainly for control systems: schematics, panel layouts, wire numbers and component lists. For power and lighting layouts in buildings, Revit MEP, AutoCAD MEP and DIALux are closer to the job."
+   },
+   {
+    "question": "What should I learn after Revit MEP?",
+    "answer": "Navisworks is the natural next step, because it is used to find clashes between services, structure and architecture."
+   }
+  ],
+  "courses": [
+   "autocad-mep-course-in-dubai",
+   "revit-mep-training-course-in-dubai",
+   "dialux-course-in-dubai",
+   "autocad-electrical-course"
+  ]
+ },
+ {
+  "parent": "engineering-courses",
+  "slug": "civil-infrastructure-courses",
+  "name": "Civil, Roads and GIS Courses",
+  "title": "Civil Engineering Courses in Dubai | Civil 3D, GIS & Roads",
+  "meta": "Civil engineering courses in Dubai: Civil 3D, InfraWorks, OpenRoads, OpenFlows, ArcGIS and QGIS. Roads, drainage and mapping. Free demo.",
+  "intro": "Civil engineering courses at Orbit Training Center in Dubai cover road design, drainage, infrastructure modelling and GIS mapping. All are trainer-led at Al Barsha 1 or live online, with both Autodesk and Bentley software available.",
+  "choose": [
+   "For roads, grading and drainage layouts, Civil 3D is the starting point. Add InfraWorks for early planning and Vehicle Tracking for turning checks.",
+   "If your client works in Bentley software, take OpenRoads for roads and OpenFlows for water and drainage networks.",
+   "For maps and spatial data, choose ArcGIS if your employer uses Esri software, or QGIS if you want a free, open-source program."
+  ],
+  "steps": [
+   {
+    "slug": "autocad-civil-3d-training-course-in-dubai",
+    "why": "surfaces, alignments and corridors"
+   },
+   {
+    "slug": "infraworks-course-in-dubai",
+    "why": "concept design and presentation"
+   },
+   {
+    "slug": "autodesk-vehicle-tracking-course-in-dubai",
+    "why": "swept-path checks"
+   },
+   {
+    "slug": "revit-infrastructure-course-in-dubai-2",
+    "why": "modelling for infrastructure projects"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Is Civil 3D or OpenRoads better?",
+    "answer": "They cover similar road-design work. The project decides: use the software your client or employer specifies. With no project in mind, Civil 3D is the safer first choice."
+   },
+   {
+    "question": "ArcGIS or QGIS: which should I learn?",
+    "answer": "ArcGIS suits people joining an organisation that already uses Esri. QGIS is free, so it suits consultants, students and small teams. The mapping ideas carry over from one to the other."
+   },
+   {
+    "question": "Do I need AutoCAD before Civil 3D?",
+    "answer": "It helps, because Civil 3D is built on AutoCAD and uses the same drawing commands. If you are new to both, take the AutoCAD course first."
+   }
+  ],
+  "courses": [
+   "autocad-civil-3d-training-course-in-dubai",
+   "infraworks-course-in-dubai",
+   "autodesk-vehicle-tracking-course-in-dubai",
+   "revit-infrastructure-course-in-dubai-2",
+   "esri-arcgis-course",
+   "revit-infrastructure-training-course-in-dubai",
+   "openroads-course-in-dubai",
+   "openflows-course-in-dubai",
+   "qgis-course-in-dubai"
+  ]
+ },
+ {
+  "parent": "engineering-courses",
+  "slug": "interior-design-3d-courses",
+  "name": "Interior Design and 3D Visualisation Courses",
+  "title": "Interior Design Courses in Dubai | 3ds Max, SketchUp, V-Ray",
+  "meta": "Interior design courses in Dubai: interior design diploma, SketchUp, 3ds Max, V-Ray, Lumion and more. Compare hours and find your level.",
+  "intro": "Interior design courses at Orbit Training Center in Dubai range from full interior design programmes to single-software courses in modelling and rendering. You can attend at Al Barsha 1 or live online.",
+  "choose": [
+   "If you want to become an interior designer, choose the Interior Design course for a shorter start or the Interior Design Diploma for the longer programme.",
+   "If you already design and need to model faster, SketchUp is the easiest to pick up. 3ds Max offers more control for detailed scenes, and Rhino with Grasshopper suits complex shapes.",
+   "If you need images for clients, V-Ray is for high-quality stills. Enscape, Lumion and Twinmotion are for fast visuals and walkthroughs."
+  ],
+  "steps": [
+   {
+    "slug": "interior-design-training-course-in-dubai",
+    "why": "space, materials and drawings"
+   },
+   {
+    "slug": "sketchup-training-course-in-dubai",
+    "why": "quick 3D models"
+   },
+   {
+    "slug": "3ds-max-training-course-in-dubai",
+    "why": "detailed modelling"
+   },
+   {
+    "slug": "vray-training-course-in-dubai",
+    "why": "realistic rendering"
+   },
+   {
+    "slug": "lumion-training-course-in-dubai",
+    "why": "fast walkthroughs"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "What is the difference between the Interior Design course and the Diploma?",
+    "answer": "The diploma is the longer programme, with 3-month and 6-month tracks. The course covers the essentials in less time. Our advisors can compare both with you before you enrol."
+   },
+   {
+    "question": "Which rendering program should I learn?",
+    "answer": "Learn V-Ray if image quality matters most and you use 3ds Max, SketchUp or Revit. Learn Enscape, Lumion or Twinmotion if speed and video walkthroughs matter more."
+   },
+   {
+    "question": "Can I join without drawing skills?",
+    "answer": "Yes. The beginner courses start with the basics. Being able to sketch helps you explain ideas, but it is not a condition of joining."
+   }
+  ],
+  "courses": [
+   "interior-design-training-course-in-dubai",
+   "sketchup-training-course-in-dubai",
+   "3ds-max-training-course-in-dubai",
+   "vray-training-course-in-dubai",
+   "lumion-training-course-in-dubai",
+   "interior-design-certified-diploma-course-dubai",
+   "grasshopper-course-in-dubai",
+   "rhino-course-in-dubai",
+   "allplan-course-in-dubai",
+   "enscape-render-course",
+   "vectorworks-course",
+   "archicad-course",
+   "twinmotion-course-in-dubai"
+  ]
+ },
+ {
+  "parent": "engineering-courses",
+  "slug": "project-planning-qs-courses",
+  "name": "Project Planning and Quantity Surveying Courses",
+  "title": "Quantity Surveying & Planning Courses in Dubai | Primavera",
+  "meta": "Quantity surveying and planning courses in Dubai: QS, estimation, CostX, PlanSwift, Primavera P6 and MS Project. Find the one for your role.",
+  "intro": "Project planning and quantity surveying courses at Orbit Training Center in Dubai deal with two questions every project is judged on: how much it costs and when it finishes. Classes run at Al Barsha 1 or live online.",
+  "choose": [
+   "For a QS career, start with Quantity Surveying, the broader of the two costing courses.",
+   "If you mainly price work, Quantity Estimation is more focused. CostX and PlanSwift then teach digital takeoff.",
+   "For planning, choose Primavera P6 for large construction and engineering projects, or MS Project for smaller ones and for teams outside construction."
+  ],
+  "steps": [
+   {
+    "slug": "quantity-surveying-course",
+    "why": "measurement and cost management"
+   },
+   {
+    "slug": "quantity-estimation-course",
+    "why": "pricing and takeoff"
+   },
+   {
+    "slug": "cost-x-training-course-in-dubai",
+    "why": "digital takeoff and cost planning"
+   },
+   {
+    "slug": "primavera-course-in-dubai-2",
+    "why": "project scheduling"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "What is the difference between quantity surveying and estimation?",
+    "answer": "Estimation works out what a job is likely to cost before it starts. Quantity surveying includes that and continues through the contract, with valuations, variations and final accounts."
+   },
+   {
+    "question": "Primavera P6 or MS Project?",
+    "answer": "Primavera P6 is widely used on large construction projects with many activities and contractors. MS Project is easier to learn and works well for smaller projects."
+   },
+   {
+    "question": "CostX or PlanSwift?",
+    "answer": "Both measure quantities from drawings. CostX also works with BIM models and links quantities to cost plans. PlanSwift is simpler and concentrates on fast takeoff from plans."
+   }
+  ],
+  "courses": [
+   "quantity-surveying-course",
+   "quantity-estimation-course",
+   "cost-x-training-course-in-dubai",
+   "primavera-course-in-dubai-2",
+   "planswift-course",
+   "microsoft-project-course"
+  ]
+ },
+ {
+  "parent": "engineering-courses",
+  "slug": "mechanical-design-courses",
+  "name": "Mechanical and Product Design Courses",
+  "title": "Mechanical Design Courses in Dubai | SolidWorks, Inventor",
+  "meta": "Mechanical design courses in Dubai: SolidWorks, Inventor, CATIA, Creo, Fusion 360 and 3D printing. Compare the programs and hours. Free demo.",
+  "intro": "Mechanical design courses at Orbit Training Center in Dubai teach 3D part modelling, assemblies and manufacturing drawings. Every class is trainer-led, at Al Barsha 1 or live online, and you choose the program that matches your industry.",
+  "choose": [
+   "SolidWorks is a good general choice for machinery, fabrication and product design. Inventor suits companies that already use AutoCAD and other Autodesk products.",
+   "CATIA is associated with aerospace and automotive surfaces, and Creo Parametric with engineering teams that rely on strict parametric control.",
+   "Fusion 360 combines design and manufacturing tools in one package, which suits makers and start-ups. 3D Printing is the practical follow-on for prototypes."
+  ],
+  "steps": [
+   {
+    "slug": "autodesk-inventor-course",
+    "why": "parametric parts and assemblies"
+   },
+   {
+    "slug": "solidworks-course-dubai",
+    "why": "product and machine design"
+   },
+   {
+    "slug": "fusion-360-training-course-in-dubai",
+    "why": "design linked to manufacturing"
+   },
+   {
+    "slug": "3d-printing-course",
+    "why": "turning models into prototypes"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Which mechanical CAD program should I learn first?",
+    "answer": "If you have no employer requirement, SolidWorks or Inventor is a sensible start. The main ideas of sketches, features and assemblies transfer to the other programs."
+   },
+   {
+    "question": "Which course covers CNC or CAM?",
+    "answer": "Fusion 360 includes CAM tools alongside design. If your main interest is programming CNC machines, contact us first so that we can tell you what the current course covers."
+   },
+   {
+    "question": "Do I need AutoCAD before SolidWorks?",
+    "answer": "No. SolidWorks works in 3D from the beginning. Being able to read engineering drawings helps more than AutoCAD experience."
+   }
+  ],
+  "courses": [
+   "autodesk-inventor-course",
+   "solidworks-course-dubai",
+   "fusion-360-training-course-in-dubai",
+   "3d-printing-course",
+   "creo-parametric-course",
+   "autodesk-vault-plm-course-in-dubai",
+   "catia-course-in-dubai"
+  ]
+ },
+ {
+  "parent": "engineering-courses",
+  "slug": "solar-courses",
+  "name": "Solar and Renewable Energy Courses",
+  "title": "Solar Courses in Dubai | Solar PV, Technician & PVsyst",
+  "meta": "Solar courses in Dubai: Solar PV design, solar technician skills and PVsyst simulation. See which of the three fits your role. Free demo class.",
+  "intro": "Solar courses at Orbit Training Center in Dubai cover system design, installation skills and energy simulation. The three courses are separate, so an engineer, a technician and an analyst can each choose the one that matches the job.",
+  "choose": [
+   "Solar PV is for people who design or manage photovoltaic systems.",
+   "Solar Technician is for hands-on work such as installing, wiring and maintaining systems.",
+   "PVsyst is for estimating how much energy a system will produce and presenting the result in a report. It is most useful once you understand PV design."
+  ],
+  "steps": [
+   {
+    "slug": "solar-professional-course",
+    "why": "system design"
+   },
+   {
+    "slug": "pvsyst-course-in-dubai",
+    "why": "yield simulation"
+   },
+   {
+    "slug": "solar-technician-training-course",
+    "why": "installation and maintenance"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Which solar course is best for beginners?",
+    "answer": "Choose Solar Technician if you want practical site work, and Solar PV if you want design or project work."
+   },
+   {
+    "question": "Does a course give me permission to install solar systems in Dubai?",
+    "answer": "No. A training certificate is not a licence. Rooftop systems connected to the grid follow the rules of DEWA’s Shams Dubai programme, so check the current requirements with DEWA."
+   },
+   {
+    "question": "Do I need electrical knowledge?",
+    "answer": "Basic electrical knowledge helps, especially for Solar Technician. Tell us your background at the free demo and we will suggest where to start."
+   }
+  ],
+  "courses": [
+   "solar-professional-course",
+   "pvsyst-course-in-dubai",
+   "solar-technician-training-course"
+  ]
+ },
+ {
+  "parent": "computer-and-it-training",
+  "slug": "networking-cloud-courses",
+  "name": "Networking, Cybersecurity and Cloud Courses",
+  "title": "Networking Courses in Dubai | CCNA, CCNP, Fortinet & Cloud",
+  "meta": "Networking courses in Dubai: CCNA, CCNP, Fortinet, CompTIA, AWS, Azure and server administration. Follow a clear path. Free demo class.",
+  "intro": "Networking courses at Orbit Training Center in Dubai cover Cisco networks, firewalls, servers, cloud platforms and CCTV. They are trainer-led at Al Barsha 1 or live online. Vendor exams are booked separately from the course.",
+  "choose": [
+   "New to IT? Start with Essential Networking or CompTIA, then move on to CCNA.",
+   "Already supporting networks? CCNA leads to CCNP and ENCOR. Fortinet FortiGate is the security branch.",
+   "Working with servers or cloud? Take Windows Server or Linux Server for administration, and AWS or Azure according to the platform your company uses."
+  ],
+  "steps": [
+   {
+    "slug": "essential-networking-course",
+    "why": "how networks work"
+   },
+   {
+    "slug": "ccna-course-in-dubai",
+    "why": "routing, switching and security basics"
+   },
+   {
+    "slug": "fortinet-fortigate-firewall-course-in-dubai",
+    "why": "firewall administration"
+   },
+   {
+    "slug": "ccnp-course-in-dubai",
+    "why": "enterprise networking"
+   },
+   {
+    "slug": "ccnp-encor-350-401-preparation-course-dubai",
+    "why": "core exam preparation"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Can I start with CCNA if I have no IT background?",
+    "answer": "You can, but it is easier after Essential Networking, which explains the basics at a slower pace."
+   },
+   {
+    "question": "Is the Cisco exam included in the course?",
+    "answer": "The course prepares you for the exam, which is booked separately with the exam provider. Ask us for the current exam details when you enrol."
+   },
+   {
+    "question": "AWS or Azure: which should I choose?",
+    "answer": "Choose the platform your employer or target employer uses. Azure fits companies built around Microsoft products, while AWS is widely used for web applications and start-ups."
+   }
+  ],
+  "courses": [
+   "essential-networking-course",
+   "ccna-course-in-dubai",
+   "fortinet-fortigate-firewall-course-in-dubai",
+   "ccnp-course-in-dubai",
+   "ccnp-encor-350-401-preparation-course-dubai",
+   "cctv-training-in-dubai",
+   "cisco-certification-training",
+   "oracle-database-course",
+   "linux-server-course-in-dubai",
+   "aws-server-course-in-dubai",
+   "oracle-server-course",
+   "azure-server-course-in-dubai",
+   "comptia-course-in-dubai",
+   "windows-server-course-in-dubai",
+   "ccna-200-301-exam-preparation-course-dubai",
+   "vps-server-course-in-dubai"
+  ]
+ },
+ {
+  "parent": "computer-and-it-training",
+  "slug": "data-ai-courses",
+  "name": "Data, AI and Office Courses",
+  "title": "Data Analytics Courses in Dubai | Excel, Power BI & AI",
+  "meta": "Data analytics courses in Dubai: Excel, Power BI, data analytics, ChatGPT and AI. Start at your level and build up. Free demo class.",
+  "intro": "Data and AI courses at Orbit Training Center in Dubai start with everyday office skills and build up to dashboards, analysis and AI tools. You can study at Al Barsha 1 or live online, and beginners can start at the first step.",
+  "choose": [
+   "If you work in spreadsheets every day, Advanced Excel gives the quickest return. Microsoft Office is the broader choice for everyday office programs.",
+   "If you prepare reports for managers, learn Power BI. If you want to work as an analyst, choose Data Analytics.",
+   "If you want to use AI at work, begin with ChatGPT. AI Prompt Engineering goes further, and AI LLM is for people who want to build with language models."
+  ],
+  "steps": [
+   {
+    "slug": "microsoft-office-advance-course",
+    "why": "everyday office skills"
+   },
+   {
+    "slug": "advance-excel-course-in-dubai",
+    "why": "formulas, pivots and reporting"
+   },
+   {
+    "slug": "power-bi-course",
+    "why": "interactive dashboards"
+   },
+   {
+    "slug": "data-analytics-training-course",
+    "why": "analysis from question to result"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Should I learn Excel before Power BI?",
+    "answer": "Yes, if you are not already confident with tables, formulas and pivots. The same thinking is used in Power BI, so the second course becomes much easier."
+   },
+   {
+    "question": "Do I need coding for data analytics?",
+    "answer": "Not at the start. Spreadsheets and Power BI take you a long way. Python becomes useful when the data is large or the same work has to be repeated automatically."
+   },
+   {
+    "question": "What is the difference between the ChatGPT and Prompt Engineering courses?",
+    "answer": "The ChatGPT course is about using one tool well for daily tasks. Prompt Engineering teaches methods for getting reliable results across different AI models."
+   }
+  ],
+  "courses": [
+   "microsoft-office-advance-course",
+   "advance-excel-course-in-dubai",
+   "power-bi-course",
+   "data-analytics-training-course",
+   "ai-prompt-engineering-course",
+   "chat-gpt-course-in-dubai",
+   "ai-llm-course-in-dubai"
+  ]
+ },
+ {
+  "parent": "computer-and-it-training",
+  "slug": "programming-courses",
+  "name": "Programming and Web Development Courses",
+  "title": "Programming Courses in Dubai | Python, MERN & Web Training",
+  "meta": "Programming courses in Dubai: Python, JavaScript, React, MERN, PHP, WordPress and more. Choose a path by what you want to build. Free demo.",
+  "intro": "Programming courses at Orbit Training Center in Dubai cover web development, Python, games and business applications. Classes are trainer-led at Al Barsha 1 or live online. The easiest way to choose is to decide what you want to build.",
+  "choose": [
+   "To build websites without much code, choose WordPress, Webflow or Framer.",
+   "To become a web developer, take HTML and CSS, then JavaScript, React and Node.js, or join the combined MERN Stack course.",
+   "For data, automation or back-end work, start with Python, then Django or Flask. C++ leads towards Game Development, and Odoo Development suits business software."
+  ],
+  "steps": [
+   {
+    "slug": "html-web-development-course",
+    "why": "page structure and styling"
+   },
+   {
+    "slug": "javascript-course",
+    "why": "interactive pages"
+   },
+   {
+    "slug": "react-js-course-in-dubai",
+    "why": "modern front ends"
+   },
+   {
+    "slug": "node-js-course-in-dubai",
+    "why": "server-side JavaScript"
+   },
+   {
+    "slug": "mern-stack-course-in-dubai",
+    "why": "complete web applications"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Which programming language should a beginner learn?",
+    "answer": "Python if you are interested in data or automation, because it reads almost like plain English. HTML, CSS and JavaScript if you want to see results in a browser from the first day."
+   },
+   {
+    "question": "Django or Flask?",
+    "answer": "Django includes most of what a larger site needs, such as an admin area and user accounts. Flask is smaller and lets you choose each part yourself. Both need basic Python first."
+   },
+   {
+    "question": "What is the MERN stack?",
+    "answer": "MERN stands for MongoDB, Express, React and Node.js. Together they cover the database, server and browser side of a web application, all in JavaScript."
+   }
+  ],
+  "courses": [
+   "html-web-development-course",
+   "javascript-course",
+   "react-js-course-in-dubai",
+   "node-js-course-in-dubai",
+   "mern-stack-course-in-dubai",
+   "website-development-course",
+   "python-course-in-dubai",
+   "fintech-development-course-in-dubai",
+   "game-development-course-in-dubai",
+   "vibe-coding-course",
+   "python-flask-web-development",
+   "wordpress-development-training",
+   "c-course",
+   "php-laravel-course-in-dubai",
+   "vue-js-course-in-dubai",
+   "framer-development-course-in-dubai",
+   "ai-web-development-course-in-dubai",
+   "odoo-development-course-in-dubai",
+   "webflow-development-course-in-dubai",
+   "python-django-web-development"
+  ]
+ },
+ {
+  "parent": "computer-and-it-training",
+  "slug": "design-multimedia-courses",
+  "name": "Graphic Design, Video and 3D Animation Courses",
+  "title": "Graphic Design Courses in Dubai | Adobe, Video & Animation",
+  "meta": "Graphic design courses in Dubai: Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Figma and Blender. Free demo class.",
+  "intro": "Graphic design courses at Orbit Training Center in Dubai cover print and digital design, video editing, interface design and 3D animation. You can take one program or a broader course, at Al Barsha 1 or live online.",
+  "choose": [
+   "For branding, social media and print, choose the Graphic Design course, or Photoshop, Illustrator and InDesign separately. Canva is the fastest option for non-designers.",
+   "For video, start with Video Editing or Premiere Pro, then After Effects for motion graphics.",
+   "For websites and apps, learn Figma. For 3D characters and animation, choose Blender or Autodesk Maya."
+  ],
+  "steps": [
+   {
+    "slug": "graphic-design-training-in-dubai",
+    "why": "design principles and core programs"
+   },
+   {
+    "slug": "photoshop-course-in-dubai",
+    "why": "image editing"
+   },
+   {
+    "slug": "illustrator-course-in-dubai",
+    "why": "logos and vector artwork"
+   },
+   {
+    "slug": "premiere-pro-course-in-dubai",
+    "why": "video editing"
+   },
+   {
+    "slug": "after-effects-course",
+    "why": "motion graphics"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Photoshop or Illustrator first?",
+    "answer": "Photoshop for photos and social media images; Illustrator for logos and artwork that must scale to any size. Many designers use both."
+   },
+   {
+    "question": "Figma, Adobe XD or Sketch?",
+    "answer": "Figma is the easiest to recommend for new learners because it runs in the browser and teams can work in the same file. Choose XD or Sketch if your workplace already uses it."
+   },
+   {
+    "question": "Blender or Maya?",
+    "answer": "Blender is free and covers modelling, animation and rendering, so it suits beginners and freelancers. Maya is worth learning if you are aiming at a studio that uses it."
+   }
+  ],
+  "courses": [
+   "graphic-design-training-in-dubai",
+   "photoshop-course-in-dubai",
+   "illustrator-course-in-dubai",
+   "premiere-pro-course-in-dubai",
+   "after-effects-course",
+   "video-editing-course",
+   "blender-3d-animation-course-training-in-dubai",
+   "coreldraw-course",
+   "adobe-xd-course-in-dubai",
+   "camtasia-course",
+   "figma-ui-ux-course-in-dubai",
+   "adobe-indesign-course-in-dubai",
+   "sketch-ui-ux-course",
+   "autodesk-maya-course-in-dubai",
+   "canva-course-in-dubai"
+  ]
+ },
+ {
+  "parent": "computer-and-it-training",
+  "slug": "digital-marketing-courses",
+  "name": "Digital Marketing Courses",
+  "title": "Digital Marketing Courses in Dubai | SEO, Social Media & AI",
+  "meta": "Digital marketing courses in Dubai: full digital marketing, SEO, social media, e-commerce and AI marketing. Compare the six courses. Free demo.",
+  "intro": "Digital marketing courses at Orbit Training Center in Dubai include one broad course and five specialist ones. They suit business owners, marketing staff and career changers, and they run at Al Barsha 1 or live online.",
+  "choose": [
+   "If you are new or run your own business, take Digital Marketing first. It shows how the different channels fit together.",
+   "If you already know which channel matters, go straight to SEO or Social Media Marketing. Social Media Optimization concentrates on improving existing profiles and content.",
+   "Online shops should look at E-commerce Marketing. Teams that already run campaigns can use AI Marketing to work faster."
+  ],
+  "steps": [
+   {
+    "slug": "digital-marketing-course",
+    "why": "the complete overview"
+   },
+   {
+    "slug": "search-engine-optimization-training",
+    "why": "traffic from search engines"
+   },
+   {
+    "slug": "social-media-marketing-course",
+    "why": "content, community and ads"
+   },
+   {
+    "slug": "ai-marketing-course-in-dubai",
+    "why": "AI tools for campaigns"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Should I take Digital Marketing or a specialist course?",
+    "answer": "Take the broad course if you need to plan or manage several channels. Take a specialist course if one channel is your job or you already know the basics."
+   },
+   {
+    "question": "Can I learn SEO without coding?",
+    "answer": "Yes. Most SEO work is research, content and analysis. A basic idea of how a web page is built helps."
+   },
+   {
+    "question": "What is the difference between social media marketing and optimization?",
+    "answer": "Marketing covers strategy, campaigns and paid ads. Optimization is about making your profiles, posts and timing perform better without relying on ads."
+   }
+  ],
+  "courses": [
+   "digital-marketing-course",
+   "search-engine-optimization-training",
+   "social-media-marketing-course",
+   "ai-marketing-course-in-dubai",
+   "e-commerce-marketing",
+   "social-media-optimization-course"
+  ]
+ },
+ {
+  "parent": "computer-and-it-training",
+  "slug": "accounting-finance-courses",
+  "name": "Accounting, Finance and ERP Courses",
+  "title": "Accounting Courses in Dubai | Tally, QuickBooks, Odoo & ERP",
+  "meta": "Accounting courses in Dubai: practical accounting, Tally, QuickBooks, Odoo, Dynamics and SWIFT payments. Find the right software. Free demo.",
+  "intro": "Accounting courses at Orbit Training Center in Dubai teach bookkeeping and the software companies use to do it. Classes run at Al Barsha 1 or live online. Start with the Accounting course if debits, credits and VAT entries are new to you.",
+  "choose": [
+   "If you have no accounting background, take Accounting first and a software course second.",
+   "If you keep the books for a small or medium company, choose Tally or QuickBooks, depending on what the company uses.",
+   "If your employer runs an ERP system, choose Odoo Accounting or Microsoft Dynamics. SWIFT Banking is for payments and banking-operations staff."
+  ],
+  "steps": [
+   {
+    "slug": "accounting-course-in-dubai",
+    "why": "principles and daily entries"
+   },
+   {
+    "slug": "tally-accounting-course-in-dubai",
+    "why": "company books in Tally"
+   },
+   {
+    "slug": "quickbooks-accounting-course-in-dubai",
+    "why": "bookkeeping in QuickBooks"
+   },
+   {
+    "slug": "odoo-accounting-course-in-dubai",
+    "why": "accounting inside an ERP"
+   }
+  ],
+  "faqs": [
+   {
+    "question": "Tally or QuickBooks: which should I learn?",
+    "answer": "Learn the one your employer uses, or the one named in the job adverts you want to answer. The accounting behind them is the same."
+   },
+   {
+    "question": "Do I need accounting knowledge before a software course?",
+    "answer": "It helps a great deal. The software posts whatever you enter, so you need to know which account an entry belongs to. The Accounting course covers this."
+   },
+   {
+    "question": "What is an ERP system?",
+    "answer": "ERP software joins accounting with sales, purchasing, stock and other departments in one database. Odoo and Microsoft Dynamics are two examples."
+   }
+  ],
+  "courses": [
+   "accounting-course-in-dubai",
+   "tally-accounting-course-in-dubai",
+   "quickbooks-accounting-course-in-dubai",
+   "odoo-accounting-course-in-dubai",
+   "microsoft-dynamics-course",
+   "swift-banking-operations-course-in-dubai"
+  ]
+ }
+]

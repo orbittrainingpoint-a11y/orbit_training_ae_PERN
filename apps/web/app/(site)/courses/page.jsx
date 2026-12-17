@@ -5,6 +5,7 @@ import { CATEGORY_HUBS, categoryHref } from '../../../lib/courseDisplay';
 import PageHero from '../../../components/PageHero';
 import JsonLd from '../../../components/JsonLd';
 import { buildJsonLd, breadcrumbSchema, courseListSchema, pageOpenGraph } from '../../../lib/seo';
+import CourseHubLinks from '../../../components/CourseHubLinks';
 import OrbitFactsSection from '../../../components/OrbitFactsSection';
 
 export const revalidate = 3600;
@@ -87,6 +88,7 @@ export default async function CoursesPage({ searchParams }) {
               completion, runs in person at our Dubai centre or live online, and starts with a free demo session so you can
               meet the trainer first. Prefer Arabic? See our <Link href="/ar/courses" hrefLang="ar" className="text-accent hover:underline">courses in Arabic</Link>.
             </p>
+            <CourseHubLinks className="mb-16" />
             <div className="space-y-16">
               {categories.map((cat) => {
                 const list = courses.filter((c) => c.category?.slug === cat.slug);

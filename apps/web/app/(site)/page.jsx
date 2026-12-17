@@ -7,6 +7,7 @@ import TrustBar from '../../components/TrustBar';
 import SkillsCategoryGrid from '../../components/SkillsCategoryGrid';
 import AboutSection from '../../components/AboutSection';
 import WhyChooseOrbit from '../../components/WhyChooseOrbit';
+import CourseHubLinks from '../../components/CourseHubLinks';
 import CourseCategoryExplorer from '../../components/CourseCategoryExplorer';
 import ProcessSteps from '../../components/ProcessSteps';
 import Testimonials from '../../components/Testimonials';
@@ -205,6 +206,7 @@ export default async function HomePage() {
       <WhyChooseOrbit />
 
       {/* 6. Interactive category explorer */}
+      <CourseHubLinks className="container-boxed py-16 lg:py-20" />
       <CourseCategoryExplorer categories={categories} courses={courses} />
 
       {/* 7. Process */}
