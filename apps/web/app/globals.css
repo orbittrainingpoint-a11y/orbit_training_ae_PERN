@@ -203,21 +203,12 @@ body {
   }
   /* Never wider than the screen; scrolls inside on short screens. */
   .mega-panel {
-    width: min(1180px, calc(100vw - 48px));
+    width: min(1040px, calc(100vw - 48px));
   }
   .mega-panel > .surface-card {
     max-height: calc(100vh - 100px);
     overflow-y: auto;
     overscroll-behavior: contain;
-  }
-  /* Half the columns (two rows) below 1280px, where six columns get too narrow to read. */
-  .mega-grid {
-    grid-template-columns: repeat(var(--mega-cols-sm), minmax(0, 1fr));
-  }
-  @media (min-width: 1280px) {
-    .mega-grid {
-      grid-template-columns: repeat(var(--mega-cols), minmax(0, 1fr));
-    }
   }
   .navdrop .dropdown {
     display: block;

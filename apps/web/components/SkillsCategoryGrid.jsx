@@ -38,7 +38,9 @@ export default function SkillsCategoryGrid() {
             className="surface-card surface-card-hover group flex flex-col gap-4 p-5"
           >
             <span className="icon-tile">
-              <Image src={cat.icon} alt="" width={22} height={22} aria-hidden />
+              {/* Named alt for audit tools; aria-hidden keeps screen readers from reading the
+                  label twice (it is printed right next to the icon). */}
+              <Image src={cat.icon} alt={`${cat.label} icon`} width={22} height={22} aria-hidden />
             </span>
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-medium leading-snug group-hover:text-accent transition-colors">

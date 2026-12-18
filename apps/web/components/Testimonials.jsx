@@ -1,8 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { MIN_TO_SHOW, REVIEWS_PROFILE_URL, VERIFIED_REVIEWS } from '../lib/reviews';
 
-const TESTIMONIALS = [
+// Older testimonials carried over from the WordPress site. They have no public source, so they
+// are shown without star ratings, and only until verified reviews are added in lib/reviews.js.
+// (A fourth one, "Ketherine", repeated Alisha's text word for word and was removed.)
+const LEGACY = [
   {
     content: 'The course of STAAD Pro. from Orbit the best institute in Dubai was a great asset for me verging on a career boost I was dreaming of. Very Professional and Knowledgeable Instructor in Dubai.',
     name: 'Ashif Khan',
@@ -18,12 +22,14 @@ const TESTIMONIALS = [
     name: 'Muhammad',
     title: 'Marketing Head',
   },
-  {
-    content: 'Revit BIM Course from the Orbit Top Institute in Dubai has been a pivotal factor in my career development. The knowledge obtained and the excellently designed course, covered all relevant topics.',
-    name: 'Ketherine',
-    title: 'BIM Co-Ordinator',
-  },
 ];
+
+const VERIFIED = VERIFIED_REVIEWS.length >= MIN_TO_SHOW;
+const ITEMS = VERIFIED
+  ? VERIFIED_REVIEWS.map((r) => ({ content: r.text, name: r.name, title: r.course ? `${r.course} student` : '', rating: r.rating, url: r.url, source: r.source, date: r.date }))
+  : LEGACY;
+
+const monthYear = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : '');
 
 function QuoteIcon() {
   return (
@@ -53,22 +59,23 @@ export default function Testimonials() {
   const [start, setStart] = useState(0);
   const visible = 3;
 
+  const n = ITEMS.length;
   function prev() {
-    setStart((s) => (s - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
+    setStart((s) => (s - 1 + n) % n);
   }
   function next() {
-    setStart((s) => (s + 1) % TESTIMONIALS.length);
+    setStart((s) => (s + 1) % n);
   }
 
-  const shown = Array.from({ length: visible }, (_, i) => TESTIMONIALS[(start + i) % TESTIMONIALS.length]);
+  const shown = Array.from({ length: Math.min(visible, n) }, (_, i) => ITEMS[(start + i) % n]);
 
   return (
     <section className="container-boxed py-16 lg:py-20">
       <div className="lbl">FIG.08 — TESTIMONIALS</div>
       <div className="text-center max-w-2xl mx-auto mb-12">
-        <span className="eyebrow">Testimonials</span>
+        <span className="eyebrow">{VERIFIED ? 'Google reviews' : 'Testimonials'}</span>
         <h2 className="mt-5 text-3xl lg:text-4xl font-semibold">
-          Our Satisfied <span className="text-accent">Students</span>
+          {VERIFIED ? <>What Our Students <span className="text-accent">Say on Google</span></> : <>Our Satisfied <span className="text-accent">Students</span></>}
         </h2>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
@@ -80,17 +87,31 @@ export default function Testimonials() {
               </div>
               <QuoteIcon />
             </div>
-            <div className="flex text-accent gap-0.5 mb-3">
-              {Array.from({ length: 5 }).map((_, s) => <StarIcon key={s} />)}
-            </div>
+            {/* Stars only for verified reviews, showing the rating the reviewer actually gave. */}
+            {t.rating && (
+              <div className="flex text-accent gap-0.5 mb-3" role="img" aria-label={`${t.rating} out of 5 stars`}>
+                {Array.from({ length: t.rating }).map((_, s) => <StarIcon key={s} />)}
+              </div>
+            )}
             <blockquote className="text-sm text-neutral flex-1">&ldquo;{t.content}&rdquo;</blockquote>
             <figcaption className="mt-5 pt-4 border-t border-secondary/20">
               <div className="font-medium text-sm">{t.name}</div>
-              <div className="text-accent text-xs mt-0.5">{t.title}</div>
+              {t.title && <div className="text-accent text-xs mt-0.5">{t.title}</div>}
+              {t.url && (
+                <a href={t.url} target="_blank" rel="noopener" className="text-xs text-neutral/70 hover:text-accent mt-1 inline-block">
+                  {t.source} review{t.date ? `, ${monthYear(t.date)}` : ''}
+                </a>
+              )}
             </figcaption>
           </figure>
         ))}
       </div>
+      {VERIFIED && REVIEWS_PROFILE_URL && (
+        <p className="text-center mt-8">
+          <a href={REVIEWS_PROFILE_URL} target="_blank" rel="noopener" className="text-sm text-accent hover:underline">Read all reviews on Google</a>
+        </p>
+      )}
+      {n > visible && (
       <div className="flex justify-center gap-4 mt-10">
         <button type="button" onClick={prev} aria-label="Previous testimonials" className="w-10 h-10 rounded-full border border-secondary/40 flex items-center justify-center hover:border-accent hover:text-accent transition-colors">
           <ChevronIcon />
@@ -99,6 +120,7 @@ export default function Testimonials() {
           <ChevronIcon flip />
         </button>
       </div>
+      )}
     </section>
   );
 }
