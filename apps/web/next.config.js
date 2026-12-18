@@ -34,8 +34,24 @@ const nextConfig = {
   },
   // Advertise the ARD manifest in an HTTP Link header too (checked by Lighthouse alongside
   // <link rel="ard"> and the robots.txt Agentmap line).
+  // No "X-Powered-By: Next.js" header (security audit: don't advertise the stack).
+  poweredByHeader: false,
   async headers() {
     return [
+      // Security headers on every page. The CSP is deliberately narrow: it blocks <base> hijacking,
+      // plugins and framing by other sites, but does not restrict scripts. A script allowlist would
+      // need per-request nonces (which turns off the static page cache) and would have to track
+      // every GTM/Facebook/Clarity domain, so a mistake there would silently break tracking.
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+          { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'self'" },
+        ],
+      },
       {
         source: '/',
         headers: [{ key: 'Link', value: '</.well-known/ard.json>; rel="ard"; type="application/json"' }],
