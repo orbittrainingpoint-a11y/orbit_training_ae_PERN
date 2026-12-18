@@ -30,6 +30,7 @@ const LINKS = [
   { href: '/trainers', label: 'Our Trainers' },
   { href: '/career', label: 'Career' },
   { href: '/contact-us', label: 'Contact Us' },
+  { href: '/ar/courses', label: 'العربية', lang: 'ar' },
 ];
 
 export default function MobileNav({ categories = [], whatsappUrl = 'https://wa.me/971582274991' }) {
@@ -77,6 +78,8 @@ export default function MobileNav({ categories = [], whatsappUrl = 'https://wa.m
                 <Link
                   key={link.href}
                   href={link.href}
+                  lang={link.lang}
+                  hrefLang={link.lang}
                   onClick={() => setOpen(false)}
                   className="py-3 text-base border-b border-secondary/15 hover:text-accent transition-colors"
                 >

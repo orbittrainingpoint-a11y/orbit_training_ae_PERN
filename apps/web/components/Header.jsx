@@ -46,6 +46,8 @@ export default async function Header() {
           <Link href="/for-corporate" className="nav-link">For Corporate</Link>
           <Link href="/about-us" className="nav-link">About Us</Link>
           <Link href="/contact-us" className="nav-link">Contact Us</Link>
+          {/* Arabic course list (links all Arabic course pages) from every English page. */}
+          <Link href="/ar/courses" hrefLang="ar" lang="ar" className="nav-link">العربية</Link>
         </nav>
 
         <TrackedLink

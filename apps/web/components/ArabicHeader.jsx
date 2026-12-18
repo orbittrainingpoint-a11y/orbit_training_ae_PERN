@@ -26,7 +26,8 @@ export default async function ArabicHeader() {
         <div key={g.key}>
           <Link href={`/ar/courses#${g.key}`} className="font-mono text-xs text-accent tracking-wide hover:underline">{g.label}</Link>
           <ul className="mt-2 space-y-1.5 text-sm text-neutral">
-            {g.items.slice(0, 8).map((r) => (
+            {/* Every Arabic course, not the first 8 per group: 14 of 53 were missing from the menu. */}
+            {g.items.map((r) => (
               <li key={r.slug}><Link href={`/ar/courses/${r.slug}`} className="hover:text-accent">{r.name}</Link></li>
             ))}
           </ul>

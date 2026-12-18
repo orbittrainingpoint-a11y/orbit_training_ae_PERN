@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getCourses, getCourse } from '../lib/api';
+import { getCourses, getCourse, getCourseTranslations } from '../lib/api';
 import { PARENTS, getHub, hubsOf } from '../lib/courseHubs';
 import { courseShortName } from '../lib/courseIntro';
 import {
@@ -32,6 +32,9 @@ export default async function CourseHubPage({ parent, slug }) {
   const live = new Set((await getCourses()).map((c) => c.slug));
   const courses = (await Promise.all(hub.courses.filter((s) => live.has(s)).map((s) => getCourse(s)))).filter(Boolean);
   const bySlug = Object.fromEntries(courses.map((c) => [c.slug, c]));
+  // Arabic versions, linked from each row so the hubs (reached from the header menu on every
+  // English page) pass links to the Arabic course pages too.
+  const arName = Object.fromEntries((await getCourseTranslations('ar').catch(() => [])).map((r) => [r.slug, r.name]));
   const steps = hub.steps.filter((s) => live.has(s.slug));
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -77,6 +80,11 @@ export default async function CourseHubPage({ parent, slug }) {
                   <tr key={c.slug}>
                     <th scope="row" className="py-3 px-5 font-medium">
                       <Link href={`/courses/${c.slug}`} className="text-accent hover:underline">{courseShortName(c)} course</Link>
+                      {arName[c.slug] && (
+                        <Link href={`/ar/courses/${c.slug}`} hrefLang="ar" lang="ar" dir="rtl" className="block w-fit mt-1 text-xs font-normal text-neutral hover:text-accent">
+                          بالعربية: {arName[c.slug]}
+                        </Link>
+                      )}
                     </th>
                     <td className="py-3 px-5 text-neutral whitespace-nowrap">{/hour/i.test(c.hours || '') ? c.hours.replace(/\s*training\s*/i, ' ').trim() : 'Ask us'}</td>
                     <td className="py-3 px-5 text-neutral">
