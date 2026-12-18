@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Build folder: the server deploy alternates between `.next` and `.next-b`, building into the
+  // one the running server is not using and then restarting onto it. Building into the live
+  // folder raced with the running server's page cache (ENOTEMPTY build errors, and old-build
+  // pages left in the new build's cache). Unset (local dev, first deploy) = the default `.next`.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   // Inline the (small, ~9 KB) CSS into the HTML instead of a render-blocking <link> request —
   // removes the HTML -> CSS critical chain that delayed FCP/LCP on mobile.
   experimental: { inlineCss: true, globalNotFound: true },
