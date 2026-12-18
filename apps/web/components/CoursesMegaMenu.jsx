@@ -118,13 +118,13 @@ export default async function CoursesMegaMenu({ courses = [] }) {
       {/* Positioned against the header row (not the "Courses" label) so it is centred on the
           page and never wider than the screen; see .mega-panel / .mega-grid in globals.css. */}
       <div className="dropdown mega-panel absolute top-full left-1/2 z-50">
-        <div className="corner surface-card shadow-card p-7">
-          <div className="font-mono text-xs text-accent uppercase tracking-wide mb-5">
+        <div className="corner surface-card shadow-card px-7 py-6">
+          <div className="font-mono text-xs text-accent uppercase tracking-wide mb-4">
             Most In-Demand Courses
           </div>
           <div
             className="mega-grid grid gap-x-5 gap-y-6"
-            style={{ '--mega-cols': columns.length, '--mega-cols-sm': Math.ceil(columns.length / 2) }}
+            style={{ '--mega-cols': columns.length }}
           >
             {columns.map((col) => (
               <div key={col.label}>
@@ -140,7 +140,7 @@ export default async function CoursesMegaMenu({ courses = [] }) {
                       // prefetch fired ~50 RSC requests at load, starving the LCP hero image
                       // over HTTP/1.1. Pages are static + cached, so navigation stays fast.
                       prefetch={false}
-                      className="rounded-button -mx-2 px-2 py-1.5 text-sm text-neutral hover:bg-accent/10 hover:text-accent transition-colors leading-snug"
+                      className="rounded-button -mx-2 px-2 py-1 text-sm text-neutral hover:bg-accent/10 hover:text-accent transition-colors leading-snug"
                     >
                       {c.name}
                     </Link>
@@ -149,7 +149,7 @@ export default async function CoursesMegaMenu({ courses = [] }) {
               </div>
             ))}
           </div>
-          <div className="flex justify-end mt-5 pt-5 border-t border-secondary/20">
+          <div className="flex justify-end mt-4 pt-4 border-t border-secondary/20">
             <Link href="/courses" className="btn-solid text-sm">
               View All {courses.length || '115'} Courses
             </Link>

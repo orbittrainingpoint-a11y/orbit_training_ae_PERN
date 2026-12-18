@@ -201,23 +201,13 @@ body {
     top: 100%;
     height: 36px;
   }
-  /* Never wider than the screen; scrolls inside on short screens. */
+  /* Never wider than the screen. No inner scrolling: all columns sit side by side at every
+     desktop width, so the panel stays short enough to fit on a laptop screen. */
   .mega-panel {
     width: min(1180px, calc(100vw - 48px));
   }
-  .mega-panel > .surface-card {
-    max-height: calc(100vh - 100px);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  /* Half the columns (two rows) below 1280px, where six columns get too narrow to read. */
   .mega-grid {
-    grid-template-columns: repeat(var(--mega-cols-sm), minmax(0, 1fr));
-  }
-  @media (min-width: 1280px) {
-    .mega-grid {
-      grid-template-columns: repeat(var(--mega-cols), minmax(0, 1fr));
-    }
+    grid-template-columns: repeat(var(--mega-cols), minmax(0, 1fr));
   }
   .navdrop .dropdown {
     display: block;
