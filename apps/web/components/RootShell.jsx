@@ -95,7 +95,11 @@ export default async function RootShell({ lang = 'en', children }) {
           </>
         )}
 
-        {/* Facebook Pixel, lazy-loaded (not render-blocking) per the LCP audit finding. */}
+        {/* Facebook Pixel, lazy-loaded (not render-blocking) per the LCP audit finding.
+            autoConfig off: the Pixel's "automatic events" inspected every tapped button and
+            spent 90-180 ms on each click on a mid-range phone, which put 151 URLs over the
+            200 ms INP limit in Search Console (Dec 2026). PageView here and Lead in the forms
+            are sent explicitly and are unaffected. */}
         {fbPixelId && (
           <Script id="fb-pixel" strategy="lazyOnload">
             {`!function(f,b,e,v,n,t,s)
@@ -106,6 +110,7 @@ export default async function RootShell({ lang = 'en', children }) {
               t.src=v;s=b.getElementsByTagName(e)[0];
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
+              fbq('set', 'autoConfig', false, '${fbPixelId}');
               fbq('init', '${fbPixelId}');
               fbq('track', 'PageView');`}
           </Script>

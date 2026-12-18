@@ -23,7 +23,8 @@ export default async function Header() {
 
   return (
     <header className="border-b border-secondary/40 sticky top-0 bg-background/95 backdrop-blur z-50">
-      <div className="container-boxed flex items-center gap-6 py-3.5">
+      {/* relative: the Courses mega menu is positioned against this full-width row (see CoursesMegaMenu). */}
+      <div className="container-boxed relative flex items-center gap-6 py-3.5">
         <Link href="/" className="flex items-center shrink-0">
           <Image src="/logo.png" alt="Orbit Training Center" width={140} height={50} priority />
         </Link>

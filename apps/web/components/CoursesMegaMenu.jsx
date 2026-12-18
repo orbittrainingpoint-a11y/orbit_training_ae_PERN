@@ -112,14 +112,20 @@ export default async function CoursesMegaMenu({ courses = [] }) {
       <span className="nav-link cursor-pointer inline-flex items-center gap-1.5">
         Courses
         <ChevronDownIcon />
+        <span className="navdrop-bridge" aria-hidden="true" />
       </span>
 
-      <div className="dropdown absolute top-8 left-1/2 z-50" style={{ width: 1180 }}>
-        <div className="corner surface-card shadow-card overflow-hidden p-7">
+      {/* Positioned against the header row (not the "Courses" label) so it is centred on the
+          page and never wider than the screen; see .mega-panel / .mega-grid in globals.css. */}
+      <div className="dropdown mega-panel absolute top-full left-1/2 z-50">
+        <div className="corner surface-card shadow-card p-7">
           <div className="font-mono text-xs text-accent uppercase tracking-wide mb-5">
             Most In-Demand Courses
           </div>
-          <div className="grid gap-x-5" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
+          <div
+            className="mega-grid grid gap-x-5 gap-y-6"
+            style={{ '--mega-cols': columns.length, '--mega-cols-sm': Math.ceil(columns.length / 2) }}
+          >
             {columns.map((col) => (
               <div key={col.label}>
                 <div className="text-xs font-semibold text-neutral/70 uppercase tracking-wide mb-2.5 pb-2 border-b border-secondary/20">
