@@ -1,7 +1,7 @@
 const express = require('express');
-const crypto = require('crypto');
 const { prisma } = require('@orbit/db');
 const { requireAuth, requireAdmin } = require('../middleware/auth');
+const { hasAgentToken } = require('../middleware/agentAuth');
 const sd = require('../lib/searchData');
 
 // Search analytics for the admin (Google Search Console / Bing data synced by
@@ -73,9 +73,7 @@ const reports = express.Router();
 
 // Agents post with X-Agent-Token: <MARKETING_AGENT_TOKEN>; an admin login works too.
 function agentOrAdmin(req, res, next) {
-  const token = String(req.headers['x-agent-token'] || '');
-  const expected = process.env.MARKETING_AGENT_TOKEN || '';
-  if (token && expected && token.length === expected.length && crypto.timingSafeEqual(Buffer.from(token), Buffer.from(expected))) return next();
+  if (hasAgentToken(req)) return next();
   return requireAuth(req, res, next);
 }
 
@@ -98,8 +96,17 @@ reports.get('/:id', requireAuth, async (req, res) => {
 reports.post('/', agentOrAdmin, async (req, res) => {
   const { agent, title, summary, data } = req.body || {};
   if (!agent || !/^[a-z0-9-]{2,40}$/.test(agent) || !title) return res.status(400).json({ error: 'agent (a-z, 0-9, -) and title are required' });
-  const r = await prisma.marketingReport.create({ data: { agent, title: String(title).slice(0, 300), summary: summary ? String(summary).slice(0, 5000) : null, data: data ?? null } });
-  res.status(201).json({ id: r.id });
+  const fields = { agent, title: String(title).slice(0, 300), summary: summary ? String(summary).slice(0, 5000) : null, data: data ?? null };
+  // data.key (e.g. the agent's file path) makes a re-sent report replace the earlier copy instead of duplicating it.
+  const key = data && typeof data.key === 'string' ? data.key : null;
+  // data.date: when the agent wrote the report (not in the future); defaults to now.
+  const when = data && data.date && !Number.isNaN(Date.parse(data.date)) && Date.parse(data.date) <= Date.now() ? new Date(data.date) : new Date();
+  fields.createdAt = when;
+  const prev = key ? await prisma.marketingReport.findFirst({ where: { agent, data: { path: ['key'], equals: key } } }) : null;
+  const r = prev
+    ? await prisma.marketingReport.update({ where: { id: prev.id }, data: fields })
+    : await prisma.marketingReport.create({ data: fields });
+  res.status(prev ? 200 : 201).json({ id: r.id, updated: Boolean(prev) });
 });
 
 reports.delete('/:id', requireAuth, requireAdmin, async (req, res) => {

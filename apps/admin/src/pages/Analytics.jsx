@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../lib/api';
 import LineChart from '../components/LineChart';
+import Markdown from '../components/Markdown';
 
 const BLUE = '#257de0';
 const PREV = '#8b929e';
@@ -438,9 +439,14 @@ function ReportView({ id }) {
           </div>
         )}
       </div>
-      {sections ? sections.map((s) => <Section key={s.key || s.title} s={s} />) : (
-        r.data && <div className="card"><pre className="json">{JSON.stringify(r.data, null, 2)}</pre></div>
+      {sections && sections.map((s) => <Section key={s.key || s.title} s={s} />)}
+      {!sections && typeof r.data?.markdown === 'string' && (
+        <div className="card">
+          {r.data.file && <div className="hint">File: {r.data.file}</div>}
+          <Markdown text={r.data.markdown} />
+        </div>
       )}
+      {!sections && r.data && typeof r.data.markdown !== 'string' && <div className="card"><pre className="json">{JSON.stringify(r.data, null, 2)}</pre></div>}
     </>
   );
 }

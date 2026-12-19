@@ -290,3 +290,13 @@ table.data tr.detail td { background: #fbfcfe; padding: 12px; }
 pre.json { font-size: 12px; overflow: auto; max-height: 500px; margin: 0; }
 .trend .seg { align-self: flex-start; }
 table.data td.key { white-space: normal; }
+.md { font-size: 14px; line-height: 1.6; color: #1f2937; }
+.md h2 { font-size: 20px; margin: 18px 0 8px; } .md h3 { font-size: 17px; margin: 16px 0 6px; } .md h4, .md h5, .md h6 { font-size: 15px; margin: 14px 0 6px; }
+.md p { margin: 8px 0; } .md ul, .md ol { padding-left: 22px; margin: 6px 0; } .md li { margin: 3px 0; }
+.md code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.md pre.md-code, .md pre.md-front { background: #f6f7f9; padding: 10px 12px; border-radius: 8px; font-size: 12px; overflow: auto; white-space: pre-wrap; }
+.md pre.md-front { color: var(--muted); }
+.md blockquote { border-left: 3px solid var(--border); margin: 8px 0; padding: 2px 12px; color: #4b5563; }
+.md a { color: #1b5fae; text-decoration: underline; }
+.md table.md-table td { white-space: normal; vertical-align: top; }
+.md hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
