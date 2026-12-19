@@ -8,7 +8,13 @@
  *
  *   node scripts/import-blog-posts.js <posts.json> <images dir>            # dry run
  *   node scripts/import-blog-posts.js <posts.json> <images dir> --apply
+ *   node scripts/import-blog-posts.js <posts.json> <images dir> --schedule=2026-12-20 [--per-day=3] [--time=09:00] --apply
  * Safe to re-run: existing posts keep their publish date, nothing is duplicated.
+ *
+ * --schedule imports the posts as drafts dated <per-day> a day from that date, at <time>
+ * Dubai time, in file order; scripts/publish-scheduled-posts.js (cron) publishes each one
+ * when its date comes. Scheduled posts may not retire old ones (that would redirect live
+ * URLs to a draft), and nothing is sent to IndexNow until publication.
  */
 require('dotenv').config();
 const fs = require('fs');
@@ -22,6 +28,19 @@ const APPLY = process.argv.includes('--apply');
 const UPLOAD_DIR = path.resolve(process.cwd(), process.env.UPLOAD_DIR || './uploads');
 const PUBLIC_BASE = process.env.PUBLIC_UPLOAD_BASE_URL || 'http://localhost:4000/uploads';
 const log = (...a) => console.log(APPLY ? '' : '[dry]', ...a);
+const opt = (name) => (process.argv.find((a) => a.startsWith(`--${name}=`)) || '').split('=')[1];
+const SCHEDULE = opt('schedule');
+const PER_DAY = Number(opt('per-day') || 3);
+const TIME = opt('time') || '09:00';
+// Dubai is UTC+4 all year. Within a day the first file gets the latest minute, so a day's
+// posts list in file order on /blog.
+const scheduledAt = (i) => {
+  const day = Math.floor(i / PER_DAY);
+  const at = new Date(`${SCHEDULE}T${TIME}:00+04:00`);
+  at.setUTCDate(at.getUTCDate() + day);
+  at.setUTCMinutes(at.getUTCMinutes() + (PER_DAY - 1 - (i % PER_DAY)));
+  return at;
+};
 
 const postPath = (p) => (p.section ? `/${p.section}/${p.slug}` : `/blog/${p.slug}`);
 // Titles and alt texts are plain text: the writers' HTML encodes apostrophes and ampersands.
@@ -32,6 +51,12 @@ async function main() {
   if (!postsFile || !imagesDir) throw new Error('usage: import-blog-posts.js <posts.json> <images dir> [--apply]');
   const posts = JSON.parse(fs.readFileSync(postsFile, 'utf8'));
   const now = Date.now();
+  if (SCHEDULE) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(SCHEDULE) || !/^\d{2}:\d{2}$/.test(TIME) || !(PER_DAY >= 1)) throw new Error('bad --schedule/--time/--per-day');
+    if (scheduledAt(0) <= new Date()) throw new Error(`--schedule ${SCHEDULE} ${TIME} is not in the future`);
+    const retiring = posts.filter((p) => (p.redirectFrom || []).length);
+    if (retiring.length) throw new Error(`scheduled posts cannot retire old posts: ${retiring.map((p) => p.slug).join(', ')}`);
+  }
   const moved = {}; // old path -> new path
 
   // A redirect from a new post's own URL would hide it.
@@ -69,11 +94,13 @@ async function main() {
       featuredImageId: media?.id ?? null,
       ogImageId: media?.id ?? null,
     };
-    log(existing ? 'post ~' : 'post +', newPath, `(${p.author})`);
+    // A scheduled post stays a draft until its date; one that is already live stays live.
+    if (SCHEDULE && !existing?.isPublished) Object.assign(data, { isPublished: false, publishedAt: scheduledAt(i) });
+    log(existing ? 'post ~' : 'post +', newPath, `(${p.author})`, SCHEDULE && !data.isPublished ? `draft, publishes ${data.publishedAt.toISOString()}` : '');
     if (APPLY) {
       if (existing) await prisma.blogPost.update({ where: { id: existing.id }, data });
       // Today, a minute apart, so the batch lists in file order (first file newest).
-      else await prisma.blogPost.create({ data: { ...data, slug: p.slug, publishedAt: new Date(now - i * 60000) } });
+      else await prisma.blogPost.create({ data: { publishedAt: new Date(now - i * 60000), ...data, slug: p.slug } });
     }
     for (const from of p.redirectFrom || []) moved[from] = newPath;
   }
@@ -135,7 +162,8 @@ async function main() {
   }
 
   console.log(`\n${posts.length} posts, ${Object.keys(moved).length} retired URLs, ${chained.length} redirects retargeted, ${linkFixes} records with links fixed`);
-  if (APPLY) {
+  if (APPLY && SCHEDULE) console.log('scheduled as drafts; publish-scheduled-posts.js publishes them on their dates');
+  else if (APPLY) {
     for (const tag of ['blog-posts', 'redirects', 'courses']) await revalidateTag(tag);
     const status = await submitIndexNow([...posts.map((p) => `/blog/${p.slug}`), ...Object.keys(moved), '/blog']);
     console.log('revalidated; IndexNow status', status);
