@@ -386,3 +386,28 @@ model MarketingReport {
   @@index([agent, createdAt])
   @@map("marketing_reports")
 }
+
+/// A page change written by a marketing agent. Nothing reaches the live site until an admin approves it.
+model PageProposal {
+  id          String    @id @default(cuid())
+  agent       String
+  targetType  String    // course | blogPost
+  targetId    String
+  targetSlug  String
+  kind        String    // meta_description | add_faqs | add_section
+  summary     String    // one line: what changes
+  reason      String?   // why: the search data behind it
+  evidence    Json?     // search terms, positions, impressions
+  current     Json?     // what the page has now (for the before/after view)
+  proposed    Json      // the new value
+  status      String    @default("pending") // pending | approved | rejected | superseded | failed
+  decidedAt   DateTime?
+  decidedBy   String?
+  note        String?
+  applied     Json?     // what approval actually changed, for the record and undo
+  createdAt   DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+  @@map("page_proposals")
+}

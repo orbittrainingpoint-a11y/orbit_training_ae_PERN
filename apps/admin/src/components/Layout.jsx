@@ -13,6 +13,7 @@ const NAV = [
   { to: '/redirects', label: 'Redirects' },
   { to: '/leads', label: 'Leads' },
   { to: '/analytics', label: 'Analytics' },
+  { to: '/proposals', label: 'Agent Changes' },
   { to: '/media', label: 'Media Library' },
   { to: '/settings', label: 'Settings' },
 ];

@@ -307,3 +307,11 @@ table.data td.key { white-space: normal; }
 .pager-btns button:disabled { opacity: 0.4; cursor: default; }
 .pager select { margin-left: 4px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); font-size: 13px; }
 .pager label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.good { color: #1a7f4b; }
+.notice-warn { background: #fff8e6; border: 1px solid #f3d38a; border-radius: 8px; padding: 10px 12px; margin: 10px 0; font-size: 14px; }
+.warn-text { color: #9a6700; font-size: 12px; margin-top: 4px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.compare > div { border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.faq-preview { border-top: 1px solid var(--border); padding: 10px 0; }
+@media (max-width: 800px) { .compare { grid-template-columns: 1fr; } }

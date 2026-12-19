@@ -17,6 +17,7 @@ import { CategoriesList, CategoryEdit } from './pages/categories';
 import { RedirectsList, RedirectEdit } from './pages/redirects';
 import { JobsList, JobEdit } from './pages/jobs';
 import Analytics from './pages/Analytics';
+import Proposals from './pages/Proposals';
 import Settings from './pages/Settings';
 import MegaMenu from './pages/MegaMenu';
 
@@ -61,6 +62,7 @@ export default function App() {
 
             <Route path="leads" element={<LeadsList />} />
             <Route path="analytics" element={<Analytics />} />
+            <Route path="proposals" element={<Proposals />} />
             <Route path="settings" element={<Settings />} />
             <Route path="media" element={<MediaLibrary />} />
           </Route>
