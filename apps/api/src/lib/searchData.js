@@ -251,7 +251,7 @@ const short = (url) => String(url).replace(/^https?:\/\/(www\.)?orbittraining\.a
 async function buildInsights(source = 'gsc', days = 28) {
   const p = await periodFor(source, days);
   if (!p) return null;
-  const [queries, pages, pairs] = await Promise.all([
+  const [queries, pages, pairs, prevQueries] = await Promise.all([
     topRows(source, 'query', p, { limit: 100000 }),
     topRows(source, 'page', p, { limit: 100000 }),
     prisma.$queryRawUnsafe(
@@ -259,7 +259,17 @@ async function buildInsights(source = 'gsc', days = 28) {
               SUM(position * impressions) / NULLIF(SUM(impressions), 0) AS position
          FROM search_rows WHERE source = $1 AND date BETWEEN $2::date AND $3::date AND query <> '' AND page <> ''
         GROUP BY query, page`, source, p.start, p.end),
+    // Every search term of the previous period, including ones that no longer appear: comparing only
+    // the terms still present understated the previous period (badly for Bing, whose terms churn weekly).
+    prisma.$queryRawUnsafe(
+      `SELECT query, SUM(clicks)::int AS clicks, SUM(impressions)::int AS impressions,
+              SUM(position * impressions) / NULLIF(SUM(impressions), 0) AS position
+         FROM search_rows WHERE source = $1 AND date BETWEEN $2::date AND $3::date AND query <> ''
+        GROUP BY query`, source, p.prevStart, p.prevEnd),
   ]);
+  const engine = source === 'bing' ? 'Bing' : 'Google';
+  const prevList = prevQueries.map((r) => ({ ...r, position: num(r.position) }));
+  const current = new Map(queries.map((q) => [q.key, q]));
   const bestPage = new Map();
   const pagesFor = new Map();
   for (const r of pairs) {
@@ -271,13 +281,15 @@ async function buildInsights(source = 'gsc', days = 28) {
   const landing = (q) => short(bestPage.get(q)?.page || '');
 
   const onPage1 = queries.filter((q) => q.position <= 10);
-  const prevOnPage1 = queries.filter((q) => q.prevPosition !== null && q.prevPosition <= 10);
+  const prevOnPage1 = prevList.filter((q) => q.position !== null && q.position <= 10);
   const newPage1 = onPage1.filter((q) => q.prevPosition === null || q.prevPosition > 10)
     .sort((a, b) => b.impressions - a.impressions).slice(0, 25)
     .map((q) => ({ query: q.key, position: q.position, prevPosition: q.prevPosition, impressions: q.impressions, page: landing(q.key) }));
-  const lostPage1 = queries.filter((q) => q.prevPosition !== null && q.prevPosition <= 10 && q.position > 10)
-    .sort((a, b) => b.prevImpressions - a.prevImpressions).slice(0, 25)
-    .map((q) => ({ query: q.key, position: q.position, prevPosition: q.prevPosition, impressions: q.impressions, page: landing(q.key),
+  // Dropped off: on page 1 before, now below it or not shown at all (position empty).
+  const lostPage1 = prevOnPage1.filter((b) => { const c = current.get(b.query); return !c || c.position === null || c.position > 10; })
+    .sort((a, b) => b.impressions - a.impressions).slice(0, 25)
+    .map((b) => { const c = current.get(b.query); return { query: b.query, position: c ? c.position : null, prevPosition: b.position, impressions: c ? c.impressions : 0, page: c ? landing(b.query) : '' }; })
+    .map((q) => ({ ...q,
       action: 'Check what now ranks above you for this search, then add the missing detail (fees factors, duration, syllabus, FAQs) to the page.' }));
   const striking = queries.filter((q) => q.position > 8 && q.position <= 20 && q.impressions >= 20)
     .sort((a, b) => b.impressions - a.impressions).slice(0, 30)
@@ -305,10 +317,10 @@ async function buildInsights(source = 'gsc', days = 28) {
 
   const sum = (list, k) => list.reduce((a, r) => a + (r[k] || 0), 0);
   const clicks = sum(queries, 'clicks');
-  const prevClicks = sum(queries, 'prevClicks');
+  const prevClicks = sum(prevList, 'clicks');
   const fmtPct = (a, b) => (b ? `${a >= b ? '+' : ''}${Math.round(((a - b) / b) * 100)}%` : 'new');
   const summary = [
-    `${onPage1.length} search terms on Google page 1 (previous ${days} days: ${prevOnPage1.length}).`,
+    `${onPage1.length} search terms on ${engine} page 1 (previous ${days} days: ${prevOnPage1.length}).`,
     `${newPage1.length} reached page 1, ${lostPage1.length} dropped off.`,
     `Clicks from tracked searches: ${clicks} (${fmtPct(clicks, prevClicks)}).`,
     `${striking.length} terms are close to page 1 or its top half, ${lowCtr.length} rank well but get few clicks.`,

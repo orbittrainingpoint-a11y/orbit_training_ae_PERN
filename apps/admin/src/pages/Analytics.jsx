@@ -141,10 +141,10 @@ function Performance({ source, days }) {
   if (ov.loading && !d) return <p>Loading…</p>;
   if (!d?.period) return <p className="hint">No search data yet.</p>;
   const t = d.totals;
-  const metricKeys = Object.keys(METRICS).filter((k) => !(source === 'bing' && k === 'position'));
+  const metricKeys = Object.keys(METRICS).filter((k) => !(source === 'bing' && k === 'position')); // Bing gives no daily average position
   return (
     <>
-      <p className="hint">{d.period.start} to {d.period.end}, compared with {d.period.prevStart} to {d.period.prevEnd}. Google data runs 2-3 days behind.</p>
+      <p className="hint">{d.period.start} to {d.period.end}, compared with {d.period.prevStart} to {d.period.prevEnd}. {source === 'bing' ? 'Bing reports search terms in weekly totals.' : 'Google data runs 2-3 days behind.'}</p>
       <div className="kpis">
         {metricKeys.map((k) => (
           <button key={k} type="button" className={`kpi ${metric === k ? 'on' : ''}`} onClick={() => setMetric(k)}>
@@ -299,8 +299,8 @@ function PageOne({ source, days }) {
   return (
     <>
       <p className="hint">
-        How many of the search terms you appeared for each day had an average position of 10 or better (Google page 1). {source === 'bing' && 'Bing reports in weekly buckets, so each point is a week. '}
-        Based on Search Console data: the real positions searchers saw, from every search, not a sample.
+        How many of the search terms you appeared for each day had an average position of 10 or better ({source === 'bing' ? 'Bing' : 'Google'} page 1). {source === 'bing' && 'Bing reports in weekly buckets, so each point is a week. '}
+        {source === 'bing' ? 'Based on Bing Webmaster Tools data.' : 'Based on Search Console data: the real positions searchers saw, from every search, not a sample.'}
       </p>
       <div className="kpis">
         <div className="kpi static">
