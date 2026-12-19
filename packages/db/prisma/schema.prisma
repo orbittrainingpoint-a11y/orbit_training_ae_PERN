@@ -338,3 +338,51 @@ model CourseTranslation {
   @@index([locale])
   @@map("course_translations")
 }
+
+/// Daily site totals from Google Search Console ("gsc") or Bing Webmaster Tools ("bing").
+/// Filled by apps/api/scripts/sync-search-data.js (daily cron). Totals come from the
+/// date-only report, so they include the anonymised queries the per-query rows leave out.
+model SearchDaily {
+  id          String   @id @default(cuid())
+  source      String
+  date        DateTime @db.Date
+  clicks      Int
+  impressions Int
+  ctr         Float
+  position    Float
+
+  @@unique([source, date])
+  @@map("search_daily")
+}
+
+/// One query + landing page on one day. Bing rows: per-query rows have page '' and
+/// per-page rows have query ''; Bing reports in weekly buckets, dated by bucket.
+model SearchRow {
+  id          BigInt   @id @default(autoincrement())
+  source      String
+  date        DateTime @db.Date
+  query       String
+  page        String
+  clicks      Int
+  impressions Int
+  position    Float
+
+  @@index([source, date])
+  @@index([source, query])
+  @@index([source, page])
+  @@map("search_rows")
+}
+
+/// Output of a marketing / SEO agent run (the built-in "search-insights" agent, or any
+/// agent posting to /api/marketing-reports). `data` holds the agent's own sections.
+model MarketingReport {
+  id        String   @id @default(cuid())
+  agent     String
+  title     String
+  summary   String?
+  data      Json?
+  createdAt DateTime @default(now())
+
+  @@index([agent, createdAt])
+  @@map("marketing_reports")
+}

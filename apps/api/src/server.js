@@ -16,6 +16,7 @@ const pageRoutes = require('./routes/pages');
 const settingsRoutes = require('./routes/settings');
 const eventRoutes = require('./routes/events');
 const menuRoutes = require('./routes/menu');
+const { searchRoutes, marketingReportRoutes } = require('./routes/search');
 
 const app = express();
 
@@ -66,6 +67,8 @@ app.use('/api/pages', pageRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/menu', menuRoutes);
+app.use('/api/search', searchRoutes);
+app.use('/api/marketing-reports', marketingReportRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: `No route for ${req.method} ${req.path}` });
