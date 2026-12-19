@@ -119,6 +119,41 @@ const useApi = (url) => {
   return state;
 };
 
+/** Page controls: "1–25 of 3,524", first/previous/numbers/next/last, and rows per page. */
+function Pager({ page, pages, total, pageSize, onPage, onPageSize, sizes = [10, 25, 50, 100] }) {
+  if (!total) return null;
+  // Changing page brings the top of the list back into view, so nobody has to scroll up again.
+  const go = (n, e) => { onPage(n); const card = e.currentTarget.closest('.card'); if (card && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start' }); };
+  const from = (page - 1) * pageSize + 1;
+  const to = Math.min(total, page * pageSize);
+  const nums = [];
+  for (let n = Math.max(1, page - 2); n <= Math.min(pages, page + 2); n += 1) nums.push(n);
+  return (
+    <nav className="pager" aria-label="Pages">
+      <span className="hint">{from.toLocaleString()}–{to.toLocaleString()} of {total.toLocaleString()}</span>
+      <div className="pager-btns">
+        <button type="button" onClick={(e) => go(1, e)} disabled={page <= 1} aria-label="First page">«</button>
+        <button type="button" onClick={(e) => go(page - 1, e)} disabled={page <= 1} aria-label="Previous page">‹</button>
+        {nums[0] > 1 && <span className="hint">…</span>}
+        {nums.map((n) => (
+          <button key={n} type="button" className={n === page ? 'on' : ''} aria-current={n === page ? 'page' : undefined} onClick={(e) => go(n, e)}>{n}</button>
+        ))}
+        {nums[nums.length - 1] < pages && <span className="hint">…</span>}
+        <button type="button" onClick={(e) => go(page + 1, e)} disabled={page >= pages} aria-label="Next page">›</button>
+        <button type="button" onClick={(e) => go(pages, e)} disabled={page >= pages} aria-label="Last page">»</button>
+      </div>
+      {onPageSize && (
+        <label className="hint">
+          Rows{' '}
+          <select value={pageSize} onChange={(e) => onPageSize(Number(e.target.value))}>
+            {sizes.map((s) => <option key={s} value={s}>{s}</option>)}
+          </select>
+        </label>
+      )}
+    </nav>
+  );
+}
+
 const pair = (cur = [], prev = [], key) => [
   { name: 'This period', color: BLUE, points: cur.map((r) => ({ label: r.date, value: r[key] })) },
   { name: 'Previous period', color: PREV, dashed: true, points: prev.map((r) => ({ label: r.date, value: r[key] })) },
@@ -174,26 +209,28 @@ function RowsTable({ source, days }) {
   const [bucket, setBucket] = useState('all');
   const [sort, setSort] = useState(['clicks', -1]);
   const [open, setOpen] = useState(null);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
+  const [exporting, setExporting] = useState(false);
   useEffect(() => { const id = setTimeout(() => setQ(search), 350); return () => clearTimeout(id); }, [search]);
-  useEffect(() => setOpen(null), [dim, source, days]);
-  const res = useApi(`/api/search/rows?source=${source}&days=${days}&dim=${dim}&search=${encodeURIComponent(q)}&limit=2000`);
-  const rows = useMemo(() => {
-    const test = BUCKETS.find((b) => b[0] === bucket)[2];
-    const [k, dir] = sort;
-    return (res.data?.rows || [])
-      .filter((r) => r.position !== null && test(r.position))
-      .map((r) => ({ ...r, dClicks: r.clicks - r.prevClicks, dPos: r.prevPosition === null ? null : r.prevPosition - r.position }))
-      .sort((a, b) => ((a[k] ?? -Infinity) > (b[k] ?? -Infinity) ? 1 : -1) * dir);
-  }, [res.data, bucket, sort]);
+  useEffect(() => setOpen(null), [dim, source, days, page]);
+  useEffect(() => setPage(1), [dim, source, days, q, bucket, sort, pageSize]);
+  const base = `/api/search/rows?source=${source}&days=${days}&dim=${dim}&search=${encodeURIComponent(q)}&bucket=${bucket}&sort=${sort[0]}&dir=${sort[1] > 0 ? 'asc' : 'desc'}`;
+  const res = useApi(`${base}&page=${page}&pageSize=${pageSize}`);
+  const rows = res.data?.rows || [];
+  const total = res.data?.total || 0;
 
   const th = (k, label, title) => (
     <th className="sortable" title={title} onClick={() => setSort(([s, d]) => [k, s === k ? -d : -1])}>
       {label}{sort[0] === k ? (sort[1] < 0 ? ' ↓' : ' ↑') : ''}
     </th>
   );
-  const exportCsv = () => {
+  const exportCsv = async () => {
+    setExporting(true);
+    let all;
+    try { all = (await api.get(`${base}&export=1`)).rows || []; } catch (e) { alert(e.message); return; } finally { setExporting(false); }
     const head = [dim, 'clicks', 'previous clicks', 'impressions', 'ctr', 'position', 'previous position'];
-    const lines = rows.map((r) => [r.key, r.clicks, r.prevClicks, r.impressions, r.ctr.toFixed(4), r.position?.toFixed(2), r.prevPosition?.toFixed(2) ?? ''].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+    const lines = all.map((r) => [r.key, r.clicks, r.prevClicks, r.impressions, r.ctr.toFixed(4), r.position?.toFixed(2), r.prevPosition?.toFixed(2) ?? ''].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
     const blob = new Blob([[head.join(','), ...lines].join('\n')], { type: 'text/csv' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -213,9 +250,9 @@ function RowsTable({ source, days }) {
         <div className="seg small">
           {BUCKETS.map(([k, l]) => <button key={k} type="button" className={bucket === k ? 'on' : ''} onClick={() => setBucket(k)}>{l}</button>)}
         </div>
-        <button type="button" className="link-btn" onClick={exportCsv} disabled={!rows.length}>Export CSV</button>
+        <button type="button" className="link-btn" onClick={exportCsv} disabled={!total || exporting}>{exporting ? 'Exporting…' : 'Export CSV'}</button>
       </div>
-      <p className="hint">{rows.length.toLocaleString()} {dim === 'query' ? 'search terms' : 'pages'}{res.loading ? ' · loading…' : ''}. Click a row to see its daily trend.</p>
+      <p className="hint">{total.toLocaleString()} {dim === 'query' ? 'search terms' : 'pages'}{res.loading ? ' · loading…' : ''}. Click a row to see its daily trend. Export CSV downloads all of them.</p>
       <div className="table-scroll">
         <table className="data">
           <thead>
@@ -230,13 +267,13 @@ function RowsTable({ source, days }) {
             </tr>
           </thead>
           <tbody>
-            {rows.slice(0, 500).map((r) => (
+            {rows.map((r) => (
               <Row key={r.key} r={r} dim={dim} open={open === r.key} onToggle={() => setOpen(open === r.key ? null : r.key)} source={source} days={days} />
             ))}
           </tbody>
         </table>
       </div>
-      {rows.length > 500 && <p className="hint">Showing the first 500. Use the filter or Export CSV for the rest.</p>}
+      <Pager page={res.data?.page || page} pages={res.data?.pages || 1} total={total} pageSize={pageSize} onPage={setPage} onPageSize={setPageSize} />
     </div>
   );
 }
@@ -367,7 +404,10 @@ function Opportunities({ source }) {
 function AgentReports() {
   const [agent, setAgent] = useState('');
   const [openId, setOpenId] = useState(null);
-  const res = useApi(`/api/marketing-reports?limit=100${agent ? `&agent=${agent}` : ''}`);
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(25);
+  useEffect(() => setPage(1), [agent, pageSize]);
+  const res = useApi(`/api/marketing-reports?page=${page}&pageSize=${pageSize}${agent ? `&agent=${encodeURIComponent(agent)}` : ''}`);
   if (openId) {
     return (
       <>
@@ -405,6 +445,7 @@ function AgentReports() {
             </tbody>
           </table>
         )}
+        <Pager page={d?.page || page} pages={d?.pages || 1} total={d?.total || 0} pageSize={pageSize} onPage={setPage} onPageSize={setPageSize} />
       </div>
       <div className="card notice">
         <strong>Connecting another agent</strong>
@@ -467,6 +508,10 @@ const fmtCell = (k, v) => {
 
 function Section({ s }) {
   const rows = Array.isArray(s.rows) ? s.rows : [];
+  const [page, setPage] = useState(1);
+  const size = 10;
+  const pages = Math.max(1, Math.ceil(rows.length / size));
+  const shown = rows.slice((page - 1) * size, page * size);
   const ORDER = ['query', 'page', 'pages', 'position', 'prevPosition', 'clicks', 'prevClicks', 'impressions', 'ctr', 'expectedCtr'];
   const found = [...new Set(rows.flatMap((r) => Object.keys(r)))];
   const cols = [...ORDER.filter((c) => found.includes(c)), ...found.filter((c) => !ORDER.includes(c) && c !== 'action'), ...(found.includes('action') ? ['action'] : [])];
@@ -479,8 +524,8 @@ function Section({ s }) {
           <table className="data">
             <thead><tr>{cols.map((c) => <th key={c}>{COL_LABELS[c] || c}</th>)}</tr></thead>
             <tbody>
-              {rows.map((row, i) => (
-                <tr key={i}>
+              {shown.map((row, i) => (
+                <tr key={(page - 1) * size + i}>
                   {cols.map((c) => (
                     <td key={c} className={c === 'action' ? 'action' : ['query', 'page', 'pages'].includes(c) || typeof row[c] === 'string' ? 'key' : ''}>
                       {c === 'position' || c === 'prevPosition' ? <PosBadge p={row[c]} /> : fmtCell(c, row[c])}
@@ -492,6 +537,7 @@ function Section({ s }) {
           </table>
         </div>
       )}
+      {rows.length > size && <Pager page={page} pages={pages} total={rows.length} pageSize={size} onPage={setPage} />}
     </div>
   );
 }

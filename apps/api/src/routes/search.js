@@ -47,8 +47,24 @@ router.get('/rows', requireAuth, async (req, res) => {
   const p = await sd.periodFor(src, days(req));
   if (!p) return emptyPeriod(res);
   const dim = req.query.dim === 'page' ? 'page' : 'query';
-  const rows = await sd.topRows(src, dim, p, { search: String(req.query.search || ''), limit: Math.min(5000, Number(req.query.limit) || 1000) });
-  res.json({ period: p, rows });
+  // Filtered, sorted and paged here so every row is reachable without loading thousands into the browser.
+  const BUCKETS = { top3: (x) => x <= 3, p1: (x) => x <= 10, p2: (x) => x > 10 && x <= 20, deep: (x) => x > 20 };
+  const inBucket = BUCKETS[req.query.bucket] || (() => true);
+  const SORTS = ['key', 'clicks', 'dClicks', 'impressions', 'ctr', 'position', 'dPos'];
+  const sortKey = SORTS.includes(req.query.sort) ? req.query.sort : 'clicks';
+  const dir = req.query.dir === 'asc' ? 1 : -1;
+  const all = (await sd.topRows(src, dim, p, { search: String(req.query.search || ''), limit: 1000000 }))
+    .filter((r) => r.position !== null && inBucket(r.position))
+    .map((r) => ({ ...r, dClicks: r.clicks - r.prevClicks, dPos: r.prevPosition === null ? null : r.prevPosition - r.position }))
+    .sort((a, b) => {
+      const x = a[sortKey] ?? -Infinity; const y = b[sortKey] ?? -Infinity;
+      return (x > y ? 1 : x < y ? -1 : 0) * dir || b.clicks - a.clicks;
+    });
+  if (req.query.export === '1') return res.json({ period: p, total: all.length, rows: all });
+  const pageSize = [10, 25, 50, 100].includes(Number(req.query.pageSize)) ? Number(req.query.pageSize) : 25;
+  const pages = Math.max(1, Math.ceil(all.length / pageSize));
+  const page = Math.min(pages, Math.max(1, Number(req.query.page) || 1));
+  res.json({ period: p, total: all.length, page, pageSize, pages, rows: all.slice((page - 1) * pageSize, page * pageSize) });
 });
 
 router.get('/visibility', requireAuth, async (req, res) => {
@@ -79,12 +95,16 @@ function agentOrAdmin(req, res, next) {
 
 reports.get('/', requireAuth, async (req, res) => {
   const where = req.query.agent ? { agent: String(req.query.agent) } : {};
+  const pageSize = [10, 25, 50, 100].includes(Number(req.query.pageSize)) ? Number(req.query.pageSize) : 25;
+  const total = await prisma.marketingReport.count({ where });
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  const page = Math.min(pages, Math.max(1, Number(req.query.page) || 1));
   const list = await prisma.marketingReport.findMany({
-    where, orderBy: { createdAt: 'desc' }, take: Math.min(200, Number(req.query.limit) || 60),
+    where, orderBy: { createdAt: 'desc' }, skip: (page - 1) * pageSize, take: pageSize,
     select: { id: true, agent: true, title: true, summary: true, createdAt: true },
   });
   const agents = await prisma.marketingReport.groupBy({ by: ['agent'], _count: true, _max: { createdAt: true } });
-  res.json({ reports: list, agents: agents.map((a) => ({ agent: a.agent, count: a._count, last: a._max.createdAt })) });
+  res.json({ reports: list, total, page, pageSize, pages, agents: agents.map((a) => ({ agent: a.agent, count: a._count, last: a._max.createdAt })) });
 });
 
 reports.get('/:id', requireAuth, async (req, res) => {

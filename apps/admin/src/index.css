@@ -300,3 +300,10 @@ table.data td.key { white-space: normal; }
 .md a { color: #1b5fae; text-decoration: underline; }
 .md table.md-table td { white-space: normal; vertical-align: top; }
 .md hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+.pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; margin-top: 8px; border-top: 1px solid var(--border); }
+.pager-btns { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.pager-btns button { min-width: 32px; height: 32px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text); font-size: 13px; cursor: pointer; }
+.pager-btns button.on { background: #eef5fd; border-color: #9cc3ef; color: #1b5fae; font-weight: 600; }
+.pager-btns button:disabled { opacity: 0.4; cursor: default; }
+.pager select { margin-left: 4px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); font-size: 13px; }
+.pager label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
