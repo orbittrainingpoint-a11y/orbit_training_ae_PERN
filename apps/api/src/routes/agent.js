@@ -39,7 +39,7 @@ function htmlProblem(html) {
 const toRelative = (html) => html.replace(/href="https:\/\/(www\.)?orbittraining\.ae/gi, 'href="');
 
 // Owner rule (20 Dec 2026): Orbit is an Autodesk testing center through Certiport, not a training partner.
-const FALSE_CLAIM = /\bautodesk\b[^.]{0,30}\b(training|learning)\s+(partner|cent(er|re)|provider)\b|\b(certified|authori[sz]ed|official)\s+(training|learning)\s+partner\b|\bpartner(ed|ship)?\s+(with|of)\s+autodesk\b/i;
+const FALSE_CLAIM = /\bautodesk(['’]s)?[- ]+((certified|authori[sz]ed|official|approved|accredited)\s+)?(training|learning)\s+(partner|cent(er|re)|provider)\b|\b(certified|authori[sz]ed|official)\s+(autodesk\s+)?(training|learning)\s+partner\b|\b(certified|authori[sz]ed|official)\s+autodesk\s+(training|learning)\s+(cent(er|re)|provider)\b|\bpartner(ed|ship)?\s+(with|of)\s+autodesk\b/i;
 const falseClaim = (text) => (FALSE_CLAIM.test(strip(text || '')) ? 'Orbit is an Autodesk testing center through Certiport, not a training partner: reword it' : null);
 
 // Things a person must check before approving: prices, percentages, counts, years, guarantees.
