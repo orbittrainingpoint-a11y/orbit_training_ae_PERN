@@ -38,6 +38,10 @@ function htmlProblem(html) {
 }
 const toRelative = (html) => html.replace(/href="https:\/\/(www\.)?orbittraining\.ae/gi, 'href="');
 
+// Owner rule (20 Dec 2026): Orbit is an Autodesk testing center through Certiport, not a training partner.
+const FALSE_CLAIM = /\bautodesk\b[^.]{0,30}\b(training|learning)\s+(partner|cent(er|re)|provider)\b|\b(certified|authori[sz]ed|official)\s+(training|learning)\s+partner\b|\bpartner(ed|ship)?\s+(with|of)\s+autodesk\b/i;
+const falseClaim = (text) => (FALSE_CLAIM.test(strip(text || '')) ? 'Orbit is an Autodesk testing center through Certiport, not a training partner: reword it' : null);
+
 // Things a person must check before approving: prices, percentages, counts, years, guarantees.
 function factFlags(text) {
   const t = strip(text);
@@ -63,6 +67,8 @@ router.post('/blog-drafts', requireAgent, async (req, res, next) => {
     if (/<script|<iframe|\son[a-z]+\s*=|javascript:/i.test(bodyHtml)) {
       return res.status(400).json({ error: 'bodyHtml may not contain scripts, iframes or event handlers' });
     }
+    const claim = falseClaim(`${title} ${bodyHtml} ${b.excerpt || ''} ${b.metaTitle || ''} ${b.metaDescription || ''}`);
+    if (claim) return res.status(400).json({ error: claim });
     const existing = await prisma.blogPost.findUnique({ where: { slug }, select: { id: true, isPublished: true } });
     if (existing) return res.status(409).json({ error: 'A post with this slug already exists', id: existing.id });
     const redirect = await prisma.redirect.findUnique({ where: { fromPath: `/blog/${slug}` } });
@@ -263,6 +269,8 @@ router.post('/page-proposals', requireAgent, async (req, res, next) => {
       if (/<h1/i.test(html)) return res.status(400).json({ error: 'no H1 in a section' });
       proposed = { html: toRelative(html) };
     }
+    const claim = falseClaim(JSON.stringify(proposed));
+    if (claim) return res.status(400).json({ error: claim });
     const flags = factFlags(JSON.stringify(proposed));
 
     // One open proposal per page and kind: a newer one replaces the older.

@@ -116,7 +116,7 @@ export default async function Footer() {
       </div>
 
       <div className="container-boxed text-xs text-neutral/70 py-4 border-t border-secondary/20 text-center font-mono">
-        <p>KHDA-Approved Training Center | Autodesk Certified Training Partner (via Certiport)</p>
+        <p>KHDA-Approved Training Center | Autodesk Testing Center (via Certiport)</p>
         <p className="mt-1">Licensed and regulated by Dubai&apos;s Knowledge and Human Development Authority</p>
         <p className="mt-2">&copy; {new Date().getFullYear()} Orbit Training Center. All rights reserved. <Link href="/privacy-policy" className="hover:text-accent underline">Privacy Policy</Link></p>
       </div>

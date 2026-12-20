@@ -73,7 +73,7 @@ export default async function ArabicFooter() {
       </div>
 
       <div className="container-boxed text-xs text-neutral/70 py-4 border-t border-secondary/20 text-center">
-        <p>مركز تدريب معتمد من هيئة المعرفة والتنمية البشرية (KHDA) في دبي، وشريك تدريب معتمد من أوتوديسك (عبر Certiport)</p>
+        <p>مركز تدريب معتمد من هيئة المعرفة والتنمية البشرية (KHDA) في دبي، ومركز اختبار أوتوديسك (عبر Certiport)</p>
         <p className="mt-2">© {new Date().getFullYear()} مركز أوربت للتدريب. جميع الحقوق محفوظة. <Link href="/privacy-policy" hrefLang="en" className="hover:text-accent underline">سياسة الخصوصية</Link></p>
       </div>
 

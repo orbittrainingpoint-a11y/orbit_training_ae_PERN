@@ -145,7 +145,7 @@ export function educationalOrganizationSchema(catalog?: OfferCatalog, biz: Busin
     // `hasCredential` is a Person-only property in schema.org, not valid on an
     // Organization — `award` (plain Text) is the correct, schema-dts-accepted way
     // to surface an org-level accreditation like this in structured data.
-    award: ['KHDA Approved Training Institute', 'Autodesk Certified Training Partner (via Certiport)'],
+    award: ['KHDA Approved Training Institute', 'Autodesk Testing Center (via Certiport)'],
   };
 }
 
