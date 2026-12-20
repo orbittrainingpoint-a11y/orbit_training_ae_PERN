@@ -93,10 +93,18 @@ router.post('/blog-drafts', requireAgent, async (req, res, next) => {
 // ------------------------------------------------------------------ which pages to work on
 const COOLDOWN_DAYS = 14; // after a decision, leave a page alone so the change can show in the data
 
-/** Ranks course pages and blog posts by how much search demand sits just off page 1 or under-clicks. */
+// Searches that are not from people looking for training (buyers of services, job seekers, operators).
+const NOT_LEARNERS = /\b(hire|hiring|white label|outsourc\w*|agency|agencies|freelancers?|services?|company|companies|quote|quotation|jobs?|vacanc\w+|salary|salaries|login|free download|crack)\b|["]|site:/i;
+const isLearnerQuery = (q) => !NOT_LEARNERS.test(q);
+
+/**
+ * Ranks course pages and blog posts by search demand. band=near (default): terms at 4-20, or page-1 terms
+ * with few clicks. band=deep: terms ranking below 20, where the page has to beat its competitors on content.
+ */
 router.get('/page-work', requireAgent, async (req, res, next) => {
   try {
     const limit = Math.min(10, Math.max(1, Number(req.query.limit) || 3));
+    const deep = req.query.band === 'deep';
     const last = await prisma.searchRow.findFirst({ where: { source: 'gsc' }, orderBy: { date: 'desc' }, select: { date: true } });
     if (!last) return res.json({ pages: [], note: 'No Search Console data yet.' });
     const end = last.date;
@@ -115,19 +123,44 @@ router.get('/page-work', requireAgent, async (req, res, next) => {
       select: { targetType: true, targetSlug: true },
     });
     const skip = new Set(busy.map((b) => `${b.targetType}:${b.targetSlug}`));
-    const byPage = new Map();
+    // Search Console lists /slug and /slug/ separately (old and new addresses): count them as one page.
+    const merged = new Map();
+    const bestFor = new Map(); // query -> best position of any of our pages
     for (const r of rows) {
       const m = r.page.match(/^https:\/\/orbittraining\.ae\/(courses|blog)\/([a-z0-9-]+)\/?$/);
-      if (!m) continue;
-      const type = m[1] === 'courses' ? 'course' : 'blogPost';
-      const key = `${type}:${m[2]}`;
+      if (!m || !isLearnerQuery(r.query)) continue;
+      const key = `${m[1] === 'courses' ? 'course' : 'blogPost'}:${m[2]}`;
+      const id = `${key}|${r.query}`;
+      const t = merged.get(id) || { key, query: r.query, page: r.page.replace(/\/$/, ''), clicks: 0, impressions: 0, weighted: 0 };
+      t.clicks += r.clicks;
+      t.impressions += r.impressions;
+      t.weighted += Number(r.position) * r.impressions;
+      merged.set(id, t);
+    }
+    for (const t of merged.values()) {
+      t.position = t.weighted / Math.max(1, t.impressions);
+      if (t.impressions >= 3 && !(bestFor.get(t.query) <= t.position)) bestFor.set(t.query, t.position);
+    }
+    const byPage = new Map();
+    for (const r of merged.values()) {
+      const { key } = r;
+      const [type, slug] = key.split(':');
       if (skip.has(key)) continue;
-      const pos = Number(r.position);
+      const pos = r.position;
+      if (deep) {
+        // Leave a term alone when another of our pages ranks clearly better for it: pushing this one would compete with it.
+        if (pos <= 20 || pos > 80 || bestFor.get(r.query) < pos - 3) continue;
+        if (!byPage.has(key)) byPage.set(key, { type, slug, url: r.page, score: 0, terms: [] });
+        const d = byPage.get(key);
+        d.score += r.impressions;
+        d.terms.push({ query: r.query, position: Math.round(pos * 10) / 10, impressions: r.impressions, clicks: r.clicks });
+        continue;
+      }
       // Demand worth chasing: terms at 4-20 (top of page 1 to page 2), and page-1 terms that get few clicks.
       const near = pos > 3 && pos <= 20 ? r.impressions * (pos <= 10 ? 1 : 0.7) : 0;
       const lowCtr = pos <= 6 && r.impressions >= 50 && r.clicks / r.impressions < 0.02 ? r.impressions * 0.5 : 0;
       if (!near && !lowCtr) continue;
-      if (!byPage.has(key)) byPage.set(key, { type, slug: m[2], url: r.page, score: 0, terms: [] });
+      if (!byPage.has(key)) byPage.set(key, { type, slug, url: r.page, score: 0, terms: [] });
       const p = byPage.get(key);
       p.score += near + lowCtr;
       p.terms.push({ query: r.query, position: Math.round(pos * 10) / 10, impressions: r.impressions, clicks: r.clicks });
@@ -143,7 +176,7 @@ router.get('/page-work', requireAgent, async (req, res, next) => {
       p.terms.sort((a, b) => b.impressions - a.impressions);
       out.push({ ...p, score: Math.round(p.score), terms: p.terms.slice(0, 25) });
     }
-    return res.json({ period: { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) }, pages: out });
+    return res.json({ band: deep ? 'deep' : 'near', period: { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) }, pages: out });
   } catch (e) {
     return next(e);
   }
@@ -239,7 +272,14 @@ router.post('/page-proposals', requireAgent, async (req, res, next) => {
       data: {
         agent, targetType, targetId: target.id, targetSlug: target.slug, kind, summary,
         reason: str(b.reason, 2000),
-        evidence: { terms: Array.isArray(b.evidence?.terms) ? b.evidence.terms.slice(0, 25) : [], factFlags: flags },
+        evidence: {
+          terms: Array.isArray(b.evidence?.terms) ? b.evidence.terms.slice(0, 25) : [],
+          factFlags: flags,
+          competitors: (Array.isArray(b.evidence?.competitors) ? b.evidence.competitors : []).slice(0, 5)
+            .filter((c) => /^https?:\/\//i.test(c?.url || ''))
+            .map((c) => ({ url: String(c.url).slice(0, 500), title: String(c.title || '').slice(0, 200), words: Number(c.words) || 0 })),
+          gaps: (Array.isArray(b.evidence?.gaps) ? b.evidence.gaps : []).slice(0, 8).map((g) => String(g).slice(0, 300)),
+        },
         current, proposed,
       },
     });
@@ -253,3 +293,4 @@ router.post('/page-proposals', requireAgent, async (req, res, next) => {
 module.exports = router;
 module.exports.htmlProblem = htmlProblem;
 module.exports.factFlags = factFlags;
+module.exports.isLearnerQuery = isLearnerQuery;

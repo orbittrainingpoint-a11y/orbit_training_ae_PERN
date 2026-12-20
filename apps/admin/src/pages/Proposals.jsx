@@ -3,7 +3,7 @@ import { api } from '../lib/api';
 import Pager from '../components/Pager';
 
 // Page changes written by the marketing agents. Nothing reaches the website until it is approved here.
-const STATUSES = [['pending', 'Waiting'], ['approved', 'Approved'], ['rejected', 'Rejected'], ['superseded', 'Replaced'], ['failed', 'Failed']];
+const STATUSES = [['pending', 'Waiting'], ['approved', 'Approved (live)'], ['rejected', 'Rejected'], ['superseded', 'Replaced'], ['failed', 'Failed']];
 const KIND_LABELS = { meta_description: 'Meta description', add_faqs: 'New FAQs', add_section: 'New section' };
 const SITE = 'https://orbittraining.ae';
 const pathOf = (p) => `${p.targetType === 'course' ? '/courses/' : '/blog/'}${p.targetSlug}`;
@@ -57,7 +57,7 @@ export default function Proposals() {
       <h2>Agent page changes</h2>
       <p className="hint">
         The SEO agents look at your Search Console data every day, pick pages that are close to page 1 or get few clicks,
-        and propose improvements. Nothing changes on the website until you approve it here. Every proposal is also emailed to you.
+        and propose improvements. Clicking Approve puts the change on the website straight away; nothing changes before that. Every proposal is also emailed to you.
       </p>
       <div className="tabs">
         {STATUSES.map(([k, l]) => (
@@ -163,6 +163,14 @@ function ProposalView({ id, onBack }) {
         <div className="card">
           <h4 className="card-title">Section to add at the end of the {p.targetType === 'course' ? 'course description' : 'post'}</h4>
           <Html html={p.proposed?.html} />
+        </div>
+      )}
+
+      {p.evidence?.competitors?.length > 0 && (
+        <div className="card">
+          <h4 className="card-title">Competitor pages checked first <span className="count">{p.evidence.competitors.length}</span></h4>
+          <ul>{p.evidence.competitors.map((c) => <li key={c.url}><a href={c.url} target="_blank" rel="noreferrer nofollow">{c.title || c.url}</a> <span className="hint">about {c.words.toLocaleString()} words</span></li>)}</ul>
+          {p.evidence.gaps?.length > 0 && <><strong>What they cover that this page does not</strong><ul>{p.evidence.gaps.map((g) => <li key={g}>{g}</li>)}</ul></>}
         </div>
       )}
 
