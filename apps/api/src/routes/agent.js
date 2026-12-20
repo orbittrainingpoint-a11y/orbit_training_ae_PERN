@@ -95,7 +95,9 @@ const COOLDOWN_DAYS = 14; // after a decision, leave a page alone so the change 
 
 // Searches that are not from people looking for training (buyers of services, job seekers, operators).
 const NOT_LEARNERS = /\b(hire|hiring|white label|outsourc\w*|agency|agencies|freelancers?|services?|company|companies|quote|quotation|jobs?|vacanc\w+|salary|salaries|login|free download|crack)\b|["]|site:/i;
-const isLearnerQuery = (q) => !NOT_LEARNERS.test(q);
+// People searching our own name already know us: nothing to research or improve for those.
+const OWN_NAME = /\borbit\b/i;
+const isLearnerQuery = (q) => !OWN_NAME.test(q || '') && (!NOT_LEARNERS.test(q));
 
 /**
  * Ranks course pages and blog posts by search demand. band=near (default): terms at 4-20, or page-1 terms
