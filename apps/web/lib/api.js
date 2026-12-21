@@ -29,7 +29,8 @@ export const getBlogPosts = (section) => apiFetch(`/api/blog-posts${section ? `?
 export const getCourseTranslation = (slug, locale) => apiFetch(`/api/courses/${slug}/translations/${locale}`, { tags: ['courses', `course:${slug}`] });
 export const getCourseTranslations = (locale) => apiFetch(`/api/courses/translations/${locale}`, { tags: ['courses'] });
 export const getBlogPost = (slug) => apiFetch(`/api/blog-posts/${slug}`, { tags: ['blog-posts', `blog-post:${slug}`] });
-export const getJobs = () => apiFetch('/api/jobs', { tags: ['jobs'] });
+// The admin can unpublish a job (e.g. when two posts are merged); hidden jobs stay out of the list and sitemap.
+export const getJobs = () => apiFetch('/api/jobs', { tags: ['jobs'] }).then((jobs) => jobs.filter((j) => j.isPublished !== false));
 export const getCategories = () => apiFetch('/api/categories', { tags: ['categories'] });
 export const getPage = (slug) => apiFetch(`/api/pages/slug/${slug}`, { tags: ['pages', `page:${slug}`] });
 export const getMegaMenu = () => apiFetch('/api/menu/mega-menu', { tags: ['mega-menu'] });

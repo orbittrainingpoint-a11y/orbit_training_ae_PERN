@@ -14,7 +14,8 @@ async function getJob(slug) {
   const res = await fetch(`${API_URL}/api/jobs/slug/${slug}`, { next: { tags: ['jobs'], revalidate: 3600 } });
   if (res.status === 404) return null;
   if (!res.ok) throw new Error('Failed to load job');
-  return res.json();
+  const job = await res.json();
+  return job.isPublished === false ? null : job;
 }
 
 // Leads with the role, so two jobs with a similar description never share a meta description.
