@@ -19,7 +19,7 @@ const EEAT_TERMS = {
 };
 
 const ANSWER_FILLER = /^(in (today[’']?s?|the (ever|rapid|fast|dynamic|competitive|digital|modern|current|constantly)[\w-]*|an era|an age|a world|the world of|the realm of|recent years)|as (we|businesses|technology|technologies|the world|web|industries|organizations|companies)\b|imagine\b|have you\b|ever wondered|picture this|let[’']?s\b|welcome\b|when it comes to)/i;
-const ANSWER_VERBS = /\b(is|are|was|were|teaches|covers|helps|means|refers|represents|encompasses|includes|provides|offers|enables|allows|describes|defines|serves|remains|requires|powers|gives|lets|launched|announced|unveiled|introduced|stands)\b|هو|هي|تعلم|يغطي/i;
+const ANSWER_VERBS = /\b(is|are|was|were|teach|teaches|cover|covers|help|helps|offer|provide|include|means|refers|represents|encompasses|includes|provides|offers|enables|allows|describes|defines|serves|remains|requires|powers|gives|lets|launched|announced|unveiled|introduced|stands)\b|هو|هي|تعلم|يغطي/i;
 
 const arabicRatio = (s) => {
   const letters = s.replace(/[^\p{L}]/gu, '');
@@ -283,9 +283,9 @@ function scorePage(p, opts) {
   const isCourse = /\/courses\//.test(p.url);
   const thin = isCourse ? 900 : 600;
   const utilityPage = /\/(trainers|career|contact-us|thank-you|search|privacy-policy)(\/|$)/.test(p.url);
-  // Listing hubs (course index, category hubs, post-section indexes) are mostly cards/links; judging
+  // Listing hubs (course index, category hubs and their topic sub-hubs, post-section indexes) are mostly cards/links; judging
   // them against the 600-word article bar overstates the problem, so they get a 400-word bar.
-  const listingHub = /^https?:\/\/[^/]+\/(courses|ar\/courses|engineering-courses|computer-and-it-training|blog|news|software|technology|computer_and_ai)\/?$/.test(p.url);
+  const listingHub = /^https?:\/\/[^/]+\/((courses|ar\/courses|engineering-courses|computer-and-it-training|blog|news|software|technology|computer_and_ai)|(engineering-courses|computer-and-it-training)\/[a-z0-9-]+-courses)\/?$/.test(p.url);
   if (listingHub) {
     if (p.wordCount < 250) add('High', 'Content', `Very thin hub/landing page (${p.wordCount} words)`, 'Add an intro (150–300 words) explaining the category, who it is for, and links to every course in it.');
     else if (p.wordCount < 400) add('Medium', 'Content', `Short hub page (${p.wordCount} words)`, 'Add a "how to choose" section and short answers to common questions (300–500 words of prose).');
