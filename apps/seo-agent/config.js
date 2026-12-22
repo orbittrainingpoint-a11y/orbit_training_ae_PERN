@@ -39,7 +39,15 @@ module.exports = {
   // Pages whose legacy URL slug no longer describes the course: the slug-derived keyword would
   // be wrong (and for the -2 page would collide with the real Revit Infrastructure course).
   keywordOverrides: {
-    'html-web-development-course': 'frontend development course in dubai',
+    // The slug guess misses the course name for these (checked against Search Console queries, Dec 2026).
+    'html-web-development-course': 'html css course in dubai',
+    'autodesk-vehicle-tracking-course-in-dubai': 'vehicle tracking course in dubai',
+    'enscape-render-course': 'enscape course in dubai',
+    'microsoft-project-course': 'ms project course in dubai',
+    'python-django-web-development': 'django course in dubai',
+    'python-flask-web-development': 'flask course in dubai',
+    'safe-structure-course-training-in-dubai': 'safe course in dubai',
+    'vray-training-course-in-dubai': 'v-ray course in dubai',
     'revit-infrastructure-course-in-dubai-2': 'infrastructure bim course in dubai',
   },
   priorityCourses: [

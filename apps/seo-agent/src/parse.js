@@ -44,9 +44,11 @@ function keywordInfo(keyword, { title, h1, meta, firstPara, h2s, text, slug }) {
   if (!keyword) return null;
   const kw = normAr(keyword);
   const core = tokens(kw).filter((t) => !['in', 'course', 'courses', 'training', 'dubai', 'في', 'دوره', 'دبي'].includes(t));
+  // Common short forms count as the full name (a title may say 'Microsoft Project', the H1 'MS Project').
+  const SAME = { ms: ['microsoft'], microsoft: ['ms'] };
   const has = (s) => {
     const l = normAr(s);
-    return core.every((t) => l.includes(t));
+    return core.every((t) => l.includes(t) || (SAME[t] || []).some((x) => new RegExp('\\b' + x + '\\b').test(l)));
   };
   const lowText = normAr(text);
   const exactCount = lowText.split(kw).length - 1;
@@ -237,7 +239,12 @@ function analyse(html, opts = {}) {
   }
 
   const slug = u ? u.pathname.split('/').filter(Boolean).pop() || '' : '';
-  const kw = keywordInfo(opts.keyword, { title, h1: h1s[0] || '', meta, firstPara, h2s, text, slug });
+  // 'In the first paragraph' means the first 100 words of body text (the fix advice says so): a short
+  // tagline under the H1 should not hide a keyword stated in the very next sentence.
+  let lead100 = '';
+  for (const para of paragraphs) { if (tokens(lead100).length >= 100) break; lead100 += ' ' + para; }
+  lead100 = tokens(lead100).slice(0, 100).join(' ');
+  const kw = keywordInfo(opts.keyword, { title, h1: h1s[0] || '', meta, firstPara: lead100, h2s, text, slug });
 
   const page = {
     url, title, titleLen: title.length, meta, metaLen: meta.length, canonical, robotsMeta, lang, mainLang, dir, hreflangs,
