@@ -159,10 +159,17 @@ NEXT_PUBLIC_API_URL="https://api.orbittraining.ae"
 NEXT_PUBLIC_SITE_URL="https://orbittraining.ae"
 REVALIDATE_SECRET="<same secret #2>"
 NEXT_PUBLIC_FB_PIXEL_ID="<copy from local>"
+NEXT_PUBLIC_GA4_ID="<copy from local>"
 NEXT_PUBLIC_GTM_ID="<copy from local>"
 NEXT_PUBLIC_CLARITY_ID="<copy from local>"
 NEXT_PUBLIC_GSC_VERIFICATION="<copy from local>"
 NEXT_PUBLIC_BING_VERIFICATION="<copy from local>"
+# Optional advertising tags — leave unset until the account exists. See apps/web/TRACKING.md.
+# NEXT_PUBLIC_GOOGLE_ADS_ID="AW-..."
+# NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL=""
+# NEXT_PUBLIC_TIKTOK_PIXEL_ID=""
+# NEXT_PUBLIC_LINKEDIN_PARTNER_ID=""
+# NEXT_PUBLIC_SNAPCHAT_PIXEL_ID=""
 ```
 
 **`/var/www/orbit/apps/admin/.env`**

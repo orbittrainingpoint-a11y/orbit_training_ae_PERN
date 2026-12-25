@@ -4,6 +4,7 @@ import JsonLd from '../../../components/JsonLd';
 import { buildJsonLd, breadcrumbSchema, pageOpenGraph } from '../../../lib/seo';
 import { fullAddress, getBusinessInfo } from '../../../lib/business';
 import OrbitFactsSection from '../../../components/OrbitFactsSection';
+import TrackedLink from '../../../components/TrackedLink';
 
 export const metadata = {
   title: 'Privacy Policy',
@@ -12,7 +13,7 @@ export const metadata = {
   openGraph: pageOpenGraph({ url: '/privacy-policy' }),
 };
 
-const LAST_UPDATED = 'December 10, 2026';
+const LAST_UPDATED = 'December 25, 2026';
 
 export default async function PrivacyPolicyPage() {
   const biz = await getBusinessInfo();
@@ -72,8 +73,11 @@ export default async function PrivacyPolicyPage() {
           <p className="mt-2">
             These tools may set cookies in your browser and, where you have arrived from a Google or
             Meta ad, may share limited interaction data back with Google or Meta for ad measurement.
-            You can control or block cookies through your browser settings, and opt out of
-            personalized advertising directly through Google's and Meta's own ad settings.
+            On your first visit we ask whether to allow analytics and advertising cookies. Choosing
+            "Essential only" keeps Google tags in Consent Mode's denied state and does not load the
+            Meta Pixel, Microsoft Clarity, or any optional advertising pixels. You can also control
+            or block cookies through your browser settings, and opt out of personalized advertising
+            directly through Google's and Meta's own ad settings.
           </p>
         </div>
 
@@ -100,7 +104,7 @@ export default async function PrivacyPolicyPage() {
             <br />
             Email: <a className="text-accent hover:underline" href={`mailto:${biz.email}`}>{biz.email}</a>
             <br />
-            Phone: <a className="text-accent hover:underline" href={`tel:${biz.phone}`}>{biz.phoneDisplay}</a>
+            Phone: <TrackedLink type="call" label="privacy_phone" href={`tel:${biz.phone}`} className="text-accent hover:underline">{biz.phoneDisplay}</TrackedLink>
           </p>
           <p className="mt-3">
             You can also reach us through the <Link href="/contact-us" className="text-accent hover:underline">contact page</Link>,

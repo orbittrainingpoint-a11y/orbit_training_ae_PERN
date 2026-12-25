@@ -9,7 +9,12 @@ import { trackEvent } from '../lib/trackEvent';
  */
 export default function TrackedLink({ type, label, courseId, children, ...props }) {
   return (
-    <a {...props} onClick={() => trackEvent(type, { label, courseId })}>
+    <a
+      {...props}
+      data-track-label={label}
+      data-course-id={courseId}
+      onClick={() => trackEvent(type, { label, courseId })}
+    >
       {children}
     </a>
   );

@@ -72,7 +72,7 @@ export default async function ArabicHeader() {
               <li><Link href="/about-us" hrefLang="en" className="hover:text-accent">من نحن</Link></li>
               <li><Link href="/contact-us" hrefLang="en" className="hover:text-accent">اتصل بنا</Link></li>
               <li><EnglishVersionLink className="hover:text-accent" /></li>
-              <li><a href={wa} className="text-accent">تواصل عبر واتساب</a></li>
+              <li><TrackedLink type="whatsapp" label="header_ar_mobile" href={wa} className="text-accent">تواصل عبر واتساب</TrackedLink></li>
             </ul>
             {coursesMenu}
           </div>
