@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { submitLead } from '../lib/api';
 import { trackEvent } from '../lib/trackEvent';
+import { trackLead } from '../lib/tracking/analytics';
 import { formText } from '../lib/formText';
 
 function detectReferrerType() {
@@ -47,9 +48,12 @@ export default function LeadForm({
         referrerType: detectReferrerType(),
       });
 
-      if (typeof window !== 'undefined' && window.fbq) {
-        window.fbq('track', 'Lead');
-      }
+      trackLead({
+        formName: 'lead_form',
+        courseName: form.course || courseName,
+        courseId,
+        source: course ? `course:${course}` : (courseName ? `course:${courseName}` : 'contact-page'),
+      });
 
       router.push(`/thank-you?from=${encodeURIComponent(pathname || '/')}`);
     } catch (err) {

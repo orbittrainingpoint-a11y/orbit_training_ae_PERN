@@ -7,6 +7,9 @@ body {
   color: #F3F5F6;
 }
 
+/* Returning visitors already chose cookies; hide the SSR banner before paint. */
+html[data-consent] .cookie-consent { display: none; }
+
 /* Infinite auto-scrolling logo strip — track holds the logo list twice so the
    loop point at -50% lines back up with the start, giving a seamless scroll. */
 /* Mobile course-search bottom sheet slides up from the sticky bar. */

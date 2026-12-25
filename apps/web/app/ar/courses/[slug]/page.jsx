@@ -15,6 +15,8 @@ import { coursePage, coursePath } from '../../../../lib/courseIntro';
 import { getBusinessInfo, whatsappHref } from '../../../../lib/business';
 import { CATEGORY_AR, trainerAr } from '../../../../lib/arabic';
 import { decodeEntities, toParagraphs, toPlainText } from '../../../../lib/safeHtml';
+import CourseViewTracker from '../../../../components/CourseViewTracker';
+import TrackedLink from '../../../../components/TrackedLink';
 
 /**
  * Arabic mirror of a course page (Phase 2, migrated from the WordPress "-ar-src" posts).
@@ -145,6 +147,11 @@ export default async function ArabicCoursePage({ params }) {
   return (
     <main lang="ar" dir="rtl" className={`pb-16 ${arabicFont.className}`}>
       <JsonLd data={jsonLd} />
+      <CourseViewTracker
+        contentName={t.name}
+        contentCategory={CATEGORY_AR[course.category?.slug] || course.category?.name}
+        contentIds={slug}
+      />
 
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-secondary/25">
@@ -346,7 +353,7 @@ export default async function ArabicCoursePage({ params }) {
         <div className="surface-card p-6 max-w-3xl">
           <p className="text-neutral leading-relaxed">
             للاستفسار عن رسوم {t.name} ومواعيد الدفعة القادمة، اتصل بنا أو راسلنا عبر واتساب على{' '}
-            <a href={whatsappHref(biz)} className="text-accent hover:underline" dir="ltr">{biz.phoneDisplay}</a>
+            <TrackedLink type="whatsapp" label="course_page_ar" courseId={course.id} href={whatsappHref(biz)} className="text-accent hover:underline" dir="ltr">{biz.phoneDisplay}</TrackedLink>
             ، أو زرنا في مركز أوربت للتدريب: <span dir="ltr">{biz.street}, {biz.locality}</span>، دبي.
           </p>
           <p className="text-neutral leading-relaxed mt-3">

@@ -6,6 +6,7 @@ import JsonLd from '../../../components/JsonLd';
 import { CATEGORY_AR } from '../../../lib/arabic';
 import { hoursRange, GOOGLE_REVIEWS_URL } from '../../../components/OrbitFacts';
 import { getBusinessInfo, whatsappHref } from '../../../lib/business';
+import TrackedLink from '../../../components/TrackedLink';
 
 /**
  * Arabic course hub (/ar/courses): the one page that links every Arabic course page, grouped by
@@ -137,7 +138,7 @@ export default async function ArabicCoursesHub() {
           <h2 className="text-2xl font-semibold mb-5">كيف تتواصل مع مركز أوربت وتقرأ آراء المتدربين؟</h2>
           <p className="text-neutral leading-loose">
             للاستفسار عن الرسوم ومواعيد الدفعات وفرص العمل بعد الدورة، اتصل بنا أو راسلنا عبر واتساب على{' '}
-            <a href={whatsappHref(biz)} className="text-accent hover:underline" dir="ltr">{biz.phoneDisplay}</a>، واقرأ تقييمات
+            <TrackedLink type="whatsapp" label="courses_list_ar" href={whatsappHref(biz)} className="text-accent hover:underline" dir="ltr">{biz.phoneDisplay}</TrackedLink>، واقرأ تقييمات
             المتدربين السابقين على{' '}
             <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">مراجعات Google</a>.
           </p>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { submitLead } from '../lib/api';
+import { trackLead } from '../lib/tracking/analytics';
 
 function detectReferrerType() {
   if (typeof document === 'undefined') return undefined;
@@ -44,7 +45,7 @@ export default function ContactQueryForm() {
         referrerType: detectReferrerType(),
       });
 
-      if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
+      trackLead({ formName: 'contact_query', source: 'contact-query' });
       router.push(`/thank-you?from=${encodeURIComponent(pathname || '/')}`);
     } catch (err) {
       console.error('Query submission failed:', err);

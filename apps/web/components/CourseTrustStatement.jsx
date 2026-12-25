@@ -8,6 +8,7 @@ function ShieldIcon() {
 }
 
 import { getBusinessInfo, whatsappHref } from '../lib/business';
+import TrackedLink from './TrackedLink';
 
 // Google Maps opens the centre's own Business Profile, where its real student reviews are
 // listed. The page links to them rather than quoting reviews it cannot verify.
@@ -23,7 +24,7 @@ export default async function CourseTrustStatement({ courseLabel, studyLabel }) 
           <p className="text-neutral text-sm leading-relaxed">
             Orbit Training Center, {biz.street}, {biz.locality}, Dubai, near Insurance Market Metro Station. Learners in
             Abu Dhabi, Sharjah and the other emirates can join the same classes live online. Call{' '}
-            <a href={`tel:${biz.phone}`} className="text-accent hover:underline">{biz.phoneDisplay}</a> or email{' '}
+            <TrackedLink type="call" label="course_trust_phone" href={`tel:${biz.phone}`} className="text-accent hover:underline">{biz.phoneDisplay}</TrackedLink> or email{' '}
             <a href={`mailto:${biz.email}`} className="text-accent hover:underline">{biz.email}</a>.
           </p>
         </section>
@@ -41,7 +42,7 @@ export default async function CourseTrustStatement({ courseLabel, studyLabel }) 
           </p>
           <p className="text-neutral text-sm leading-relaxed mt-2">
             Questions about the {courseLabel || 'course'}? Call or WhatsApp us on{' '}
-            <a href={whatsappHref(biz)} className="text-accent hover:underline">{biz.phoneDisplay}</a>, or read what past
+            <TrackedLink type="whatsapp" label="course_trust_whatsapp" href={whatsappHref(biz)} className="text-accent hover:underline">{biz.phoneDisplay}</TrackedLink>, or read what past
             students say in our{' '}
             <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google reviews</a>.
           </p>

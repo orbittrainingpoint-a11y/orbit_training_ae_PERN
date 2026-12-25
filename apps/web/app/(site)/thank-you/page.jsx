@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import TrackedLink from '../../../components/TrackedLink';
 import ThankYouAutoRedirect from '../../../components/ThankYouAutoRedirect';
+import ThankYouLeadGuard from '../../../components/ThankYouLeadGuard';
 import { getPage } from '../../../lib/api';
 import { mergeSections } from '../../../lib/mergeSections';
 import { pageOpenGraph } from '../../../lib/seo';
@@ -72,6 +73,7 @@ export default async function ThankYouPage({ searchParams }) {
           <TrackedLink type="whatsapp" label="thank_you_page" href={waUrl} className="btn-solid">{s.whatsappLabel}</TrackedLink>
           <Link href="/courses" className="btn-accent">{s.exploreLabel}</Link>
         </div>
+        <ThankYouLeadGuard />
         <ThankYouAutoRedirect to={returnTo} />
       </div>
     </main>
