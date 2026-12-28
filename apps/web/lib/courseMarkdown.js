@@ -134,7 +134,7 @@ export function buildCourseMarkdown(course, siteUrl) {
   lines.push('---');
   lines.push(`Source: ${siteUrl}/courses/${course.slug}`);
   if (course.updatedAt) lines.push(`Last updated: ${new Date(course.updatedAt).toISOString().slice(0, 10)}`);
-  lines.push('Contact: WhatsApp +971 58 227 4991 · training@orbittraining.ae');
+  lines.push('Contact: WhatsApp +971 58 227 4991 · enquiry@orbittraining.ae');
 
   return lines.join('\n');
 }

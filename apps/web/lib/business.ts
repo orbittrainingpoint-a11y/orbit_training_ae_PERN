@@ -28,7 +28,7 @@ const RAW_DEFAULTS: RawSettings = {
   biz_whatsapp: '971582274991',
   biz_landline: '+97148857590',
   biz_landline_display: '+971 4 885 7590',
-  biz_email: 'training@orbittraining.ae',
+  biz_email: 'enquiry@orbittraining.ae',
   biz_street: '211, Pinnacle Building, Sheikh Zayed Road',
   biz_locality: 'Al Barsha 1',
   biz_region: 'Dubai',

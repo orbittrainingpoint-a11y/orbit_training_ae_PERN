@@ -26,7 +26,7 @@ export async function GET() {
     ],
     contact: {
       url: `${SITE_URL}/contact-us`,
-      email: 'training@orbittraining.ae',
+      email: 'enquiry@orbittraining.ae',
     },
   };
 

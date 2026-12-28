@@ -17,7 +17,7 @@ export function buildHomepageMarkdown({ courses, siteUrl }) {
   lines.push(`- **Courses offered:** ${courses.length}+ across Engineering, Computer & IT, BIM, and Professional Development`);
   lines.push('- **Accreditation:** KHDA Approved Training Institute; Autodesk Testing Center (via Certiport)');
   lines.push('- **Location:** 211, Pinnacle Building, Sheikh Zayed Road, Al Barsha 1, Dubai, UAE');
-  lines.push('- **Contact:** WhatsApp +971 58 227 4991 · training@orbittraining.ae');
+  lines.push('- **Contact:** WhatsApp +971 58 227 4991 · enquiry@orbittraining.ae');
   lines.push('- **Hours:** Monday–Sunday, 09:30–21:00');
   lines.push('');
 

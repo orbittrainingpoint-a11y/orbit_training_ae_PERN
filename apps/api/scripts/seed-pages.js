@@ -78,7 +78,7 @@ const PAGES = [
       whatsappHref: 'https://wa.me/971582274991',
       landline: '+971 4 885 7590 (landline)',
       landlineHref: 'tel:+97148857590',
-      email: 'training@orbittraining.ae',
+      email: 'enquiry@orbittraining.ae',
       formats: 'Every course runs in-person at our Dubai campus or as live online classes with the same trainer and content — choose whichever fits your schedule.',
     },
   },
