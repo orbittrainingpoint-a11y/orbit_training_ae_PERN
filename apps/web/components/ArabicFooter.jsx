@@ -30,7 +30,7 @@ export default async function ArabicFooter() {
           <TrackedLink type="whatsapp" label="footer_ar" href={wa} className="btn-accent mt-4 inline-block">تواصل عبر واتساب</TrackedLink>
           <p className="text-neutral text-xs mt-4 leading-loose">
             العنوان: <span dir="ltr">{fullAddress(biz)}</span><br />
-            الهاتف: <a href={`tel:${biz.phone}`} dir="ltr" className="hover:text-accent">{biz.phoneDisplay}</a>
+            الهاتف: <TrackedLink type="call" label="footer_ar_phone" href={`tel:${biz.phone}`} dir="ltr" className="hover:text-accent">{biz.phoneDisplay}</TrackedLink>
           </p>
         </div>
 

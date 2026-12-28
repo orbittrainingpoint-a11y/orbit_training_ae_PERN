@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { submitLead } from '../lib/api';
 import { trackEvent } from '../lib/trackEvent';
+import { trackLead } from '../lib/tracking/analytics';
 import { formText } from '../lib/formText';
 
 function detectReferrerType() {
@@ -97,7 +98,12 @@ export default function LeadCaptureModal({
         referrerType: detectReferrerType(),
       });
 
-      if (typeof window !== 'undefined' && window.fbq) window.fbq('track', 'Lead');
+      trackLead({
+        formName: 'lead_modal',
+        courseName: form.course || courseName,
+        courseId,
+        source: source || (form.course ? `course:${form.course}` : 'popup'),
+      });
       setOpen(false);
       router.push(`/thank-you?from=${encodeURIComponent(pathname || '/')}`);
     } catch (err) {

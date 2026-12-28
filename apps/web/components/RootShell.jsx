@@ -8,6 +8,9 @@ import ArabicHeader from './ArabicHeader';
 import ArabicFooter from './ArabicFooter';
 import JsonLd from './JsonLd';
 import WebMcpTools from './WebMcpTools';
+import CookieConsent from './CookieConsent';
+import ContactClickTracker from './ContactClickTracker';
+import MarketingPixels from './MarketingPixels';
 import { buildJsonLd, educationalOrganizationSchema, websiteSchema } from '../lib/seo';
 import { getBusinessInfo } from '../lib/business';
 
@@ -29,10 +32,10 @@ const jetbrainsMono = JetBrains_Mono({
 
 export default async function RootShell({ lang = 'en', children }) {
   const biz = await getBusinessInfo();
-  const fbPixelId = process.env.NEXT_PUBLIC_FB_PIXEL_ID;
   const ga4Id = process.env.NEXT_PUBLIC_GA4_ID;
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
+  const googleAdsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+  const gtagLoaderId = ga4Id || googleAdsId;
 
   return (
     <html lang={lang} className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}>
@@ -42,10 +45,36 @@ export default async function RootShell({ lang = 'en', children }) {
           which otherwise only start connecting once their <script> tag itself loads. */}
       {/* api.* and google-analytics.com preconnects removed: Lighthouse reported both unused
           (images go through same-origin /_next/image; GA beacons go to analytics.google.com). */}
-      {gtmId && <link rel="preconnect" href="https://www.googletagmanager.com" />}
+      {(gtmId || gtagLoaderId) && <link rel="preconnect" href="https://www.googletagmanager.com" />}
       {/* Agentic Resource Discovery manifest for AI agents (see lib/ardManifest.js). */}
       <link rel="ard" type="application/json" href="/.well-known/ard.json" />
       <body className="font-sans">
+        {/* Consent Mode v2 defaults must run before GTM/GA4. Returning visitors who already
+            chose "Accept all" start in the granted state so the first hit is not lost. */}
+        <script
+          id="consent-default"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];
+            window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+            (function(){
+              var granted=false;
+              try{
+                var stored=localStorage.getItem('orbit_consent');
+                granted=stored==='all';
+                if(stored==='all'||stored==='essential') document.documentElement.setAttribute('data-consent', stored);
+              }catch(e){}
+              window.gtag('consent','default',{
+                ad_storage:granted?'granted':'denied',
+                ad_user_data:granted?'granted':'denied',
+                ad_personalization:granted?'granted':'denied',
+                analytics_storage:granted?'granted':'denied',
+                functionality_storage:'granted',
+                security_storage:'granted',
+                wait_for_update:500
+              });
+            })();`,
+          }}
+        />
         {/* Google Tag Manager noscript fallback — must be the first thing in <body>. */}
         {gtmId && (
           <noscript>
@@ -67,6 +96,10 @@ export default async function RootShell({ lang = 'en', children }) {
         {children}
         {lang === 'ar' ? <ArabicFooter /> : <Footer />}
 
+        <ContactClickTracker />
+        <MarketingPixels />
+        <CookieConsent lang={lang === 'ar' ? 'ar' : 'en'} />
+
         {/* Google Tag Manager — runs alongside the direct GA4 tag below (GTM carries other
             marketing tags; GA4 itself is not inside this container). */}
         {gtmId && (
@@ -82,51 +115,24 @@ export default async function RootShell({ lang = 'en', children }) {
         )}
 
         {/* Single GA4 load — the old site's duplicate gtag.js tags were a documented LCP cause.
-            (The GTM container does not include this GA4 ID; verified 2026-12-11.) */}
-        {ga4Id && (
+            (The GTM container does not include this GA4 ID; verified 2026-12-11.)
+            Google Ads (AW-...) is optional and shares this same gtag.js load when configured. */}
+        {gtagLoaderId && (
           <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} strategy="lazyOnload" />
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${gtagLoaderId}`} strategy="lazyOnload" />
             <Script id="ga4-init" strategy="lazyOnload">
               {`window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
+                window.gtag = window.gtag || function(){dataLayer.push(arguments);};
                 gtag('js', new Date());
-                gtag('config', '${ga4Id}');`}
+                ${ga4Id ? `gtag('config', '${ga4Id}');` : ''}
+                ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ''}`}
             </Script>
           </>
         )}
 
-        {/* Facebook Pixel, lazy-loaded (not render-blocking) per the LCP audit finding.
-            autoConfig off: the Pixel's "automatic events" inspected every tapped button and
-            spent 90-180 ms on each click on a mid-range phone, which put 151 URLs over the
-            200 ms INP limit in Search Console (Dec 2026). PageView here and Lead in the forms
-            are sent explicitly and are unaffected. */}
-        {fbPixelId && (
-          <Script id="fb-pixel" strategy="lazyOnload">
-            {`!function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('set', 'autoConfig', false, '${fbPixelId}');
-              fbq('init', '${fbPixelId}');
-              fbq('track', 'PageView');`}
-          </Script>
-        )}
-
-        {/* Microsoft Clarity: heatmaps, click/scroll maps, and session recordings —
-            lazy-loaded since it's purely diagnostic, not needed for first paint. */}
-        {clarityId && (
-          <Script id="ms-clarity" strategy="lazyOnload">
-            {`(function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "${clarityId}");`}
-          </Script>
-        )}
+        {/* Meta Pixel, Clarity, and optional TikTok / LinkedIn / Snapchat tags load from
+            MarketingPixels only after "Accept all", so they stay off the critical path and
+            respect the consent choice. Pixel autoConfig stays off (INP audit, Dec 2026). */}
       </body>
     </html>
   );

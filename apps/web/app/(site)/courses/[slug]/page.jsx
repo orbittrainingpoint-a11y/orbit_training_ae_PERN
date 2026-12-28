@@ -25,6 +25,7 @@ import ReadMoreSection from '../../../../components/ReadMoreSection';
 import { PARENTS, hubOfCourse } from '../../../../lib/courseHubs';
 import CoursePath from '../../../../components/CoursePath';
 import CourseTrustStatement from '../../../../components/CourseTrustStatement';
+import CourseViewTracker from '../../../../components/CourseViewTracker';
 
 export const revalidate = 3600;
 
@@ -133,6 +134,11 @@ export default async function CoursePage({ params }) {
   return (
     <main className="pb-16">
       <JsonLd data={jsonLd} />
+      <CourseViewTracker
+        contentName={course.name}
+        contentCategory={course.category?.name}
+        contentIds={course.slug}
+      />
 
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-secondary/25">
